@@ -1,6 +1,12 @@
 # The Go Standard Library — Examples
 
+<p align="center">
+  <img src="assets/book-cover.jpg" alt="The Go Standard Library: A Practical Reference for Idiomatic Go Programming, by Dayna Blackwell" width="260">
+</p>
+
 Official companion code for *The Go Standard Library: A Practical Reference for Idiomatic Go Programming*, by Dayna Blackwell.
+
+The Go gopher was designed by Renée French and is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cover artwork is adapted from that character.
 
 This repository is being prepared for the book's single-volume edition. Its purpose is to make the book's runnable Go examples, educational tests and expected outputs easy to explore independently of the manuscript.
 
