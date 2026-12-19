@@ -15,7 +15,7 @@ func TestBoundAndCommit(t *testing.T) {
 		limit int64
 	}{
 		{"123", 2}, {"1 2", 3}, {"[", 1}, {"1", -1},
-		{"1", 1<<20 + 1},
+		{"1", 1<<20 + 1}, {"null", 4},
 	} {
 		v := 9
 		if err := decodeBounded(strings.NewReader(tc.text), &v, tc.limit); err == nil ||
