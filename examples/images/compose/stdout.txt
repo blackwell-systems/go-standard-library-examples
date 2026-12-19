@@ -1,0 +1,5 @@
+red 110 120
+Src             {128 0 0 128}
+Over            {128 0 127 255}
+Src, zero mask  {0 0 0 0}
+Over, zero mask {0 0 255 255}

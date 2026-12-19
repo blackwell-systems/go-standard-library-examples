@@ -9,13 +9,11 @@ import (
 )
 
 func TestPaletteStorage(t *testing.T) {
-	// tag::palette-index[]
 	p := color.Palette{color.Black, color.White, color.Transparent}
 	im := image.NewPaletted(image.Rect(-2, 3, 1, 5), p)
 	im.Set(-1, 3, color.Gray{Y: 200})
 	im.SetColorIndex(0, 4, 2)
 	index := im.ColorIndexAt(-1, 3)
-	// end::palette-index[]
 	if index != 1 || im.At(-1, 3) != color.White || im.Opaque() {
 		t.Fatal(index, im.At(-1, 3), im.Opaque())
 	}
@@ -45,14 +43,12 @@ func TestPaletteSelection(t *testing.T) {
 }
 
 func TestChromaCoordinates(t *testing.T) {
-	// tag::chroma-offset[]
 	im := image.NewYCbCr(image.Rect(-3, -3, 3, 3),
 		image.YCbCrSubsampleRatio420)
 	a := im.COffset(-1, -1)
 	b := im.COffset(1, 1)
 	ya := im.YOffset(-1, -1)
 	yb := im.YOffset(1, 1)
-	// end::chroma-offset[]
 	if a != 4 || b != 4 || ya != 14 || yb != 28 || im.CStride != 3 || im.YStride != 6 {
 		t.Fatal(a, b, ya, yb, im.CStride, im.YStride)
 	}
@@ -71,7 +67,6 @@ func TestChromaCoordinates(t *testing.T) {
 }
 
 func TestPlanarAlpha(t *testing.T) {
-	// tag::planar-alpha[]
 	im := image.NewNYCbCrA(image.Rect(1, 1, 4, 4),
 		image.YCbCrSubsampleRatio420)
 	for i := range im.A {
@@ -79,7 +74,6 @@ func TestPlanarAlpha(t *testing.T) {
 	}
 	im.A[im.AOffset(2, 2)] = 0
 	view := im.SubImage(image.Rect(2, 2, 4, 4)).(*image.NYCbCrA)
-	// end::planar-alpha[]
 	if im.Opaque() || view.Opaque() || im.NYCbCrAAt(2, 2).A != 0 {
 		t.Fatal("alpha")
 	}
@@ -93,7 +87,6 @@ func TestPlanarAlpha(t *testing.T) {
 }
 
 func TestDither(t *testing.T) {
-	// tag::dither[]
 	r := image.Rect(0, 0, 4, 2)
 	src := image.NewUniform(color.Gray{Y: 100})
 	p := color.Palette{color.Black, color.White}
@@ -101,7 +94,6 @@ func TestDither(t *testing.T) {
 	dither := image.NewPaletted(r, p)
 	draw.Src.Draw(plain, r, src, image.Point{})
 	draw.FloydSteinberg.Draw(dither, r, src, image.Point{})
-	// end::dither[]
 	if !bytes.Equal(plain.Pix, make([]byte, 8)) {
 		t.Fatal(plain.Pix)
 	}

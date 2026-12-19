@@ -14,7 +14,6 @@ import (
 
 var errBudget = errors.New("image budget exceeded")
 
-// tag::admit-config[]
 func admit(data []byte, maxBytes, maxPixels int) (
 	image.Image, string, error) {
 	if len(data) > maxBytes || maxPixels < 1 {
@@ -38,8 +37,6 @@ func admit(data []byte, maxBytes, maxPixels int) (
 	}
 	return im, actual, nil
 }
-
-// end::admit-config[]
 
 func sample() *image.NRGBA {
 	im := image.NewNRGBA(image.Rect(0, 0, 4, 3))
@@ -80,7 +77,6 @@ func TestDispatchAndBudgets(t *testing.T) {
 	}
 }
 
-// tag::png-late-failure[]
 func TestConfigIsNotCompletion(t *testing.T) {
 	var b bytes.Buffer
 	if err := png.Encode(&b, sample()); err != nil {
@@ -100,9 +96,6 @@ func TestConfigIsNotCompletion(t *testing.T) {
 	}
 }
 
-// end::png-late-failure[]
-
-// tag::png-pixel-roundtrip[]
 func TestPNGRepresentation(t *testing.T) {
 	im := image.NewNRGBA64(image.Rect(0, 0, 1, 1))
 	want := color.NRGBA64{R: 0x1234, G: 0xabcd, B: 0x4567, A: 0x8000}
@@ -127,5 +120,3 @@ func TestPNGRepresentation(t *testing.T) {
 		}
 	}
 }
-
-// end::png-pixel-roundtrip[]

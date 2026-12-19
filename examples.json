@@ -4015,6 +4015,86 @@
     ]
   },
   {
+    "id": "images-alpha",
+    "action": "run",
+    "args": [
+      "./examples/images/alpha"
+    ],
+    "stdout": "examples/images/alpha/stdout.txt"
+  },
+  {
+    "id": "images-bounds",
+    "action": "run",
+    "args": [
+      "./examples/images/bounds"
+    ],
+    "stdout": "examples/images/bounds/stdout.txt"
+  },
+  {
+    "id": "images-compose",
+    "action": "run",
+    "args": [
+      "./examples/images/compose"
+    ],
+    "stdout": "examples/images/compose/stdout.txt"
+  },
+  {
+    "id": "images-conversions",
+    "action": "run",
+    "args": [
+      "./examples/images/conversions"
+    ],
+    "stdout": "examples/images/conversions/stdout.txt"
+  },
+  {
+    "id": "images-crop-copy",
+    "action": "run",
+    "args": [
+      "./examples/images/crop-copy"
+    ],
+    "stdout": "examples/images/crop-copy/stdout.txt"
+  },
+  {
+    "id": "images-dither",
+    "action": "run",
+    "args": [
+      "./examples/images/dither"
+    ],
+    "stdout": "examples/images/dither/stdout.txt"
+  },
+  {
+    "id": "images-palette",
+    "action": "run",
+    "args": [
+      "./examples/images/palette"
+    ],
+    "stdout": "examples/images/palette/stdout.txt"
+  },
+  {
+    "id": "images-planar",
+    "action": "run",
+    "args": [
+      "./examples/images/planar"
+    ],
+    "stdout": "examples/images/planar/stdout.txt"
+  },
+  {
+    "id": "images-subimage",
+    "action": "run",
+    "args": [
+      "./examples/images/subimage"
+    ],
+    "stdout": "examples/images/subimage/stdout.txt"
+  },
+  {
+    "id": "images-upload",
+    "action": "run",
+    "args": [
+      "./examples/images/upload"
+    ],
+    "stdout": "examples/images/upload/stdout.txt"
+  },
+  {
     "id": "sql-poolrows",
     "action": "test",
     "args": [
@@ -4486,6 +4566,78 @@
     "args": [
       "./examples/image-formats/encode"
     ]
+  },
+  {
+    "id": "image-formats-animation-frames",
+    "action": "run",
+    "args": [
+      "./examples/image-formats/animation-frames"
+    ],
+    "stdout": "examples/image-formats/animation-frames/stdout.txt"
+  },
+  {
+    "id": "image-formats-frame-area",
+    "action": "run",
+    "args": [
+      "./examples/image-formats/frame-area"
+    ],
+    "stdout": "examples/image-formats/frame-area/stdout.txt"
+  },
+  {
+    "id": "image-formats-gif-palette",
+    "action": "run",
+    "args": [
+      "./examples/image-formats/gif-palette"
+    ],
+    "stdout": "examples/image-formats/gif-palette/stdout.txt"
+  },
+  {
+    "id": "image-formats-jpeg-errors",
+    "action": "run",
+    "args": [
+      "./examples/image-formats/jpeg-errors"
+    ],
+    "stdout": "examples/image-formats/jpeg-errors/stdout.txt"
+  },
+  {
+    "id": "image-formats-jpeg-matte",
+    "action": "run",
+    "args": [
+      "./examples/image-formats/jpeg-matte"
+    ],
+    "stdout": "examples/image-formats/jpeg-matte/stdout.txt"
+  },
+  {
+    "id": "image-formats-png-completion",
+    "action": "run",
+    "args": [
+      "./examples/image-formats/png-completion"
+    ],
+    "stdout": "examples/image-formats/png-completion/stdout.txt"
+  },
+  {
+    "id": "image-formats-png-pool",
+    "action": "run",
+    "args": [
+      "./examples/image-formats/png-pool"
+    ],
+    "stdout": "examples/image-formats/png-pool/stdout.txt"
+  },
+  {
+    "id": "image-formats-png-samples",
+    "action": "run",
+    "args": [
+      "./examples/image-formats/png-samples"
+    ],
+    "stdout": "examples/image-formats/png-samples/stdout.txt"
+  },
+  {
+    "id": "image-formats-three-formats",
+    "action": "run",
+    "args": [
+      "./examples/image-formats/three-formats"
+    ],
+    "stdout": "examples/image-formats/three-formats/stdout.txt"
   },
   {
     "id": "testing-property",

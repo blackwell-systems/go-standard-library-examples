@@ -11,7 +11,6 @@ import (
 	"testing"
 )
 
-// tag::temporary-pool[]
 type pool struct {
 	buffer     *png.EncoderBuffer
 	gets, puts int
@@ -28,8 +27,6 @@ func (p *pool) Put(b *png.EncoderBuffer) {
 	p.puts++
 	p.buffer = b
 }
-
-// end::temporary-pool[]
 
 var errSink = errors.New("destination refused")
 
@@ -86,7 +83,6 @@ func TestPoolLifecycle(t *testing.T) {
 	}
 }
 
-// tag::explicit-matte[]
 func flatten(src image.Image, matte color.Color) *image.RGBA {
 	dst := image.NewRGBA(image.Rect(0, 0,
 		src.Bounds().Dx(), src.Bounds().Dy()))
@@ -96,8 +92,6 @@ func flatten(src image.Image, matte color.Color) *image.RGBA {
 		draw.Over)
 	return dst
 }
-
-// end::explicit-matte[]
 
 func TestJPEGMatte(t *testing.T) {
 	for _, tc := range []struct {

@@ -1,0 +1,7 @@
+exact limits    accepted (0,0)-(3,2)
+one byte over   image too large
+one pixel over  image too large
+huge claim      image too large
+end missing     incomplete file
+GIF             format gif is not accepted
+text            unknown format

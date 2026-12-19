@@ -10,7 +10,6 @@ import (
 
 var errBounds = errors.New("crop outside source or budget")
 
-// tag::crop-copy[]
 func copyCrop(src image.Image, r image.Rectangle,
 	maxPixels, maxBytes int) (*image.NRGBA, error) {
 	if r.Empty() || !r.In(src.Bounds()) ||
@@ -31,8 +30,6 @@ func copyCrop(src image.Image, r image.Rectangle,
 	}
 	return dst, nil
 }
-
-// end::crop-copy[]
 
 func TestCropOwnership(t *testing.T) {
 	src := image.NewNRGBA(image.Rect(-2, 3, 1, 5))
@@ -84,11 +81,9 @@ func TestExplicitMatte(t *testing.T) {
 	src := image.NewNRGBA(image.Rect(0, 0, 1, 1))
 	src.SetNRGBA(0, 0, color.NRGBA{R: 255, A: 128})
 	dst := image.NewRGBA(src.Bounds())
-	// tag::matte[]
 	draw.Draw(dst, dst.Bounds(), image.NewUniform(color.Black),
 		image.Point{}, draw.Src)
 	draw.Draw(dst, dst.Bounds(), src, src.Bounds().Min, draw.Over)
-	// end::matte[]
 	if got := dst.RGBAAt(0, 0); got != (color.RGBA{R: 128, A: 255}) {
 		t.Fatal(got)
 	}

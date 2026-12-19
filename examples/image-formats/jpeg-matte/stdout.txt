@@ -1,0 +1,4 @@
+composed {60 60 60 255} {187 187 187 255}
+black matte near 60 true
+white matte near 187 true
+no matte near 60 true

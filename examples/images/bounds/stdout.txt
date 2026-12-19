@@ -1,0 +1,10 @@
+r (-2,3)-(2,5) size (4,2)
+Min in r: true Max in r: false
+s (0,2)-(5,4)
+intersection (0,3)-(2,4)
+union (-2,2)-(5,5)
+adjacent overlaps: false
+empty in r: true
+union with empty (-2,3)-(2,5)
+wrapped (1,4)
+opaque pixels 8

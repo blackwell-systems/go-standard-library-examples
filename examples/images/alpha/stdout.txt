@@ -1,0 +1,6 @@
+RGBA method 32896 0 0 32896
+RGBAModel {128 0 0 128}
+{91 17 0 0} to {0 0 0 0} and back to {0 0 0 0}
+{200 100 50 3} to {2 1 0 3} and back to {170 85 0 3}
+color.NRGBA over white {255 127 127 255}
+color.RGBA over white {127 127 127 255}

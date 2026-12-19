@@ -1,0 +1,3 @@
+indices 1 2 opaque false
+after write through view 0 opaque true
+after palette change 1 {255 0 0 255} {255 0 0 255}

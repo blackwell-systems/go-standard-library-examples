@@ -1,0 +1,4 @@
+(0,0)-(2,2) stride 8
+{91 17 0 0} {60 0 0 128}
+crop has too many pixels
+crop is empty or outside the image

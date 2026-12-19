@@ -12,13 +12,10 @@ import (
 
 var errAdmission = errors.New("image admission rejected")
 
-// tag::image-budget[]
 func admitDimensions(w, h, maxPixels int) bool {
 	return w > 0 && h > 0 && maxPixels > 0 &&
 		w <= maxPixels/h
 }
-
-// end::image-budget[]
 
 func admit(r io.Reader, maxBytes int64, maxPixels int) (image.Image, error) {
 	if maxBytes < 0 || maxBytes == math.MaxInt64 {
@@ -31,7 +28,6 @@ func admit(r io.Reader, maxBytes int64, maxPixels int) (image.Image, error) {
 	if int64(len(wire)) > maxBytes {
 		return nil, errAdmission
 	}
-	// tag::image-config-check[]
 	cfg, kind, err := image.DecodeConfig(bytes.NewReader(wire))
 	if err != nil {
 		return nil, err
@@ -39,7 +35,6 @@ func admit(r io.Reader, maxBytes int64, maxPixels int) (image.Image, error) {
 	if !admitDimensions(cfg.Width, cfg.Height, maxPixels) {
 		return nil, errAdmission
 	}
-	// end::image-config-check[]
 	img, actual, err := image.Decode(bytes.NewReader(wire))
 	if err != nil {
 		return nil, err

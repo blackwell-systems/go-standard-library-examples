@@ -1,0 +1,6 @@
+(-2,3)-(1,5) stride 12 offset 20 bytes 24
+(-1,3)-(1,5) stride 12 offset 16 bytes 20
+(-1,3)-(1,5) stride 8 offset 12 bytes 16
+parent 90
+copy 70
+outside (0,0)-(0,0)

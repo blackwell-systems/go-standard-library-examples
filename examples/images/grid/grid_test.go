@@ -8,7 +8,6 @@ import (
 )
 
 func TestGeometry(t *testing.T) {
-	// tag::half-open[]
 	r := image.Rect(-2, 3, 2, 5)
 	if r.Size() != image.Pt(4, 2) {
 		t.Fatal(r.Size())
@@ -16,7 +15,6 @@ func TestGeometry(t *testing.T) {
 	if !r.Min.In(r) || r.Max.In(r) || !image.Pt(1, 4).In(r) {
 		t.Fatal("half-open domain")
 	}
-	// end::half-open[]
 	if got := r.Intersect(image.Rect(0, 2, 5, 4)); got != image.Rect(0, 3, 2, 4) {
 		t.Fatal(got)
 	}
@@ -40,13 +38,11 @@ func TestSubimageOwnership(t *testing.T) {
 	if parent.Stride != 12 || len(parent.Pix) != 24 || parent.PixOffset(0, 4) != 20 {
 		t.Fatal("packed layout")
 	}
-	// tag::subimage-copy[]
 	sub := parent.SubImage(image.Rect(-1, 3, 3, 5)).(*image.RGBA)
 	sub.SetRGBA(0, 4, color.RGBA{R: 70, A: 255})
 	dst := image.NewRGBA(sub.Bounds())
 	draw.Draw(dst, dst.Bounds(), sub, sub.Bounds().Min, draw.Src)
 	sub.SetRGBA(0, 4, color.RGBA{R: 90, A: 255})
-	// end::subimage-copy[]
 	if sub.Bounds() != image.Rect(-1, 3, 1, 5) || sub.Stride != parent.Stride || sub.PixOffset(0, 4) != 16 {
 		t.Fatal("subimage descriptor")
 	}
@@ -63,7 +59,6 @@ func TestSubimageOwnership(t *testing.T) {
 }
 
 func TestAssociatedAlpha(t *testing.T) {
-	// tag::alpha-representation[]
 	straight := color.NRGBA{R: 255, A: 128}
 	r, g, b, a := straight.RGBA()
 	associated := color.RGBAModel.Convert(straight).(color.RGBA)
@@ -73,7 +68,6 @@ func TestAssociatedAlpha(t *testing.T) {
 	if associated != (color.RGBA{R: 128, A: 128}) {
 		t.Fatal(associated)
 	}
-	// end::alpha-representation[]
 	hidden := color.NRGBA{R: 255, G: 90, A: 0}
 	if got := color.RGBAModel.Convert(hidden).(color.RGBA); got != (color.RGBA{}) {
 		t.Fatal(got)
@@ -98,13 +92,11 @@ func TestDrawClippingAndOperators(t *testing.T) {
 		src.SetRGBA(x, 0, color.RGBA{R: uint8(x * 10), A: 255})
 	}
 	dst := image.NewRGBA(image.Rect(1, 0, 3, 1))
-	// tag::draw-clip[]
 	draw.Draw(dst, image.Rect(0, 0, 3, 1), src,
 		image.Pt(10, 0), draw.Src)
 	if dst.RGBAAt(1, 0).R != 110 || dst.RGBAAt(2, 0).R != 120 {
 		t.Fatal("source alignment changed after clipping")
 	}
-	// end::draw-clip[]
 	bounds := image.Rect(0, 0, 1, 1)
 	dst = image.NewRGBA(bounds)
 	blue := color.RGBA{B: 255, A: 255}

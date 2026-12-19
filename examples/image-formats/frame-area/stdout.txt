@@ -1,0 +1,3 @@
+configuration 40000 pixels
+all frames 2000000 pixels
+over 50 pixels per byte: true

@@ -8,7 +8,6 @@ import (
 	"testing"
 )
 
-// tag::animation-model[]
 func animation() *gif.GIF {
 	palette := color.Palette{color.Black, color.White}
 	first := image.NewPaletted(image.Rect(0, 0, 4, 3), palette)
@@ -26,9 +25,6 @@ func animation() *gif.GIF {
 	}
 }
 
-// end::animation-model[]
-
-// tag::animation-read[]
 func TestFrameGeometry(t *testing.T) {
 	var b bytes.Buffer
 	if err := gif.EncodeAll(&b, animation()); err != nil {
@@ -55,8 +51,6 @@ func TestFrameGeometry(t *testing.T) {
 	}
 }
 
-// end::animation-read[]
-
 func TestInvalidAnimation(t *testing.T) {
 	for _, tc := range []struct {
 		name   string
@@ -76,7 +70,6 @@ func TestInvalidAnimation(t *testing.T) {
 	}
 }
 
-// tag::frame-budget[]
 func framesFit(g *gif.GIF, maxFrames, maxPixels int) bool {
 	if maxFrames < 1 || maxPixels < 0 || len(g.Image) > maxFrames {
 		return false
@@ -94,8 +87,6 @@ func framesFit(g *gif.GIF, maxFrames, maxPixels int) bool {
 	}
 	return true
 }
-
-// end::frame-budget[]
 
 func TestPostDecodeBudget(t *testing.T) {
 	var b bytes.Buffer

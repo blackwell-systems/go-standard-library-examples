@@ -1,0 +1,3 @@
+gif  *image.Paletted unchanged false
+jpeg *image.YCbCr    unchanged false
+png  *image.NRGBA    unchanged true

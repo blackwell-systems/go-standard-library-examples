@@ -1,0 +1,4 @@
+error: <nil> gets 1 puts 1
+error: destination full gets 2 puts 2
+  bytes already written: 3
+error: <nil> gets 3 puts 3

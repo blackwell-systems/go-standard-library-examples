@@ -1,0 +1,4 @@
+Decode (0,0)-(4,3)
+DecodeAll 4 3 loop count 2
+  frame 0 (0,0)-(4,3) delay 3 disposal 1
+  frame 1 (2,1)-(4,3) delay 7 disposal 2

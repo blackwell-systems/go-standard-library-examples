@@ -1,0 +1,4 @@
+level  0 *image.NRGBA64 unchanged true
+level -1 *image.NRGBA64 unchanged true
+level -2 *image.NRGBA64 unchanged true
+level -3 *image.NRGBA64 unchanged true

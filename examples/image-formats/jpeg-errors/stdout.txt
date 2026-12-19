@@ -1,0 +1,5 @@
+whole file: complete image
+text: invalid
+12-bit samples: unsupported feature
+cut in header: unexpected end
+cut in pixels: invalid

@@ -1,0 +1,6 @@
+YStride 6 CStride 3
+(-1,-1) Y offset 14 C offset 4 {31 88 142}
+(1,1) Y offset 28 C offset 4 {79 88 142}
+(2,2) C offset 3 alpha 0
+(3,3) C offset 3 alpha 255
+opaque false
