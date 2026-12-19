@@ -1,0 +1,5 @@
+write: <nil>
+close: destination refused
+buffered write: <nil>
+buffered close: <nil>
+flush: destination refused 10

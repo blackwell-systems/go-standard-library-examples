@@ -1,0 +1,5 @@
+Trunc: q=-1 r=-3
+Floor: q=-2 r=1
+Round: q=-2 r=1
+Ceil: q=-1 r=-3
+7/2, Round, remainder only: -1

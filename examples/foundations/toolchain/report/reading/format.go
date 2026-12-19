@@ -1,4 +1,5 @@
 // tag::format[]
+
 package reading
 
 import "fmt"

@@ -1,0 +1,9 @@
+"1.25": 1.25, <nil>
+"1.25 ": 1.25, expected end of string, found ' '
+  rejected
+"1.25kg": 1.25, expected end of string, found 'k'
+  rejected
+"kg": <nil>, number has no digits
+  rejected
+"1e1000000000": +Inf, <nil>
+  rejected

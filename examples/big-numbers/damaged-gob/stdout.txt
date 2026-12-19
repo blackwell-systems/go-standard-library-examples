@@ -1,0 +1,3 @@
+integer: -48, error=false
+float: 1.25, error=true
+empty: 0 0, error=false

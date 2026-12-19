@@ -1,0 +1,4 @@
+"0x1_00": base 0=256 base 10=<nil>
+"010": base 0=8 base 10=10
+"256": base 0=256 base 10=256
+value=0x100

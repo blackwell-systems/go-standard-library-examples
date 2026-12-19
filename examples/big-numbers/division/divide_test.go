@@ -5,7 +5,7 @@ import (
 	"testing"
 )
 
-// Source candidate for Go 1.27.4 only. Independent bounded integer oracle.
+// roundedQuotient computes the expected pair with native integers.
 func roundedQuotient(a, b int64, mode big.RoundingMode) (int64, int64) {
 	q, r := a/b, a%b
 	if r == 0 {
@@ -72,8 +72,8 @@ func TestDividePolicies127(t *testing.T) {
 					if qOut != nil || rOut != nil {
 						t.Fatal("nil outputs", a, b, m)
 					}
-					// Output aliases dividend, distinct remainder. Keep the known r==y
-					// candidate discrepancy in the separate pinned diagnostic review.
+					// The quotient may replace the dividend. The remainder needs
+					// its own storage: see the division-alias example.
 					qOut, rOut = x.Divide(x, y, r, m)
 					if qOut != x || rOut != r || x.Int64() != wantQ || r.Cmp(wr) != 0 {
 						t.Fatal("alias dividend", a, b, m)

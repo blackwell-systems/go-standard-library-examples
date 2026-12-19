@@ -1,8 +1,6 @@
-ToNearestEven: 1.00 Below
-ToNearestAway: 1.25 Above
-ToZero: 1.00 Below
-AwayFromZero: 1.25 Above
-ToNegativeInf: 1.00 Below
-ToPositiveInf: 1.25 Above
-direct=1.25 staged=1.00
-value=1.125 accuracy=Below -> Exact
+ToNearestEven  1.00 Below  -1.00 Above
+ToNearestAway  1.25 Above  -1.25 Below
+ToZero         1.00 Below  -1.00 Above
+AwayFromZero   1.25 Above  -1.25 Below
+ToNegativeInf  1.00 Below  -1.25 Below
+ToPositiveInf  1.25 Above  -1.00 Above

@@ -1,0 +1,6 @@
+first: true {0 1} <nil>
+context: context canceled
+second: context canceled
+third: false {0 1} <nil>
+shutdown: <nil> <nil>
+after shutdown: state owner stopped

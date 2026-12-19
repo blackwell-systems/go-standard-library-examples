@@ -1,0 +1,4 @@
+1/8: digits=3 exact=true text=0.125
+1/6: digits=1 exact=false text=0.2
+0.13 -0.13 -0.00
+0.12

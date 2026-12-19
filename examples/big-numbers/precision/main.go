@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bufio"
 	"fmt"
 	"io"
 	"math/big"
@@ -8,37 +9,20 @@ import (
 )
 
 func run(out io.Writer) error {
+	w := bufio.NewWriter(out)
 	// tag::rounding-midpoint[]
-	x := big.NewRat(9, 8)
+	x, y := big.NewRat(9, 8), big.NewRat(-9, 8)
 	for _, mode := range []big.RoundingMode{
 		big.ToNearestEven, big.ToNearestAway, big.ToZero,
 		big.AwayFromZero, big.ToNegativeInf, big.ToPositiveInf,
 	} {
-		f := new(big.Float).SetPrec(3).SetMode(mode).SetRat(x)
-		if _, err := fmt.Fprintf(out, "%s: %s %s\n",
-			mode, f.Text('f', 2), f.Acc()); err != nil {
-			return err
-		}
+		p := new(big.Float).SetPrec(3).SetMode(mode).SetRat(x)
+		n := new(big.Float).SetPrec(3).SetMode(mode).SetRat(y)
+		fmt.Fprintf(w, "%-13s  %.2f %s  %.2f %s\n",
+			mode, p, p.Acc(), n, n.Acc())
 	}
 	// end::rounding-midpoint[]
-	// tag::double-rounding[]
-	x.SetFrac64(37, 32)
-	direct := new(big.Float).SetPrec(3).SetRat(x)
-	staged := new(big.Float).SetPrec(4).SetRat(x)
-	staged.SetPrec(3)
-	if _, err := fmt.Fprintf(out, "direct=%s staged=%s\n",
-		direct.Text('f', 2), staged.Text('f', 2)); err != nil {
-		return err
-	}
-	// end::double-rounding[]
-	// tag::precision-history[]
-	f := new(big.Float).SetPrec(4).SetRat(big.NewRat(7, 6))
-	before := f.Acc()
-	f.SetPrec(12)
-	_, err := fmt.Fprintf(out, "value=%s accuracy=%s -> %s\n",
-		f.Text('f', 3), before, f.Acc())
-	// end::precision-history[]
-	return err
+	return w.Flush()
 }
 
 func main() {

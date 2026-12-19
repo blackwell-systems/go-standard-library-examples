@@ -1,55 +1,10 @@
-package tasks
+package main
 
 import (
 	"context"
 	"errors"
-	"sync"
 	"sync/atomic"
 	"testing"
-)
-
-type task func(context.Context) error
-
-// tag::collect-all[]
-func collectAll(ctx context.Context, tasks []task) []error {
-	results := make([]error, len(tasks))
-	var wg sync.WaitGroup
-	for i, run := range tasks {
-		wg.Go(func() {
-			results[i] = run(ctx)
-		})
-	}
-	wg.Wait()
-	return results
-}
-
-// end::collect-all[]
-
-// tag::fail-fast[]
-func failFast(parent context.Context, tasks []task) error {
-	ctx, cancel := context.WithCancelCause(parent)
-	defer cancel(nil)
-	if ctx.Err() != nil {
-		return context.Cause(ctx)
-	}
-	var wg sync.WaitGroup
-	for _, run := range tasks {
-		wg.Go(func() {
-			if err := run(ctx); err != nil {
-				cancel(err)
-			}
-		})
-	}
-	wg.Wait()
-	return context.Cause(ctx)
-}
-
-// end::fail-fast[]
-
-var (
-	errFirst   = errors.New("first task failed")
-	errSecond  = errors.New("second task failed")
-	errCleanup = errors.New("peer cleanup failed")
 )
 
 func TestCollectAll(t *testing.T) {
@@ -59,24 +14,24 @@ func TestCollectAll(t *testing.T) {
 		func(context.Context) error {
 			<-second
 			finished.Add(1)
-			return errFirst
+			return errPrice
 		},
 		func(context.Context) error {
 			defer close(second)
 			finished.Add(1)
-			return errSecond
+			return errStock
 		},
 		func(context.Context) error {
 			finished.Add(1)
 			return nil
 		},
 	})
-	if len(got) != 3 || got[0] != errFirst || got[1] != errSecond ||
+	if len(got) != 3 || got[0] != errPrice || got[1] != errStock ||
 		got[2] != nil || finished.Load() != 3 {
 		t.Fatalf("slots = %v, finished = %d", got, finished.Load())
 	}
 	joined := errors.Join(got...)
-	if !errors.Is(joined, errFirst) || !errors.Is(joined, errSecond) {
+	if !errors.Is(joined, errPrice) || !errors.Is(joined, errStock) {
 		t.Fatalf("joined = %v", joined)
 	}
 }
@@ -93,7 +48,7 @@ func TestFailFastWaitsForCleanup(t *testing.T) {
 		got = failFast(context.Background(), []task{
 			func(context.Context) error {
 				<-started
-				return errFirst
+				return errPrice
 			},
 			func(ctx context.Context) error {
 				close(started)
@@ -101,7 +56,7 @@ func TestFailFastWaitsForCleanup(t *testing.T) {
 				observed <- context.Cause(ctx)
 				<-release
 				close(cleaned)
-				return errCleanup
+				return errAudit
 			},
 		})
 	}()
@@ -112,7 +67,7 @@ func TestFailFastWaitsForCleanup(t *testing.T) {
 		}
 		<-done
 	}()
-	if cause := <-observed; cause != errFirst {
+	if cause := <-observed; cause != errPrice {
 		t.Fatalf("peer cause = %v", cause)
 	}
 	select {
@@ -128,20 +83,20 @@ func TestFailFastWaitsForCleanup(t *testing.T) {
 	default:
 		t.Fatal("cleanup not observed before return")
 	}
-	if got != errFirst || errors.Is(got, errCleanup) {
+	if got != errPrice || errors.Is(got, errAudit) {
 		t.Fatalf("returned cause = %v", got)
 	}
 }
 
 func TestParentCause(t *testing.T) {
 	parent, cancel := context.WithCancelCause(context.Background())
-	cancel(errSecond)
+	cancel(errStock)
 	var calls atomic.Int32
 	got := failFast(parent, []task{func(context.Context) error {
 		calls.Add(1)
-		return errFirst
+		return errPrice
 	}})
-	if got != errSecond || calls.Load() != 0 {
+	if got != errStock || calls.Load() != 0 {
 		t.Fatalf("cause = %v, calls = %d", got, calls.Load())
 	}
 }

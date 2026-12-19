@@ -1,0 +1,3 @@
+Neg: -8 Above
+Sub: -8 Above
+Neg, then Set: -6 Above

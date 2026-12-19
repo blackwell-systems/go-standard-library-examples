@@ -1,0 +1,7 @@
+ReadFull: 3 <nil>
+Fill: 3 checksum mismatch
+complete: ["oak" "" "elm"] <nil>
+cut header: [] unexpected EOF
+cut body: [] unexpected EOF
+extra byte: [] input exceeds the byte budget
+long record: [] record exceeds the size limit

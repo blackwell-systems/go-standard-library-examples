@@ -7,7 +7,7 @@ import (
 	"testing"
 )
 
-// Source candidate for the pinned toolchain; not executed by Go 1.23.2.
+// TestAppendText127 compares AppendText, added in Go 1.24, with MarshalText.
 func TestAppendText127(t *testing.T) {
 	type textValue interface {
 		encoding.TextAppender

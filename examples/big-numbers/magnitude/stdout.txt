@@ -1,0 +1,3 @@
+positive=0102 negative=0102
+decoded=258
+padded=00000102

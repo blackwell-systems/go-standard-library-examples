@@ -1,4 +1,4 @@
-package cleanup
+package main
 
 import (
 	"context"
@@ -6,37 +6,6 @@ import (
 	"sync"
 	"testing"
 )
-
-var (
-	errWork  = errors.New("task failed")
-	errClose = errors.New("resource close failed")
-)
-
-type task func(context.Context) error
-
-// tag::join-then-close[]
-func execute(ctx context.Context, work []task,
-	closeOwned func() error) error {
-	ctx, cancel := context.WithCancelCause(ctx)
-	defer cancel(nil)
-	if ctx.Err() != nil {
-		return errors.Join(context.Cause(ctx), closeOwned())
-	}
-	var wg sync.WaitGroup
-	for _, fn := range work {
-		wg.Add(1)
-		go func() {
-			defer wg.Done()
-			if err := fn(ctx); err != nil {
-				cancel(err)
-			}
-		}()
-	}
-	wg.Wait()
-	return errors.Join(context.Cause(ctx), closeOwned())
-}
-
-// end::join-then-close[]
 
 func TestFailureAndCleanup(t *testing.T) {
 	entered := make(chan struct{})

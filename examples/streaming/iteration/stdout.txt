@@ -1,0 +1,8 @@
+range: "oak" <nil>
+closed, 1 unread
+pull: "oak" <nil> true
+closed, 1 unread
+after stop: false
+all: "oak" <nil>
+all: "" unexpected EOF
+closed, 0 unread

@@ -1,0 +1,6 @@
+separate atomics: -1 2
+one lock: 0 1
+release 0: false
+release -1: false
+release 9223372036854775807: false
+still: 0 1

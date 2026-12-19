@@ -1,0 +1,3 @@
+decoded="OAK" <nil>
+ten encoded bytes allowed: record exceeds budget
+published=2 kept=1f8b destination refused

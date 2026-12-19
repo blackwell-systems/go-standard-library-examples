@@ -2664,6 +2664,262 @@
     "stdout": "examples/big-numbers/representation/stdout.txt"
   },
   {
+    "id": "big-numbers-bits",
+    "action": "run",
+    "args": [
+      "./examples/big-numbers/bits"
+    ],
+    "stdout": "examples/big-numbers/bits/stdout.txt"
+  },
+  {
+    "id": "big-numbers-combinatorics",
+    "action": "run",
+    "args": [
+      "./examples/big-numbers/combinatorics"
+    ],
+    "stdout": "examples/big-numbers/combinatorics/stdout.txt"
+  },
+  {
+    "id": "big-numbers-copies",
+    "action": "run",
+    "args": [
+      "./examples/big-numbers/copies"
+    ],
+    "stdout": "examples/big-numbers/copies/stdout.txt"
+  },
+  {
+    "id": "big-numbers-damaged-gob",
+    "action": "run",
+    "args": [
+      "./examples/big-numbers/damaged-gob"
+    ],
+    "stdout": "examples/big-numbers/damaged-gob/stdout.txt"
+  },
+  {
+    "id": "big-numbers-divide",
+    "action": "run",
+    "args": [
+      "./examples/big-numbers/divide"
+    ],
+    "stdout": "examples/big-numbers/divide/stdout.txt"
+  },
+  {
+    "id": "big-numbers-division-alias",
+    "action": "run",
+    "args": [
+      "./examples/big-numbers/division-alias"
+    ],
+    "stdout": "examples/big-numbers/division-alias/stdout.txt"
+  },
+  {
+    "id": "big-numbers-double-rounding",
+    "action": "run",
+    "args": [
+      "./examples/big-numbers/double-rounding"
+    ],
+    "stdout": "examples/big-numbers/double-rounding/stdout.txt"
+  },
+  {
+    "id": "big-numbers-euclidean",
+    "action": "run",
+    "args": [
+      "./examples/big-numbers/euclidean"
+    ],
+    "stdout": "examples/big-numbers/euclidean/stdout.txt"
+  },
+  {
+    "id": "big-numbers-float-input",
+    "action": "run",
+    "args": [
+      "./examples/big-numbers/float-input"
+    ],
+    "stdout": "examples/big-numbers/float-input/stdout.txt"
+  },
+  {
+    "id": "big-numbers-float-integers",
+    "action": "run",
+    "args": [
+      "./examples/big-numbers/float-integers"
+    ],
+    "stdout": "examples/big-numbers/float-integers/stdout.txt"
+  },
+  {
+    "id": "big-numbers-float-parse",
+    "action": "run",
+    "args": [
+      "./examples/big-numbers/float-parse"
+    ],
+    "stdout": "examples/big-numbers/float-parse/stdout.txt"
+  },
+  {
+    "id": "big-numbers-float-sign",
+    "action": "run",
+    "args": [
+      "./examples/big-numbers/float-sign"
+    ],
+    "stdout": "examples/big-numbers/float-sign/stdout.txt"
+  },
+  {
+    "id": "big-numbers-float-sqrt",
+    "action": "run",
+    "args": [
+      "./examples/big-numbers/float-sqrt"
+    ],
+    "stdout": "examples/big-numbers/float-sqrt/stdout.txt"
+  },
+  {
+    "id": "big-numbers-float-state",
+    "action": "run",
+    "args": [
+      "./examples/big-numbers/float-state"
+    ],
+    "stdout": "examples/big-numbers/float-state/stdout.txt"
+  },
+  {
+    "id": "big-numbers-float-text",
+    "action": "run",
+    "args": [
+      "./examples/big-numbers/float-text"
+    ],
+    "stdout": "examples/big-numbers/float-text/stdout.txt"
+  },
+  {
+    "id": "big-numbers-formatting",
+    "action": "run",
+    "args": [
+      "./examples/big-numbers/formatting"
+    ],
+    "stdout": "examples/big-numbers/formatting/stdout.txt"
+  },
+  {
+    "id": "big-numbers-gcd",
+    "action": "run",
+    "args": [
+      "./examples/big-numbers/gcd"
+    ],
+    "stdout": "examples/big-numbers/gcd/stdout.txt"
+  },
+  {
+    "id": "big-numbers-integer-float",
+    "action": "run",
+    "args": [
+      "./examples/big-numbers/integer-float"
+    ],
+    "stdout": "examples/big-numbers/integer-float/stdout.txt"
+  },
+  {
+    "id": "big-numbers-integer-text",
+    "action": "run",
+    "args": [
+      "./examples/big-numbers/integer-text"
+    ],
+    "stdout": "examples/big-numbers/integer-text/stdout.txt"
+  },
+  {
+    "id": "big-numbers-json-numbers",
+    "action": "run",
+    "args": [
+      "./examples/big-numbers/json-numbers"
+    ],
+    "stdout": "examples/big-numbers/json-numbers/stdout.txt"
+  },
+  {
+    "id": "big-numbers-magnitude",
+    "action": "run",
+    "args": [
+      "./examples/big-numbers/magnitude"
+    ],
+    "stdout": "examples/big-numbers/magnitude/stdout.txt"
+  },
+  {
+    "id": "big-numbers-modular-cases",
+    "action": "run",
+    "args": [
+      "./examples/big-numbers/modular-cases"
+    ],
+    "stdout": "examples/big-numbers/modular-cases/stdout.txt"
+  },
+  {
+    "id": "big-numbers-narrowing",
+    "action": "run",
+    "args": [
+      "./examples/big-numbers/narrowing"
+    ],
+    "stdout": "examples/big-numbers/narrowing/stdout.txt"
+  },
+  {
+    "id": "big-numbers-precision-history",
+    "action": "run",
+    "args": [
+      "./examples/big-numbers/precision-history"
+    ],
+    "stdout": "examples/big-numbers/precision-history/stdout.txt"
+  },
+  {
+    "id": "big-numbers-rational-decimal",
+    "action": "run",
+    "args": [
+      "./examples/big-numbers/rational-decimal"
+    ],
+    "stdout": "examples/big-numbers/rational-decimal/stdout.txt"
+  },
+  {
+    "id": "big-numbers-rational-float",
+    "action": "run",
+    "args": [
+      "./examples/big-numbers/rational-float"
+    ],
+    "stdout": "examples/big-numbers/rational-float/stdout.txt"
+  },
+  {
+    "id": "big-numbers-rational-input",
+    "action": "run",
+    "args": [
+      "./examples/big-numbers/rational-input"
+    ],
+    "stdout": "examples/big-numbers/rational-input/stdout.txt"
+  },
+  {
+    "id": "big-numbers-rational-parts",
+    "action": "run",
+    "args": [
+      "./examples/big-numbers/rational-parts"
+    ],
+    "stdout": "examples/big-numbers/rational-parts/stdout.txt"
+  },
+  {
+    "id": "big-numbers-rational-text",
+    "action": "run",
+    "args": [
+      "./examples/big-numbers/rational-text"
+    ],
+    "stdout": "examples/big-numbers/rational-text/stdout.txt"
+  },
+  {
+    "id": "big-numbers-roots",
+    "action": "run",
+    "args": [
+      "./examples/big-numbers/roots"
+    ],
+    "stdout": "examples/big-numbers/roots/stdout.txt"
+  },
+  {
+    "id": "big-numbers-shifts",
+    "action": "run",
+    "args": [
+      "./examples/big-numbers/shifts"
+    ],
+    "stdout": "examples/big-numbers/shifts/stdout.txt"
+  },
+  {
+    "id": "big-numbers-shortest",
+    "action": "run",
+    "args": [
+      "./examples/big-numbers/shortest"
+    ],
+    "stdout": "examples/big-numbers/shortest/stdout.txt"
+  },
+  {
     "id": "random-legacy",
     "action": "run",
     "args": [
@@ -4832,10 +5088,11 @@
   },
   {
     "id": "streaming-composition",
-    "action": "test",
+    "action": "run",
     "args": [
       "./examples/streaming/composition"
-    ]
+    ],
+    "stdout": "examples/streaming/composition/stdout.txt"
   },
   {
     "id": "streaming-ordered",
@@ -4846,38 +5103,58 @@
   },
   {
     "id": "concurrent-systems-tasks",
-    "action": "test",
+    "action": "run",
     "args": [
       "./examples/concurrent-systems/tasks"
-    ]
+    ],
+    "stdout": "examples/concurrent-systems/tasks/stdout.txt"
   },
   {
     "id": "concurrent-systems-admission",
-    "action": "test",
+    "action": "run",
     "args": [
       "./examples/concurrent-systems/admission"
+    ],
+    "stdout": "examples/concurrent-systems/admission/stdout.txt"
+  },
+  {
+    "id": "concurrent-systems-pool",
+    "action": "test",
+    "args": [
+      "./examples/concurrent-systems/admission/pool"
     ]
+  },
+  {
+    "id": "concurrent-systems-shutdown",
+    "action": "run",
+    "args": [
+      "./examples/concurrent-systems/shutdown"
+    ],
+    "stdout": "examples/concurrent-systems/shutdown/stdout.txt"
   },
   {
     "id": "concurrent-systems-liveness",
-    "action": "test",
+    "action": "run",
     "args": [
       "./examples/concurrent-systems/liveness"
-    ]
+    ],
+    "stdout": "examples/concurrent-systems/liveness/stdout.txt"
   },
   {
     "id": "concurrent-systems-invariant",
-    "action": "test",
+    "action": "run",
     "args": [
       "./examples/concurrent-systems/invariant"
-    ]
+    ],
+    "stdout": "examples/concurrent-systems/invariant/stdout.txt"
   },
   {
     "id": "concurrent-systems-owner",
-    "action": "test",
+    "action": "run",
     "args": [
       "./examples/concurrent-systems/owner"
-    ]
+    ],
+    "stdout": "examples/concurrent-systems/owner/stdout.txt"
   },
   {
     "id": "image-formats-codecs",
@@ -4965,17 +5242,83 @@
   },
   {
     "id": "streaming-delivery",
-    "action": "test",
+    "action": "run",
     "args": [
       "./examples/streaming/delivery"
-    ]
+    ],
+    "stdout": "examples/streaming/delivery/stdout.txt"
+  },
+  {
+    "id": "streaming-completion",
+    "action": "run",
+    "args": [
+      "./examples/streaming/completion"
+    ],
+    "stdout": "examples/streaming/completion/stdout.txt"
+  },
+  {
+    "id": "streaming-endings",
+    "action": "run",
+    "args": [
+      "./examples/streaming/endings"
+    ],
+    "stdout": "examples/streaming/endings/stdout.txt"
+  },
+  {
+    "id": "streaming-fanout",
+    "action": "run",
+    "args": [
+      "./examples/streaming/fanout"
+    ],
+    "stdout": "examples/streaming/fanout/stdout.txt"
+  },
+  {
+    "id": "streaming-incremental",
+    "action": "run",
+    "args": [
+      "./examples/streaming/incremental"
+    ],
+    "stdout": "examples/streaming/incremental/stdout.txt"
+  },
+  {
+    "id": "streaming-iteration",
+    "action": "run",
+    "args": [
+      "./examples/streaming/iteration"
+    ],
+    "stdout": "examples/streaming/iteration/stdout.txt"
+  },
+  {
+    "id": "streaming-limits",
+    "action": "run",
+    "args": [
+      "./examples/streaming/limits"
+    ],
+    "stdout": "examples/streaming/limits/stdout.txt"
+  },
+  {
+    "id": "streaming-refusal",
+    "action": "run",
+    "args": [
+      "./examples/streaming/refusal"
+    ],
+    "stdout": "examples/streaming/refusal/stdout.txt"
+  },
+  {
+    "id": "streaming-window",
+    "action": "run",
+    "args": [
+      "./examples/streaming/window"
+    ],
+    "stdout": "examples/streaming/window/stdout.txt"
   },
   {
     "id": "concurrent-systems-cleanup",
-    "action": "test",
+    "action": "run",
     "args": [
       "./examples/concurrent-systems/cleanup"
-    ]
+    ],
+    "stdout": "examples/concurrent-systems/cleanup/stdout.txt"
   },
   {
     "id": "image-formats-encode",

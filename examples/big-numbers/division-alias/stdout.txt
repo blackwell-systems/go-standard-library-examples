@@ -1,0 +1,4 @@
+separate: q=2 r=1
+r is y:   q=3 r=-0
+separate: q=-4 m=1
+m is y:   q=-2 m=0

@@ -1,4 +1,4 @@
-package reading
+package toolchain
 
 import (
 	"os"
@@ -17,7 +17,7 @@ func TestTargetFiles(t *testing.T) {
 	} {
 		t.Run(tc.os, func(t *testing.T) {
 			cmd := exec.Command("go", "list", "-f",
-				"{{join .GoFiles \" \"}}", "./testdata/target")
+				"{{join .GoFiles \" \"}}", "./report/reading/testdata/target")
 			cmd.Env = append(cmd.Environ(), "GOOS="+tc.os,
 				"GOARCH=amd64", "CGO_ENABLED=0", "GOFLAGS=",
 				"GOENV=off", "GOTOOLCHAIN=local", "GOWORK=off")
@@ -33,12 +33,12 @@ func TestTargetFiles(t *testing.T) {
 }
 
 func TestDiagnosisOutput(t *testing.T) {
-	want, err := os.ReadFile("go-list.txt")
+	want, err := os.ReadFile("report/reading/go-list.txt")
 	if err != nil {
 		t.Fatal(err)
 	}
 	cmd := exec.Command("go", "list", "-f",
-		"{{.Name}} {{.GoFiles}} {{.TestGoFiles}}", ".")
+		"{{.Name}} {{.GoFiles}} {{.TestGoFiles}}", "./report/reading")
 	cmd.Env = append(cmd.Environ(), "GOFLAGS=", "GOENV=off",
 		"GOTOOLCHAIN=local", "GOWORK=off")
 	got, err := cmd.CombinedOutput()

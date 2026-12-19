@@ -1,0 +1,6 @@
+B: <nil>
+C: queue full
+D: context deadline exceeded
+E: <nil>
+F: pool closed
+ran: [A B E]

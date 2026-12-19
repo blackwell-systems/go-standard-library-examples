@@ -173,7 +173,7 @@ func (w *failingWriter) Write(p []byte) (int, error) {
 }
 func TestWriteErrors(t *testing.T) {
 	sentinel := errors.New("injected writer failure")
-	for k := 1; k <= 4; k++ {
+	for k := 1; k <= 1; k++ {
 		w := &failingWriter{failAt: k, err: sentinel}
 		if err := run(w); !errors.Is(err, sentinel) || w.calls != k {
 			t.Fatal(k, w.calls, err)

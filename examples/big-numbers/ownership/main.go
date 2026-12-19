@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bufio"
 	"fmt"
 	"io"
 	"math/big"
@@ -8,6 +9,7 @@ import (
 )
 
 func run(out io.Writer) error {
+	w := bufio.NewWriter(out)
 	// tag::receiver-ownership[]
 	x, y := big.NewInt(7), big.NewInt(5)
 	var sum big.Int
@@ -15,30 +17,10 @@ func run(out io.Writer) error {
 	alias := x
 	copyOfX := new(big.Int).Set(x)
 	x.Add(x, y)
-	if _, err := fmt.Fprintf(out,
-		"sum=%s alias=%s copy=%s\n", &sum, alias, copyOfX); err != nil {
-		return err
-	}
+	fmt.Fprintf(w, "sum=%s x=%s alias=%s copy=%s\n",
+		&sum, x, alias, copyOfX)
 	// end::receiver-ownership[]
-	// tag::rational-copy[]
-	a := big.NewRat(1, 3)
-	b := new(big.Rat).Set(a)
-	a.Add(a, big.NewRat(1, 6))
-	if _, err := fmt.Fprintf(out, "rat=%s copy=%s\n",
-		a.RatString(), b.RatString()); err != nil {
-		return err
-	}
-	// end::rational-copy[]
-	// tag::float-copy-policy[]
-	f := new(big.Float).SetPrec(3).SetRat(big.NewRat(21, 16))
-	g := new(big.Float).SetPrec(2).SetMode(big.ToPositiveInf)
-	g.Set(f)
-	h := new(big.Float).Copy(f)
-	_, err := fmt.Fprintf(out, "set=%s/%d/%s copy=%s/%d/%s\n",
-		g.Text('f', 2), g.Prec(), g.Mode(),
-		h.Text('f', 2), h.Prec(), h.Mode())
-	// end::float-copy-policy[]
-	return err
+	return w.Flush()
 }
 
 func main() {

@@ -1,0 +1,4 @@
+x=-9 shallow=9 safe=7
+1.25 3 ToNearestEven Below
+1.50 2 ToPositiveInf Above
+1.25 3 ToNearestEven Below

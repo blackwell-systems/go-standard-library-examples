@@ -1,0 +1,6 @@
+full window: {Admitted:2 Emitted:0 Pending:1}
+published a
+published b
+published c
+published d
+finished: {Admitted:4 Emitted:4 Pending:0}

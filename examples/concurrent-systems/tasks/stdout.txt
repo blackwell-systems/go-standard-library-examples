@@ -1,0 +1,7 @@
+task 0: price lookup failed
+task 1: stock lookup failed
+task 2: <nil>
+joined: "price lookup failed\nstock lookup failed"
+peer: ["canceled: stock lookup failed" "reservation returned"]
+group: stock lookup failed
+canceled parent: client disconnected, 0 calls

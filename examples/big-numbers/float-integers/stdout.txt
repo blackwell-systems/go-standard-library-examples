@@ -1,0 +1,4 @@
+integer=-2 Above rational=-11/4
+2.75: 2 Below, 2 Exact
+-1: -1 Exact, 0 Above
+1e+30: 9223372036854775807 Below, 18446744073709551615 Below

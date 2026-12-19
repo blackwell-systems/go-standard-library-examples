@@ -1,0 +1,7 @@
+waiting caller: pool closed
+in time: true
+ran: [A B]
+in time: false
+  A canceled
+  A returned its units
+  B not begun: context canceled

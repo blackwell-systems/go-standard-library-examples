@@ -1,0 +1,4 @@
+2^-3: 0.12 equal=false
+2^-3: 0x1p-03 equal=true
+2^-24: 5.960464477539062e-08 equal=false
+2^-24: 0x1p-24 equal=true

@@ -1,4 +1,5 @@
 // tag::program[]
+
 package main
 
 import "fmt"
