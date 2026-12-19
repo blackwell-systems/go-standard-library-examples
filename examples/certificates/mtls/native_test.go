@@ -81,7 +81,7 @@ func serverConfig(c credentials, v uint16,
 		ClientCAs:    c.roots,
 		MinVersion:   v,
 		MaxVersion:   v,
-		Time:         func() time.Time { return at }, // fixture clock
+		Time:         func() time.Time { return at }, // fixed clock
 	}
 }
 

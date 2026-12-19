@@ -51,7 +51,7 @@ func inspect(out io.Writer, archive []byte) error {
 	if err != nil {
 		return err
 	}
-	// This is a known tiny fixture, not an untrusted size policy.
+	// This is a known tiny archive, not an untrusted size policy.
 	p, err := io.ReadAll(r)
 	if err != nil {
 		return err
