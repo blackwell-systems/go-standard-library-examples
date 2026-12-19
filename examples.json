@@ -2891,24 +2891,27 @@
   },
   {
     "id": "network-stream",
-    "action": "test",
+    "action": "run",
     "args": [
       "./examples/network/stream"
-    ]
+    ],
+    "stdout": "examples/network/stream/stdout.txt"
   },
   {
     "id": "network-tcp",
-    "action": "test",
+    "action": "run",
     "args": [
       "./examples/network/tcp"
-    ]
+    ],
+    "stdout": "examples/network/tcp/stdout.txt"
   },
   {
     "id": "network-packet",
-    "action": "test",
+    "action": "run",
     "args": [
       "./examples/network/packet"
-    ]
+    ],
+    "stdout": "examples/network/packet/stdout.txt"
   },
   {
     "id": "certificates-ech",
@@ -2919,31 +2922,35 @@
   },
   {
     "id": "network-resolver",
-    "action": "test",
+    "action": "run",
     "args": [
       "./examples/network/resolver"
-    ]
+    ],
+    "stdout": "examples/network/resolver/stdout.txt"
   },
   {
     "id": "network-interfaces",
-    "action": "test",
+    "action": "run",
     "args": [
       "./examples/network/interfaces"
-    ]
+    ],
+    "stdout": "examples/network/interfaces/stdout.txt"
   },
   {
     "id": "network-local",
-    "action": "test",
+    "action": "run",
     "args": [
       "./examples/network/local"
-    ]
+    ],
+    "stdout": "examples/network/local/stdout.txt"
   },
   {
     "id": "network-transport",
-    "action": "test",
+    "action": "run",
     "args": [
       "./examples/network/transport"
-    ]
+    ],
+    "stdout": "examples/network/transport/stdout.txt"
   },
   {
     "id": "certificates-representation",
@@ -2954,10 +2961,75 @@
   },
   {
     "id": "network-representation",
-    "action": "test",
+    "action": "run",
     "args": [
       "./examples/network/representation"
-    ]
+    ],
+    "stdout": "examples/network/representation/stdout.txt"
+  },
+  {
+    "id": "network-buffers",
+    "action": "run",
+    "args": [
+      "./examples/network/buffers"
+    ],
+    "stdout": "examples/network/buffers/stdout.txt"
+  },
+  {
+    "id": "network-deadlines",
+    "action": "run",
+    "args": [
+      "./examples/network/deadlines"
+    ],
+    "stdout": "examples/network/deadlines/stdout.txt"
+  },
+  {
+    "id": "network-encodings",
+    "action": "run",
+    "args": [
+      "./examples/network/encodings"
+    ],
+    "stdout": "examples/network/encodings/stdout.txt"
+  },
+  {
+    "id": "network-errors",
+    "action": "run",
+    "args": [
+      "./examples/network/errors"
+    ],
+    "stdout": "examples/network/errors/stdout.txt"
+  },
+  {
+    "id": "network-legacy-ip",
+    "action": "run",
+    "args": [
+      "./examples/network/legacy-ip"
+    ],
+    "stdout": "examples/network/legacy-ip/stdout.txt"
+  },
+  {
+    "id": "network-prefixes",
+    "action": "run",
+    "args": [
+      "./examples/network/prefixes"
+    ],
+    "stdout": "examples/network/prefixes/stdout.txt"
+  },
+  {
+    "id": "network-query",
+    "action": "run",
+    "args": [
+      "./examples/network/query"
+    ],
+    "stdout": "examples/network/query/stdout.txt"
+  },
+  {
+    "id": "network-url-parts",
+    "action": "run",
+    "args": [
+      "./examples/network/url-parts"
+    ],
+    "stdout": "examples/network/url-parts/stdout.txt"
   },
   {
     "id": "http-exchange",
@@ -3798,6 +3870,21 @@
     "args": [
       "./examples/testing/slogcontract"
     ]
+  },
+  {
+    "id": "testing-lifetime",
+    "action": "test",
+    "args": [
+      "./examples/testing/lifetime"
+    ]
+  },
+  {
+    "id": "testing-readers",
+    "action": "run",
+    "args": [
+      "./examples/testing/readers"
+    ],
+    "stdout": "examples/testing/readers/stdout.txt"
   },
   {
     "id": "observability-diagnostics",

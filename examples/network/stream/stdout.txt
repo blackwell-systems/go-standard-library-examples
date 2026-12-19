@@ -1,0 +1,10 @@
+frame "oak"
+frame ""
+frame "x"
+end of stream
+"": frame "", error EOF, 0 unread
+"\x00": frame "", error unexpected EOF, 0 unread
+"\x00\x03": frame "", error unexpected EOF, 0 unread
+"\x00\x03o": frame "", error unexpected EOF, 0 unread
+"\x00\x04leaf": frame "", error frame exceeds limit, 4 unread
+"\x00\x00": frame "", error <nil>, 0 unread

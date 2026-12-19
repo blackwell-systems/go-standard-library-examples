@@ -9,6 +9,7 @@ import (
 	"testing/slogtest"
 )
 
+// tag::records[]
 func records(t *testing.T, b *bytes.Buffer) []map[string]any {
 	t.Helper()
 	d := json.NewDecoder(b)
@@ -25,6 +26,8 @@ func records(t *testing.T, b *bytes.Buffer) []map[string]any {
 		out = append(out, m)
 	}
 }
+
+// end::records[]
 
 // tag::handler-contract[]
 func TestHandlerContract(t *testing.T) {

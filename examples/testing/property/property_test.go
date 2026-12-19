@@ -47,7 +47,7 @@ func FuzzPair(f *testing.F) {
 	}
 	f.Fuzz(func(t *testing.T, s string) {
 		if len(s) > 64 {
-			t.Skip("outside fixture input budget")
+			t.Skip("longer than 64 bytes")
 		}
 		a, b, err := parse(s)
 		if valid(s) {
@@ -81,3 +81,15 @@ func TestQuickRoundTrip(t *testing.T) {
 }
 
 // end::quick-roundtrip[]
+
+// tag::benchmark[]
+func BenchmarkParse(b *testing.B) {
+	b.ReportAllocs()
+	for b.Loop() {
+		if _, _, err := parse("oak|ash"); err != nil {
+			b.Fatal(err)
+		}
+	}
+}
+
+// end::benchmark[]

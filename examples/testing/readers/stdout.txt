@@ -1,0 +1,6 @@
+OneByteReader 8 <nil> 8 <nil>
+HalfReader 8 <nil> 8 <nil>
+DataErrReader 4 <nil> 8 <nil>
+TimeoutReader 4 timeout 4 timeout
+ErrReader 0 disk failure 0 disk failure
+TruncateWriter 8 <nil> "oak"

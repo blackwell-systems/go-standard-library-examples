@@ -1,3 +1,8 @@
-path=/v1/oak/leaf
-escaped=/v1/oak%2Fleaf
-query=empty=&tag=a+b&tag=a%2Bb
+oak%2Fleaf: https://api.example.test/v1/oak%2Fleaf
+../other: https://api.example.test/other
+/v2/oak: https://api.example.test/v2/oak
+//other.example.test/x: destination outside URL policy
+https://api.example.test:443/x: destination outside URL policy
+#part: destination outside URL policy
+https://api.example.test/oak https://api.example.test/v1/oak
+https://api.example.test/v1/oak https://api.example.test/v1/oak

@@ -1,0 +1,5 @@
+before any operation: bad address, too many colons in address
+during dial: unknown network carrier-pigeon
+during dial: out of time
+during accept: out of time
+during accept: already closed

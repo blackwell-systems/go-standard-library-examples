@@ -4,7 +4,6 @@ import (
 	"errors"
 	"fmt"
 	"io"
-	"net"
 	"net/netip"
 	"os"
 )
@@ -24,34 +23,29 @@ func endpointKey(p netip.AddrPort) (netip.AddrPort, error) {
 
 // end::endpoint-key[]
 
-// tag::prefix-key[]
-func prefixKey(p netip.Prefix) (netip.Prefix, error) {
-	if !p.IsValid() {
-		return netip.Prefix{}, errors.New("invalid prefix")
+func run(w io.Writer) error {
+	// tag::endpoint-use[]
+	for _, s := range []string{
+		"192.0.2.9:443",
+		"[::ffff:192.0.2.9]:443",
+		"[fe80::1%eth0]:443",
+		"[fe80::1%eth1]:443",
+		"192.0.2.9:0",
+	} {
+		key, err := endpointKey(netip.MustParseAddrPort(s))
+		if err != nil {
+			fmt.Fprintf(w, "%s: %v\n", s, err)
+			continue
+		}
+		fmt.Fprintf(w, "%s -> %s\n", s, key)
 	}
-	return p.Masked(), nil
+	// end::endpoint-use[]
+	return nil
 }
 
-// end::prefix-key[]
-func run(w io.Writer) error {
-	a := net.ParseIP("192.0.2.9")
-	b := a.To4()
-	b[3] = 10
-	p := netip.MustParseAddrPort("[::ffff:192.0.2.9]:443")
-	q, e := endpointKey(p)
-	if e != nil {
-		return e
-	}
-	n, e := prefixKey(netip.MustParsePrefix("192.0.2.9/24"))
-	if e != nil {
-		return e
-	}
-	_, e = fmt.Fprintf(w, "legacy-alias=%s\nendpoint=%s\nprefix=%s\n", a, q, n)
-	return e
-}
 func main() {
-	if e := run(os.Stdout); e != nil {
-		fmt.Fprintln(os.Stderr, e)
+	if err := run(os.Stdout); err != nil {
+		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
 }

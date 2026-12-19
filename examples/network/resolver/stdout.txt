@@ -1,0 +1,6 @@
+oak.test. [192.0.2.17 192.0.2.18]
+mixed.test. candidate outside permitted prefix
+192.0.2.30 [192.0.2.30]
+absent.test. not found: true
+strict: false [192.0.2.17] temporary: false
+strict: true [] temporary: true

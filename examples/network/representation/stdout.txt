@@ -1,0 +1,7 @@
+Addr, text oak: true invalid IP
+Addr, no text: false invalid IP
+AddrPort, one byte: true 192.0.2.9:443
+Prefix, width 33: false invalid Prefix
+192.0.2.0/24 <nil>
+invalid Prefix invalid prefix
+invalid Prefix unexpected slice size

@@ -1,9 +1,8 @@
-package packet
+package main
 
 import (
 	"errors"
 	"net"
-	"net/netip"
 	"runtime"
 	"testing"
 	"time"
@@ -21,27 +20,6 @@ func socket(t *testing.T) *net.UDPConn {
 	}
 	return c
 }
-
-var errPacket = errors.New("packet exceeds limit")
-
-// tag::bounded-packet[]
-func readPacket(c *net.UDPConn, max int,
-) ([]byte, netip.AddrPort, error) {
-	if max < 0 || max > 65535 {
-		return nil, netip.AddrPort{}, errPacket
-	}
-	b := make([]byte, max+1)
-	n, peer, err := c.ReadFromUDPAddrPort(b)
-	if err != nil {
-		return nil, netip.AddrPort{}, err
-	}
-	if n > max {
-		return nil, netip.AddrPort{}, errPacket
-	}
-	return b[:n], peer, nil
-}
-
-// end::bounded-packet[]
 
 func TestPacketBoundaryAndEmpty(t *testing.T) {
 	server, client := socket(t), socket(t)

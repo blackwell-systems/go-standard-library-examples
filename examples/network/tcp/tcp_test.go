@@ -1,4 +1,4 @@
-package tcp
+package main
 
 import (
 	"context"
@@ -23,28 +23,6 @@ func listener(t *testing.T) *net.TCPListener {
 	return l
 }
 func deadline(c net.Conn) error { return c.SetDeadline(time.Now().Add(3 * time.Second)) }
-
-// tag::exchange[]
-func exchange(c *net.TCPConn, request []byte) ([]byte, error) {
-	if n, err := c.Write(request); err != nil {
-		return nil, err
-	} else if n != len(request) {
-		return nil, io.ErrShortWrite
-	}
-	if err := c.CloseWrite(); err != nil {
-		return nil, err
-	}
-	reply, err := io.ReadAll(io.LimitReader(c, 4))
-	if err != nil {
-		return nil, err
-	}
-	if string(reply) != "ok" {
-		return nil, errors.New("invalid reply")
-	}
-	return reply, nil
-}
-
-// end::exchange[]
 
 func TestDialLifetimeAndHalfClose(t *testing.T) {
 	l := listener(t)
@@ -84,7 +62,7 @@ func TestDialLifetimeAndHalfClose(t *testing.T) {
 	if err := deadline(c); err != nil {
 		t.Fatal(err)
 	}
-	got, err := exchange(c.(*net.TCPConn), []byte("oak"))
+	got, err := exchange(c.(*net.TCPConn), []byte("oak"), 4)
 	if err != nil || string(got) != "ok" {
 		t.Fatal(got, err)
 	}

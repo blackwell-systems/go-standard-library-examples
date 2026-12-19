@@ -1,0 +1,8 @@
+host: [2001:db8::1]:8443 2001:db8::1 8443
+path: /a/b /a%2Fb
+query: q=a+b
+fragment: x/y x%2Fy
+request: /a%2Fb?q=a+b
+localhost:8080/x: scheme "localhost", host "", path "", true
+api.example.test/x: scheme "", host "", path "api.example.test/x", false
+192.0.2.9:8080/x: error

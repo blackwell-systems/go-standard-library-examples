@@ -1,6 +1,6 @@
 //go:build linux || darwin
 
-package local
+package main
 
 import (
 	"errors"
@@ -59,18 +59,6 @@ func TestUnlinkOwnership(t *testing.T) {
 		t.Fatal(err)
 	}
 }
-
-// tag::duplicate-listener[]
-func duplicate(l *net.UnixListener) (net.Listener, error) {
-	f, err := l.File()
-	if err != nil {
-		return nil, err
-	}
-	defer f.Close()
-	return net.FileListener(f)
-}
-
-// end::duplicate-listener[]
 
 func TestFileListenerAndConnectionOwnership(t *testing.T) {
 	name := path(t)

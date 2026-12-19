@@ -14,12 +14,12 @@ func resolve(base *url.URL, ref string) (*url.URL, error) {
 		base.User != nil || base.Opaque != "" {
 		return nil, errors.New("invalid configured base")
 	}
-	u, e := url.Parse(ref)
-	if e != nil {
-		return nil, e
+	u, err := url.Parse(ref)
+	if err != nil {
+		return nil, err
 	}
 	dst := base.ResolveReference(u)
-	// Deliberate exact-authority policy, not DNS or path admission.
+	// Compare scheme and authority exactly; the path is not restricted.
 	if dst.Scheme != base.Scheme || dst.Host != base.Host ||
 		dst.User != nil || dst.Opaque != "" || dst.Fragment != "" {
 		return nil, errors.New("destination outside URL policy")
@@ -28,23 +28,51 @@ func resolve(base *url.URL, ref string) (*url.URL, error) {
 }
 
 // end::resolve-policy[]
+
 func run(w io.Writer) error {
-	base, e := url.Parse("https://api.example.test/v1/")
-	if e != nil {
-		return e
+	// tag::resolve-use[]
+	base, err := url.Parse("https://api.example.test/v1/")
+	if err != nil {
+		return err
 	}
-	dst, e := resolve(base, url.PathEscape("oak/leaf"))
-	if e != nil {
-		return e
+	for _, ref := range []string{
+		url.PathEscape("oak/leaf"),
+		"../other",
+		"/v2/oak",
+		"//other.example.test/x",
+		"https://api.example.test:443/x",
+		"#part",
+	} {
+		dst, err := resolve(base, ref)
+		if err != nil {
+			fmt.Fprintf(w, "%s: %v\n", ref, err)
+			continue
+		}
+		fmt.Fprintf(w, "%s: %s\n", ref, dst)
 	}
-	q := url.Values{"tag": {"a b", "a+b"}, "empty": {""}}
-	dst.RawQuery = q.Encode()
-	_, e = fmt.Fprintf(w, "path=%s\nescaped=%s\nquery=%s\n", dst.Path, dst.EscapedPath(), dst.RawQuery)
-	return e
+	// end::resolve-use[]
+
+	// tag::join[]
+	for _, s := range []string{
+		"https://api.example.test/v1", "https://api.example.test/v1/",
+	} {
+		u, err := url.Parse(s)
+		if err != nil {
+			return err
+		}
+		dst, err := u.Parse("oak")
+		if err != nil {
+			return err
+		}
+		fmt.Fprintln(w, dst, u.JoinPath("oak"))
+	}
+	// end::join[]
+	return nil
 }
+
 func main() {
-	if e := run(os.Stdout); e != nil {
-		fmt.Fprintln(os.Stderr, e)
+	if err := run(os.Stdout); err != nil {
+		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
 }

@@ -1,60 +1,37 @@
+//go:build !failing
+
 package reporting
 
 import (
-	"bytes"
 	"context"
 	"errors"
-	"fmt"
 	"os"
 	"os/exec"
+	"regexp"
 	"testing"
 	"time"
 )
 
-func fatal(t *testing.T) { t.Helper(); t.Fatal("marker-fatal") }
-
-// tag::failure-child[]
-func TestFailureChild(t *testing.T) {
-	if os.Getenv("BOOK_FAILURE_CHILD") != "1" {
-		t.Skip("subprocess only")
-	}
-	t.Cleanup(func() { fmt.Println("marker-cleanup") })
-	defer fmt.Println("marker-defer")
-	t.Error("marker-error")
-	fmt.Println("marker-continued")
-	fatal(t)
-	fmt.Println("marker-unreachable")
-}
-
-// end::failure-child[]
-
-// tag::failure-observation[]
-func TestFailureObservation(t *testing.T) {
-	ctx, cancel := context.WithTimeout(
-		context.Background(), 10*time.Second)
+// TestFailureOutput runs the failing test of count_test.go through the go
+// command and compares the test log, without timings, with output.txt.
+func TestFailureOutput(t *testing.T) {
+	ctx, cancel := context.WithTimeout(t.Context(), 2*time.Minute)
 	defer cancel()
-	cmd := exec.CommandContext(ctx, os.Args[0],
-		"-test.run=^TestFailureChild$", "-test.v")
-	cmd.Env = append(os.Environ(), "BOOK_FAILURE_CHILD=1")
-	out, err := cmd.CombinedOutput()
+	cmd := exec.CommandContext(ctx, "go", "test",
+		"-tags=failing", "-count=1", "-run=^TestRecord$", ".")
+	out, err := cmd.Output()
 	var exit *exec.ExitError
-	if ctx.Err() != nil || !errors.As(err, &exit) ||
-		exit.ExitCode() != 1 {
-		t.Fatalf("child: %v, %s", err, out)
+	if ctx.Err() != nil || !errors.As(err, &exit) || exit.ExitCode() != 1 {
+		t.Fatalf("go test: %v\n%s", err, out)
 	}
-	markers := []string{"marker-error", "marker-continued",
-		"marker-fatal", "marker-defer", "marker-cleanup"}
-	last := -1
-	for _, marker := range markers {
-		next := bytes.Index(out, []byte(marker))
-		if next <= last {
-			t.Fatalf("missing or unordered %s: %s", marker, out)
-		}
-		last = next
+	out = regexp.MustCompile(` \(\d+\.\d+s\)|\nFAIL\t(?s:.*)`).
+		ReplaceAll(out, nil)
+	out = append(out, '\n')
+	want, err := os.ReadFile("output.txt")
+	if err != nil {
+		t.Fatal(err)
 	}
-	if bytes.Contains(out, []byte("marker-unreachable")) {
-		t.Fatal("execution continued after Fatal")
+	if string(out) != string(want) {
+		t.Fatalf("got\n%s\nwant\n%s", out, want)
 	}
 }
-
-// end::failure-observation[]

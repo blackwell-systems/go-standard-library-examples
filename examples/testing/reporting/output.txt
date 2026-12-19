@@ -1,0 +1,7 @@
+--- FAIL: TestRecord
+    count_test.go:21: count = 2, want 3
+    count_test.go:23: still running
+    count_test.go:24: record has no name
+    count_test.go:17: deferred call
+    count_test.go:16: cleanup
+FAIL

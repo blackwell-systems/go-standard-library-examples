@@ -1,4 +1,4 @@
-package interfaces
+package main
 
 import (
 	"bytes"
@@ -27,17 +27,6 @@ func TestInterfaceInvalidSelectors(t *testing.T) {
 		}
 	}
 }
-
-// tag::hardware[]
-func hardwareKey(raw string) (string, error) {
-	addr, err := net.ParseMAC(raw)
-	if err != nil {
-		return "", err
-	}
-	return addr.String(), nil
-}
-
-// end::hardware[]
 
 func TestHardwareAndFlags(t *testing.T) {
 	a, err := net.ParseMAC("02:00:00:00:00:01")

@@ -1,4 +1,4 @@
-package representation
+package main
 
 import (
 	"bytes"
@@ -28,20 +28,6 @@ func TestTextAndBinaryReceiverState(t *testing.T) {
 		t.Fatal("expected parsed but invalid prefix width", err)
 	}
 }
-
-// tag::prefix-admission[]
-func admitPrefix(wire []byte) (netip.Prefix, error) {
-	var p netip.Prefix
-	if err := p.UnmarshalBinary(wire); err != nil {
-		return netip.Prefix{}, err
-	}
-	if !p.IsValid() {
-		return netip.Prefix{}, errors.New("invalid prefix")
-	}
-	return p.Masked(), nil
-}
-
-// end::prefix-admission[]
 
 func TestPrefixAdmission(t *testing.T) {
 	p, err := admitPrefix([]byte{192, 0, 2, 9, 24})

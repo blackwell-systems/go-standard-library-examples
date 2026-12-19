@@ -25,6 +25,7 @@ func TestLoopOperations(t *testing.T) {
 
 // end::loop-operations[]
 
+// tag::parallel-operations[]
 func TestParallelOperations(t *testing.T) {
 	var last int64
 	result := testing.Benchmark(func(b *testing.B) {
@@ -42,23 +43,25 @@ func TestParallelOperations(t *testing.T) {
 	}
 }
 
+// end::parallel-operations[]
+
 // tag::settled-deadline[]
 func TestSettledDeadline(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
 		ctx, cancel := context.WithTimeout(t.Context(), time.Second)
 		defer cancel()
-		var observed atomic.Bool
+		var done atomic.Bool
 		go func() {
 			<-ctx.Done()
-			observed.Store(true)
+			done.Store(true)
 		}()
 		synctest.Wait()
-		if observed.Load() || ctx.Err() != nil {
-			t.Fatal("deadline observed before clock advances")
+		if done.Load() || ctx.Err() != nil {
+			t.Fatal("finished before the deadline")
 		}
 		synctest.Sleep(time.Second)
-		if !observed.Load() || ctx.Err() != context.DeadlineExceeded {
-			t.Fatal("deadline work did not settle")
+		if !done.Load() || ctx.Err() != context.DeadlineExceeded {
+			t.Fatal("not finished at the deadline")
 		}
 	})
 }

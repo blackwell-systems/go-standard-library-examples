@@ -1,8 +1,7 @@
-package stream
+package main
 
 import (
 	"bytes"
-	"encoding/binary"
 	"errors"
 	"io"
 	"net"
@@ -10,27 +9,6 @@ import (
 	"testing"
 	"time"
 )
-
-var errSize = errors.New("frame exceeds limit")
-
-// tag::read-frame[]
-func readFrame(r io.Reader, max uint16) ([]byte, error) {
-	var header [2]byte
-	if _, err := io.ReadFull(r, header[:]); err != nil {
-		return nil, err
-	}
-	n := binary.BigEndian.Uint16(header[:])
-	if n > max {
-		return nil, errSize
-	}
-	p := make([]byte, n)
-	if _, err := io.ReadFull(r, p); err != nil {
-		return nil, err
-	}
-	return p, nil
-}
-
-// end::read-frame[]
 
 func pipe(t *testing.T) (net.Conn, net.Conn) {
 	t.Helper()
@@ -82,12 +60,14 @@ func TestFrameFailures(t *testing.T) {
 		remaining int
 	}{
 		{[]byte{0}, io.ErrUnexpectedEOF, 0},
+		{nil, io.EOF, 0},
+		{[]byte{0, 3}, io.ErrUnexpectedEOF, 0},
 		{[]byte{0, 3, 'x'}, io.ErrUnexpectedEOF, 0},
 		{[]byte{0, 4, 'a', 'b', 'c', 'd'}, errSize, 4},
 	} {
 		r := bytes.NewReader(tc.wire)
 		got, err := readFrame(r, 3)
-		if got != nil || !errors.Is(err, tc.want) || r.Len() != tc.remaining {
+		if got != nil || err != tc.want || r.Len() != tc.remaining {
 			t.Fatal(got, err, r.Len())
 		}
 	}

@@ -1,0 +1,17 @@
+=== RUN   TestParent
+=== RUN   TestParent/serial
+    lifetime_test.go:12: serial body
+    lifetime_test.go:11: serial cleanup
+=== RUN   TestParent/parallel
+=== PAUSE TestParent/parallel
+=== NAME  TestParent
+    lifetime_test.go:18: end of parent body
+    lifetime_test.go:8: parent deferred call
+=== CONT  TestParent/parallel
+    lifetime_test.go:16: parallel body
+=== NAME  TestParent
+    lifetime_test.go:7: parent cleanup
+--- PASS: TestParent
+    --- PASS: TestParent/serial
+    --- PASS: TestParent/parallel
+PASS

@@ -26,7 +26,7 @@ Some examples exercise version-specific or platform-specific APIs. The test suit
 
 ## Browse examples
 
-This snapshot contains 495 example groups across 44 topic directories. [examples.json](examples.json) provides exact run/test arguments and expected output paths. [EXAMPLES.sha256](EXAMPLES.sha256) records the exported file checksums.
+This snapshot contains 505 example groups across 44 topic directories. [examples.json](examples.json) provides exact run/test arguments and expected output paths. [EXAMPLES.sha256](EXAMPLES.sha256) records the exported file checksums.
 
 - [archives](examples/archives/)
 - [big-numbers](examples/big-numbers/)

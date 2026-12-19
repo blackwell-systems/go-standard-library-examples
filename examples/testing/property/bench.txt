@@ -1,0 +1,1 @@
+BenchmarkParse-10   130454376   9.060 ns/op   0 B/op   0 allocs/op

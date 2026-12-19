@@ -1,6 +1,6 @@
 //go:build go1.26
 
-package transport
+package main
 
 import (
 	"context"
@@ -10,19 +10,6 @@ import (
 	"testing"
 	"time"
 )
-
-// The caller has already admitted the destination under its policy.
-// tag::dial-admitted[]
-func dialAdmitted(ctx context.Context, d *net.Dialer,
-	remote netip.AddrPort,
-) (*net.TCPConn, error) {
-	if !remote.IsValid() || !remote.Addr().Is4() || remote.Port() == 0 {
-		return nil, errors.New("invalid admitted endpoint")
-	}
-	return d.DialTCP(ctx, "tcp4", netip.AddrPort{}, remote)
-}
-
-// end::dial-admitted[]
 
 func TestTypedTCP(t *testing.T) {
 	l, err := net.ListenTCP("tcp4", &net.TCPAddr{IP: net.IPv4(127, 0, 0, 1)})

@@ -1,6 +1,6 @@
 //go:build go1.26 && (linux || darwin)
 
-package transport
+package main
 
 import (
 	"context"
