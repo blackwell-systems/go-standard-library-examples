@@ -1,0 +1,3 @@
+x.go:2:8: could not import example.test/unit (not loaded)
+example.test/unit.Meter example.test/unit.Meter true
+example.test/unit.Meter example.test/unit.Meter false

@@ -1,0 +1,7 @@
+Meter: Read; implements false missing true wrong type true
+*Meter: Read Reset; implements true missing false wrong type false
+Both.X: found=true index=[0] indirect=false
+Both.V: found=false index=[1 0] indirect=false
+Both.Z: found=false index=[] indirect=false
+Meter.Reset: found=false index=[] indirect=true
+Meter.Reset: found=true index=[1] indirect=false

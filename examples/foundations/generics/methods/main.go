@@ -1,8 +1,8 @@
 package main
 
 import (
+	"fmt"
 	"math/rand/v2"
-	"slices"
 	"strconv"
 )
 
@@ -24,30 +24,24 @@ func (b Batch[E]) Map[R any](f func(E) R) Batch[R] {
 
 func main() {
 	// tag::example[]
-	numbers := Batch[int]{12, 34}
+	numbers := Batch[int]{7, 345}
 	var labels Batch[string] = numbers.Map(strconv.Itoa)
 	sizes := labels.Map(func(s string) int { return len(s) })
-	if !slices.Equal(labels, []string{"12", "34"}) ||
-		!slices.Equal(sizes, []int{2, 2}) {
-		panic("unexpected transformation")
-	}
+	fmt.Printf("%T %q\n", labels, labels)
+	fmt.Printf("%T %d\n", sizes, sizes)
 	// end::example[]
 
 	// tag::values[]
 	format := numbers.Map[string]
 	transform := Batch[int].Map[string]
-	if !slices.Equal(format(strconv.Itoa),
-		transform(numbers, strconv.Itoa)) {
-		panic("method value and expression disagree")
-	}
+	fmt.Printf("%T\n%T\n", format, transform)
+	fmt.Println(format(strconv.Itoa), transform(numbers, strconv.Itoa))
 	// end::values[]
 
 	// tag::rand[]
 	type Count int
 	r := rand.New(rand.NewPCG(17, 23))
-	var n Count = r.N(Count(7))
-	if n < 0 || n >= 7 {
-		panic("random value outside requested range")
-	}
+	n := r.N(Count(7))
+	fmt.Printf("%T %d\n", n, n)
 	// end::rand[]
 }

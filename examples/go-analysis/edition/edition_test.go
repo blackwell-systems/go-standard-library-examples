@@ -37,7 +37,6 @@ func checked(t *testing.T) *types.Package {
 	return pkg
 }
 
-// tag::type-hash[]
 func TestTypeHash(t *testing.T) {
 	scope := checked(t).Scope()
 	a, b := scope.Lookup("A").Type(), scope.Lookup("B").Type()
@@ -55,8 +54,6 @@ func TestTypeHash(t *testing.T) {
 		t.Fatal("type identity or hash mismatch")
 	}
 }
-
-// end::type-hash[]
 
 func TestTagsAndHash(t *testing.T) {
 	field := types.NewField(token.NoPos, nil, "V", types.Typ[types.Int], false)
@@ -78,7 +75,6 @@ func TestTagsAndHash(t *testing.T) {
 	}
 }
 
-// tag::string-constant-length[]
 func TestStringLen(t *testing.T) {
 	for _, tc := range []struct {
 		s    string
@@ -99,8 +95,6 @@ func TestStringLen(t *testing.T) {
 	}()
 	constant.StringLen(constant.MakeInt64(1))
 }
-
-// end::string-constant-length[]
 
 func TestSelectionAndInstantiation(t *testing.T) {
 	pkg := checked(t)

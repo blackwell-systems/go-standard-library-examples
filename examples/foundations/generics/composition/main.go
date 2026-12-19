@@ -70,9 +70,14 @@ func Parse(seq iter.Seq[string]) iter.Seq2[int, error] {
 func main() {
 	// tag::pipeline[]
 	values := slices.Values([]int{1, 2, 3, 4, 5, 6})
-	even := Filter(values, func(n int) bool { return n%2 == 0 })
+	visited := 0
+	even := Filter(values, func(n int) bool {
+		visited++
+		return n%2 == 0
+	})
 	text := Transform(even, strconv.Itoa)
-	fmt.Println(slices.Collect(Take(text, 2)))
+	labels := slices.Collect(Take(text, 2))
+	fmt.Printf("%q after visiting %d values\n", labels, visited)
 	m := map[string]int{"west": 3, "east": 2}
 	fmt.Println(slices.Sorted(maps.Keys(m)))
 	// end::pipeline[]
@@ -81,7 +86,7 @@ func main() {
 	for n, err := range Parse(input) {
 		if err != nil {
 			fmt.Println("invalid:", errors.Is(err, strconv.ErrSyntax))
-			break
+			continue
 		}
 		fmt.Println(n)
 	}

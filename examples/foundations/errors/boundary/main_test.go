@@ -7,12 +7,6 @@ import (
 	"testing/fstest"
 )
 
-type deniedFS struct{}
-
-func (deniedFS) Open(name string) (fs.File, error) {
-	return nil, &fs.PathError{Op: "open", Path: name, Err: fs.ErrPermission}
-}
-
 func TestLookup(t *testing.T) {
 	files := fstest.MapFS{"a": {Data: []byte("alpha")}, "empty": {}}
 	memory := map[string]string{"a": "alpha", "empty": ""}

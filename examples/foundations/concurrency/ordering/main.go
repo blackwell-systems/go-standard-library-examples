@@ -17,18 +17,18 @@ func acknowledged() int {
 // end::reverse[]
 
 // tag::buffer[]
-func queued() int {
+func queued() (accepted bool, first int) {
 	ch := make(chan int, 2)
 	ch <- 1
 	ch <- 2
 	select {
 	case ch <- 3:
-		panic("third send should not proceed")
+		accepted = true
 	default:
 	}
-	first := <-ch
+	first = <-ch
 	ch <- 3
-	return first
+	return accepted, first
 }
 
 // end::buffer[]

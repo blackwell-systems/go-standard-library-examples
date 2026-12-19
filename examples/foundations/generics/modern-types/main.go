@@ -1,5 +1,7 @@
 package main
 
+import "fmt"
+
 // tag::aliases[]
 type Entries[T any] []T
 
@@ -31,14 +33,12 @@ func main() {
 	// tag::example[]
 	var old LegacyEntries[string] = Entries[string]{"a"}
 	var current Entries[string] = old
-	if current.Count() != 1 || old.Count() != 1 {
-		panic("alias did not preserve the type")
-	}
+	local := LocalEntries[string](current)
+	fmt.Printf("%T %d\n", old, old.Count())
+	fmt.Printf("%T %d\n", local, len(local))
 
 	read, write := Permissions(1), Permissions(2)
 	both := MergePair(read, write)
-	if both != 3 {
-		panic("permission union failed")
-	}
+	fmt.Println(both, MergePair(both, read))
 	// end::example[]
 }

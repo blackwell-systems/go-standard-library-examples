@@ -1,0 +1,10 @@
+amd64 go1.27
+  soft=true p.go:6:6: declared and not used: total
+  returned p.go:6:6, complete=true
+386 go1.21
+  soft=false p.go:3:17: cannot use 1 << 40 (untyped int constant 1099511627776) as int value in variable declaration (overflows)
+  soft=true p.go:7:12: cannot range over 3 (untyped int constant): requires go1.22 or later
+  soft=true p.go:6:6: declared and not used: total
+  returned p.go:3:17, complete=true
+386 go1.21
+  returned p.go:3:17, complete=false

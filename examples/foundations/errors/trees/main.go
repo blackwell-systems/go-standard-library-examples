@@ -22,6 +22,7 @@ func failures() error {
 // tag::example[]
 func main() {
 	err := failures()
+	fmt.Println(err)
 	var path *fs.PathError
 	_, direct := err.(*fs.PathError)
 	fmt.Println("direct:", direct)

@@ -1,0 +1,9 @@
+base.go true true true
+service_linux.go true false true
+feature.go false false true
+config_special.go true true true
+package service
+selected [base.go config_special.go]
+ignored [feature.go service_linux.go]
+tests [service_test.go] [example_test.go]
+tags [linux special]

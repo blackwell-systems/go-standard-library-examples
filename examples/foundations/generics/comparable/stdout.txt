@@ -1,3 +1,4 @@
 true
 true
 false
+panic: runtime error: comparing uncomparable type []int

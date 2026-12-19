@@ -1,3 +1,5 @@
+decode: read input: permission denied
+close output: invalid argument
 direct: false
 first path: input
 permission: true

@@ -1,0 +1,4 @@
+p.go:3:5: PackageVar declared at p.go:3:5
+p.go:6:2: LocalVar declared at p.go:6:2
+p.go:6:7: PackageVar declared at p.go:3:5
+p.go:7:9: LocalVar declared at p.go:6:2

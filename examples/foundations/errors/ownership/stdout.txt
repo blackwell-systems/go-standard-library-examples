@@ -1,3 +1,5 @@
-truncated: true
-close failed: true
-close calls: 1
+truncated=false close failed=false close calls=1
+truncated=false close failed=true close calls=1
+truncated=true close failed=false close calls=1
+truncated=true close failed=true close calls=1
+not acquired: open failed

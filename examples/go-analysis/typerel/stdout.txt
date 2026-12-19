@@ -1,0 +1,2 @@
+Alias: identical=true underlying=true assignable=true convertible=true
+B: identical=false underlying=true assignable=false convertible=true

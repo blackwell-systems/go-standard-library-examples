@@ -1,0 +1,19 @@
+//go:build linux && special
+  expression: linux && special
+  with [linux]: false
+  with [linux special]: true
+  minimum: ""
+// +build linux,special darwin
+  expression: (linux && special) || darwin
+  with [linux]: false
+  with [linux special]: true
+  minimum: ""
+//go:build (linux && !linux && go1.20) || go1.21
+  expression: (linux && !linux && go1.20) || go1.21
+  with [linux]: false
+  with [linux special]: false
+  minimum: "go1.20"
+//go:build linux &&
+  offset 8: unexpected end of expression
+// an ordinary comment
+  not a build constraint

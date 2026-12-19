@@ -34,7 +34,8 @@ func compareJob(a, b Job) int {
 
 func main() {
 	// tag::example[]
-	fmt.Println(Earlier(Millis(30), Millis(12)))
+	first := Earlier(Millis(30), Millis(12))
+	fmt.Printf("%T %d\n", first, first)
 	nan := math.NaN()
 	fmt.Println(nan < 1, cmp.Less(nan, 1))
 	fmt.Println(nan == nan, cmp.Compare(nan, nan))

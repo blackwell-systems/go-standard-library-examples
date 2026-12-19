@@ -12,7 +12,6 @@ import (
 	"testing"
 )
 
-// tag::check-package[]
 func check(src string) (*types.Info, *types.Package, error) {
 	set := token.NewFileSet()
 	file, err := parser.ParseFile(set, "p.go", src,
@@ -29,8 +28,6 @@ func check(src string) (*types.Info, *types.Package, error) {
 		[]*ast.File{file}, info)
 	return info, pkg, err
 }
-
-// end::check-package[]
 
 func TestShadowing(t *testing.T) {
 	info, pkg, err := check("package p\nvar x = 1\nfunc f(){ x := 2; _ = x }; func g(){ _ = x }")
@@ -68,7 +65,6 @@ func TestSyntaxVersusTypes(t *testing.T) {
 	}
 }
 
-// tag::target-selection[]
 func selected(dir, name, goos string) (bool, error) {
 	ctx := build.Default
 	ctx.GOOS = goos
@@ -76,8 +72,6 @@ func selected(dir, name, goos string) (bool, error) {
 	ctx.BuildTags = nil
 	return ctx.MatchFile(dir, name)
 }
-
-// end::target-selection[]
 
 func TestBuildSelection(t *testing.T) {
 	dir := t.TempDir()

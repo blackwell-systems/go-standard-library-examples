@@ -1,0 +1,6 @@
+main.Batch[string] ["7" "345"]
+main.Batch[int] [1 3]
+func(func(int) string) main.Batch[string]
+func(main.Batch[int], func(int) string) main.Batch[string]
+[7 345] [7 345]
+main.Count 2

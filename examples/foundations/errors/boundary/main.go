@@ -54,12 +54,22 @@ func describe(lookup Lookup, name string) string {
 // end::memory[]
 
 // tag::example[]
-func main() {
-	files := fstest.MapFS{"a": {Data: []byte("alpha")}}
-	memory := map[string]string{"a": "alpha"}
-	for _, lookup := range []Lookup{fromFS(files), fromMemory(memory)} {
-		fmt.Println(describe(lookup, "a"), describe(lookup, "b"))
+type deniedFS struct{}
+
+func (deniedFS) Open(name string) (fs.File, error) {
+	return nil, &fs.PathError{
+		Op: "open", Path: name, Err: fs.ErrPermission,
 	}
+}
+
+func main() {
+	files := fstest.MapFS{"a": {Data: []byte("alpha")}, "empty": {}}
+	memory := map[string]string{"a": "alpha", "empty": ""}
+	for _, lookup := range []Lookup{fromFS(files), fromMemory(memory)} {
+		fmt.Printf("%q %q %q\n", describe(lookup, "a"),
+			describe(lookup, "empty"), describe(lookup, "b"))
+	}
+	fmt.Printf("%q\n", describe(fromFS(deniedFS{}), "a"))
 	_, err := fromFS(files)("b")
 	fmt.Println("domain missing:", errors.Is(err, ErrMissing))
 	fmt.Println("filesystem missing:", errors.Is(err, fs.ErrNotExist))

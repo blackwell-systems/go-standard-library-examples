@@ -5540,6 +5540,86 @@
     ]
   },
   {
+    "id": "go-analysis-configure",
+    "action": "run",
+    "args": [
+      "./examples/go-analysis/configure"
+    ],
+    "stdout": "examples/go-analysis/configure/stdout.txt"
+  },
+  {
+    "id": "go-analysis-bindings",
+    "action": "run",
+    "args": [
+      "./examples/go-analysis/bindings"
+    ],
+    "stdout": "examples/go-analysis/bindings/stdout.txt"
+  },
+  {
+    "id": "go-analysis-typerel",
+    "action": "run",
+    "args": [
+      "./examples/go-analysis/typerel"
+    ],
+    "stdout": "examples/go-analysis/typerel/stdout.txt"
+  },
+  {
+    "id": "go-analysis-methods",
+    "action": "run",
+    "args": [
+      "./examples/go-analysis/methods"
+    ],
+    "stdout": "examples/go-analysis/methods/stdout.txt"
+  },
+  {
+    "id": "go-analysis-instances",
+    "action": "run",
+    "args": [
+      "./examples/go-analysis/instances"
+    ],
+    "stdout": "examples/go-analysis/instances/stdout.txt"
+  },
+  {
+    "id": "go-analysis-typeset",
+    "action": "run",
+    "args": [
+      "./examples/go-analysis/typeset"
+    ],
+    "stdout": "examples/go-analysis/typeset/stdout.txt"
+  },
+  {
+    "id": "go-analysis-constants",
+    "action": "run",
+    "args": [
+      "./examples/go-analysis/constants"
+    ],
+    "stdout": "examples/go-analysis/constants/stdout.txt"
+  },
+  {
+    "id": "go-analysis-imports",
+    "action": "run",
+    "args": [
+      "./examples/go-analysis/imports"
+    ],
+    "stdout": "examples/go-analysis/imports/stdout.txt"
+  },
+  {
+    "id": "go-analysis-targets",
+    "action": "run",
+    "args": [
+      "./examples/go-analysis/targets"
+    ],
+    "stdout": "examples/go-analysis/targets/stdout.txt"
+  },
+  {
+    "id": "go-analysis-constraints",
+    "action": "run",
+    "args": [
+      "./examples/go-analysis/constraints"
+    ],
+    "stdout": "examples/go-analysis/constraints/stdout.txt"
+  },
+  {
     "id": "observability-collection",
     "action": "test",
     "args": [

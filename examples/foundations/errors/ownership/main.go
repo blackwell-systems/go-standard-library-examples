@@ -7,7 +7,7 @@ import (
 	"strings"
 )
 
-// tag::fixture[]
+// tag::source[]
 var errClose = errors.New("close failed")
 
 type source struct {
@@ -21,7 +21,7 @@ func (s *source) Close() error {
 	return s.closeErr
 }
 
-// end::fixture[]
+// end::source[]
 
 // tag::function[]
 func checkHeader(open func() (io.ReadCloser, error)) (err error) {
@@ -43,11 +43,22 @@ func checkHeader(open func() (io.ReadCloser, error)) (err error) {
 
 // tag::example[]
 func main() {
-	s := &source{Reader: strings.NewReader("AB"), closeErr: errClose}
-	err := checkHeader(func() (io.ReadCloser, error) { return s, nil })
-	fmt.Println("truncated:", errors.Is(err, io.ErrUnexpectedEOF))
-	fmt.Println("close failed:", errors.Is(err, errClose))
-	fmt.Println("close calls:", s.closed)
+	for _, s := range []*source{
+		{Reader: strings.NewReader("ABCD")},
+		{Reader: strings.NewReader("ABCD"), closeErr: errClose},
+		{Reader: strings.NewReader("AB")},
+		{Reader: strings.NewReader("AB"), closeErr: errClose},
+	} {
+		open := func() (io.ReadCloser, error) { return s, nil }
+		err := checkHeader(open)
+		fmt.Printf("truncated=%t close failed=%t close calls=%d\n",
+			errors.Is(err, io.ErrUnexpectedEOF),
+			errors.Is(err, errClose), s.closed)
+	}
+	err := checkHeader(func() (io.ReadCloser, error) {
+		return nil, errors.New("open failed")
+	})
+	fmt.Println("not acquired:", err)
 }
 
 // end::example[]

@@ -1,0 +1,2 @@
+types.Hasher added A B x y in 3 buckets
+types.HasherIgnoreTags added A B x in 3 buckets

@@ -1,5 +1,7 @@
 package main
 
+import "fmt"
+
 // tag::constraint[]
 type Setter[T any] interface {
 	*T
@@ -23,9 +25,8 @@ func (c *Counter) Set(n int) { c.N = n }
 
 func main() {
 	// tag::example[]
-	c := Initialized[Counter](12)
-	if c.N != 12 {
-		panic("counter was not initialized")
-	}
+	first := Initialized[Counter](12)
+	second := Initialized[Counter](5)
+	fmt.Printf("%T %d %d\n", first, first.N, second.N)
 	// end::example[]
 }

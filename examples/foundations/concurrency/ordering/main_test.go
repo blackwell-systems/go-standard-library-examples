@@ -11,7 +11,7 @@ func TestAcknowledged(t *testing.T) {
 }
 
 func TestQueued(t *testing.T) {
-	if got := queued(); got != 1 {
-		t.Fatal(got)
+	if accepted, first := queued(); accepted || first != 1 {
+		t.Fatal(accepted, first)
 	}
 }

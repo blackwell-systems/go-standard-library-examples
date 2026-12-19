@@ -1,0 +1,2 @@
+main.IntOp main.IntOp main.IntOp
+2 3 4

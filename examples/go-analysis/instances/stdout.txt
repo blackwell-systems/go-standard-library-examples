@@ -1,0 +1,5 @@
+line 7: Box with T is Box[T]
+line 7: Box with T is Box[T]
+line 9: Put with Celsius is func(v Celsius) Box[Celsius]
+Box[int]
+argument 0: string does not satisfy ~int (string missing in ~int)

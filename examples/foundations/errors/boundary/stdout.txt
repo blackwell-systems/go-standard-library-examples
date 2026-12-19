@@ -1,5 +1,6 @@
-alpha not found
-alpha not found
+"alpha" "" "not found"
+"alpha" "" "not found"
+"lookup failed"
 domain missing: true
 filesystem missing: false
 filesystem type: false

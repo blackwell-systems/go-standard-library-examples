@@ -1,5 +1,7 @@
 package main
 
+import "fmt"
+
 // tag::function[]
 func Identity[T any](v T) T { return v }
 
@@ -13,8 +15,8 @@ func main() {
 	op := IntOp(Identity)
 	ch := make(chan IntOp, 1)
 	ch <- Identity
-	if ops[0](2) != 2 || op(3) != 3 || (<-ch)(4) != 4 {
-		panic("unexpected instantiated function behavior")
-	}
+	received := <-ch
+	fmt.Printf("%T %T %T\n", ops[0], op, received)
+	fmt.Println(ops[0](2), op(3), received(4))
 	// end::contexts[]
 }

@@ -34,7 +34,6 @@ func fixture(t *testing.T) *types.Package {
 	return pkg
 }
 
-// tag::type-relationships[]
 func TestTypeRelations(t *testing.T) {
 	scope := fixture(t).Scope()
 	a := scope.Lookup("A").Type()
@@ -49,9 +48,6 @@ func TestTypeRelations(t *testing.T) {
 	}
 }
 
-// end::type-relationships[]
-
-// tag::method-set-relationships[]
 func TestMethodSets(t *testing.T) {
 	scope := fixture(t).Scope()
 	value := scope.Lookup("Meter").Type()
@@ -72,9 +68,6 @@ func TestMethodSets(t *testing.T) {
 	}
 }
 
-// end::method-set-relationships[]
-
-// tag::exact-constant[]
 func TestConstantExtraction(t *testing.T) {
 	const literal = "18446744073709551616"
 	n := constant.MakeFromLiteral(literal, token.INT, 0)
@@ -93,5 +86,3 @@ func TestConstantExtraction(t *testing.T) {
 		t.Fatal("invalid literal")
 	}
 }
-
-// end::exact-constant[]

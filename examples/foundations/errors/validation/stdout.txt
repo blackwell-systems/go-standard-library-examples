@@ -1,3 +1,6 @@
 load config: port: invalid input
 category: invalid
 field: port
+invalid input
+category: invalid
+unexpected EOF

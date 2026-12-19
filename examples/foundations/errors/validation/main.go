@@ -55,8 +55,12 @@ func report(w io.Writer, err error) error {
 // end::inspect[]
 
 func main() {
-	if err := report(os.Stdout, loadPort(0)); err != nil {
-		fmt.Fprintln(os.Stderr, err)
-		os.Exit(1)
+	for _, result := range []error{
+		loadPort(0), ErrInvalid, io.ErrUnexpectedEOF, loadPort(443),
+	} {
+		if err := report(os.Stdout, result); err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(1)
+		}
 	}
 }
