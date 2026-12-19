@@ -1,0 +1,7 @@
+"0x1_f" base 0   31 <nil>
+"1f"    base 16  31 <nil>
+"0x1f"  base 16   0 strconv.ParseInt: parsing "0x1f": invalid syntax
+"010"   base 0    8 <nil>
+"010"   base 10  10 <nil>
+"+12"   base 10  12 <nil>
+"200"   base 10 127 strconv.ParseInt: parsing "200": value out of range

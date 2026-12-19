@@ -1,4 +1,5 @@
-"443": assigned=1 port=443 failed=false
-"65536": assigned=0 port=443 failed=true
-"0": assigned=0 port=443 failed=true
-"bad": assigned=0 port=443 failed=true
+"443"   443 <nil>
+"65536" 443 strconv.ParseUint: parsing "65536": value out of range
+"0"     443 port must be nonzero
+"8080," 443 strconv.ParseUint: parsing "8080,": invalid syntax
+""      443 unexpected EOF

@@ -1,3 +1,4 @@
-partial: 1 7 99 failed=true
-prefix: 42
-persistent: 42 next=':'
+"7 8"    n=2 a=7 b=8 err=<nil>
+"7 nope" n=1 a=7 b=99 err=expected integer
+"7"      n=1 a=7 b=99 err=EOF
+""       n=0 a=0 b=99 err=EOF

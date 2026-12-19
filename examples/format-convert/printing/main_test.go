@@ -9,11 +9,7 @@ import (
 
 func TestRepresentations(t *testing.T) {
 	for _, tc := range []struct{ got, want string }{
-		{directives(), "café:0007 |   ca|"},
-		{dynamic(), " 12.00"},
 		{string(appendRecord([]byte("event"), 7)), "event count=7\n"},
-		{diagnostic("%d %s", 1), "1 %!s(MISSING)"},
-		{diagnostic("%d", "x"), "%!d(string=x)"},
 		{fmt.Sprintf("%.1s", "éa"), "é"},
 		{fmt.Sprintf("%.1x", "éa"), "c3"},
 	} {

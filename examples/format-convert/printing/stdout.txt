@@ -1,5 +1,2 @@
 "count3 4" "count 3 4\n" "count=03"
-café:0007 |   ca|
-| 12.00|
 event count=7
-1 %!s(MISSING)

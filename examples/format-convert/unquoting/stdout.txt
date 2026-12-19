@@ -1,0 +1,7 @@
+same bytes: true <nil>
+"a\tb" <nil>
+"a\\tb" <nil>
+"a\nb" <nil>
+"x" <nil>
+"" invalid syntax
+"" invalid syntax

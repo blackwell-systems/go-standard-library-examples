@@ -1,3 +1,4 @@
-runes: "界  X\né Y\n"
-escaped: "a\tb  X\nlong Y\n"
-markup: "<b>x</b>&amp;  X\nabc Y\n"
+"\u754c..X\ne\u0301.Y\n"
+"a\tb..X\nlong.Y\n"
+"<b>x</b>&amp;..X\nabc.Y\n"
+"R&D\tX\nSales\tY\n"

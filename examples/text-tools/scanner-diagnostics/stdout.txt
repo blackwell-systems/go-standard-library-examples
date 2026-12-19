@@ -1,0 +1,8 @@
+"name = \"oak\nsize = 4"
+  6 ["<input>:1:8: literal not terminated"]
+"a\xffb \ufffd"
+  4 ["<input>:1:1: invalid UTF-8 encoding"]
+"size = 12cm"
+  4 []
+failing reader
+  3 ["<input>:1:8: disk failure"] true

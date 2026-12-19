@@ -17,20 +17,6 @@ func families(w io.Writer) error {
 
 // end::families[]
 
-// tag::directives[]
-func directives() string {
-	return fmt.Sprintf("%[2]s:%04[1]d |%5.2s|", 7, "café")
-}
-
-// end::directives[]
-
-// tag::dynamic[]
-func dynamic() string {
-	return fmt.Sprintf("%[3]*.[2]*[1]f", 12.0, 2, 6)
-}
-
-// end::dynamic[]
-
 // tag::append-output[]
 func appendRecord(dst []byte, n int) []byte {
 	return fmt.Appendf(dst, " count=%d\n", n)
@@ -38,20 +24,11 @@ func appendRecord(dst []byte, n int) []byte {
 
 // end::append-output[]
 
-// tag::diagnostic[]
-func diagnostic(format string, operand any) string {
-	return fmt.Sprintf(format, operand)
-}
-
-// end::diagnostic[]
-
 func run(w io.Writer) error {
 	if err := families(w); err != nil {
 		return err
 	}
-	_, err := fmt.Fprintf(w, "%s\n|%s|\n%s%s\n",
-		directives(), dynamic(), appendRecord([]byte("event"), 7),
-		diagnostic("%d %s", 1))
+	_, err := w.Write(appendRecord([]byte("event"), 7))
 	return err
 }
 

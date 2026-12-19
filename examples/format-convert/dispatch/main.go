@@ -1,7 +1,6 @@
 package main
 
 import (
-	"errors"
 	"fmt"
 	"io"
 	"os"
@@ -22,38 +21,11 @@ func (r reading) Error() string {
 
 // end::dispatch[]
 
-// tag::formatter[]
-type traced reading
-
-func (r traced) Format(s fmt.State, verb rune) {
-	width, hasWidth := s.Width()
-	prec, hasPrec := s.Precision()
-	fmt.Fprintf(s, "%s value=%d width=%d/%t precision=%d/%t plus=%t",
-		fmt.FormatString(s, verb), int(r), width, hasWidth,
-		prec, hasPrec, s.Flag('+'))
-}
-
-// end::formatter[]
-
-// tag::wrapping[]
-func wrap(a, b error) error {
-	return fmt.Errorf("operation: %w; cleanup: %w", a, b)
-}
-
-// end::wrapping[]
-
 func run(w io.Writer) error {
-	r := reading(7)
-	if _, err := fmt.Fprintf(w, "%v | %#v | %d | %T\n", r, r, r, r); err != nil {
-		return err
+	for _, verb := range []string{"%v", "%#v", "%d", "%x", "%T"} {
+		fmt.Fprintf(w, "%-3s "+verb+"\n", verb, reading(7))
 	}
-	if _, err := fmt.Fprintf(w, "%+8.2v\n", traced(r)); err != nil {
-		return err
-	}
-	a, b := errors.New("write"), errors.New("close")
-	err := wrap(a, b)
-	_, e := fmt.Fprintf(w, "%s: %t %t\n", err, errors.Is(err, a), errors.Is(err, b))
-	return e
+	return nil
 }
 
 func main() {

@@ -1032,6 +1032,134 @@
     "stdout": "examples/format-convert/quoting/stdout.txt"
   },
   {
+    "id": "format-convert-bases",
+    "action": "run",
+    "args": [
+      "./examples/format-convert/bases"
+    ],
+    "stdout": "examples/format-convert/bases/stdout.txt"
+  },
+  {
+    "id": "format-convert-complex",
+    "action": "run",
+    "args": [
+      "./examples/format-convert/complex"
+    ],
+    "stdout": "examples/format-convert/complex/stdout.txt"
+  },
+  {
+    "id": "format-convert-conversion-errors",
+    "action": "run",
+    "args": [
+      "./examples/format-convert/conversion-errors"
+    ],
+    "stdout": "examples/format-convert/conversion-errors/stdout.txt"
+  },
+  {
+    "id": "format-convert-diagnostics",
+    "action": "run",
+    "args": [
+      "./examples/format-convert/diagnostics"
+    ],
+    "stdout": "examples/format-convert/diagnostics/stdout.txt"
+  },
+  {
+    "id": "format-convert-fields",
+    "action": "run",
+    "args": [
+      "./examples/format-convert/fields"
+    ],
+    "stdout": "examples/format-convert/fields/stdout.txt"
+  },
+  {
+    "id": "format-convert-float-format",
+    "action": "run",
+    "args": [
+      "./examples/format-convert/float-format"
+    ],
+    "stdout": "examples/format-convert/float-format/stdout.txt"
+  },
+  {
+    "id": "format-convert-formatter",
+    "action": "run",
+    "args": [
+      "./examples/format-convert/formatter"
+    ],
+    "stdout": "examples/format-convert/formatter/stdout.txt"
+  },
+  {
+    "id": "format-convert-lookahead",
+    "action": "run",
+    "args": [
+      "./examples/format-convert/lookahead"
+    ],
+    "stdout": "examples/format-convert/lookahead/stdout.txt"
+  },
+  {
+    "id": "format-convert-method-sets",
+    "action": "run",
+    "args": [
+      "./examples/format-convert/method-sets"
+    ],
+    "stdout": "examples/format-convert/method-sets/stdout.txt"
+  },
+  {
+    "id": "format-convert-operands",
+    "action": "run",
+    "args": [
+      "./examples/format-convert/operands"
+    ],
+    "stdout": "examples/format-convert/operands/stdout.txt"
+  },
+  {
+    "id": "format-convert-quoted-prefix",
+    "action": "run",
+    "args": [
+      "./examples/format-convert/quoted-prefix"
+    ],
+    "stdout": "examples/format-convert/quoted-prefix/stdout.txt"
+  },
+  {
+    "id": "format-convert-records",
+    "action": "run",
+    "args": [
+      "./examples/format-convert/records"
+    ],
+    "stdout": "examples/format-convert/records/stdout.txt"
+  },
+  {
+    "id": "format-convert-representations",
+    "action": "run",
+    "args": [
+      "./examples/format-convert/representations"
+    ],
+    "stdout": "examples/format-convert/representations/stdout.txt"
+  },
+  {
+    "id": "format-convert-scan-grammar",
+    "action": "run",
+    "args": [
+      "./examples/format-convert/scan-grammar"
+    ],
+    "stdout": "examples/format-convert/scan-grammar/stdout.txt"
+  },
+  {
+    "id": "format-convert-unquoting",
+    "action": "run",
+    "args": [
+      "./examples/format-convert/unquoting"
+    ],
+    "stdout": "examples/format-convert/unquoting/stdout.txt"
+  },
+  {
+    "id": "format-convert-wrapping",
+    "action": "run",
+    "args": [
+      "./examples/format-convert/wrapping"
+    ],
+    "stdout": "examples/format-convert/wrapping/stdout.txt"
+  },
+  {
     "id": "strings-bytes-search",
     "action": "run",
     "args": [
@@ -1430,6 +1558,30 @@
       "./examples/text-tools/tabular-lifecycle"
     ],
     "stdout": "examples/text-tools/tabular-lifecycle/stdout.txt"
+  },
+  {
+    "id": "text-tools-scanner-diagnostics",
+    "action": "run",
+    "args": [
+      "./examples/text-tools/scanner-diagnostics"
+    ],
+    "stdout": "examples/text-tools/scanner-diagnostics/stdout.txt"
+  },
+  {
+    "id": "text-tools-scanner-lookahead",
+    "action": "run",
+    "args": [
+      "./examples/text-tools/scanner-lookahead"
+    ],
+    "stdout": "examples/text-tools/scanner-lookahead/stdout.txt"
+  },
+  {
+    "id": "text-tools-tabular-failure",
+    "action": "run",
+    "args": [
+      "./examples/text-tools/tabular-failure"
+    ],
+    "stdout": "examples/text-tools/tabular-failure/stdout.txt"
   },
   {
     "id": "go-values-type-relations",

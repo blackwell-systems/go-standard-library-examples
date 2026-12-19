@@ -1,6 +1,4 @@
-"443": 443 ok
-"65536": 0 range
-"-1": 0 syntax
-"0": 0 other
-base zero: 31
-port=443 secure=true
+"443"   443 <nil>
+"65536" 0 strconv.ParseUint: parsing "65536": value out of range
+"-1"    0 strconv.ParseUint: parsing "-1": invalid syntax
+"0"     0 port must be nonzero

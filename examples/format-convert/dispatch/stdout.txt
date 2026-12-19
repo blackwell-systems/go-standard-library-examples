@@ -1,3 +1,5 @@
-error=7 | reading(7) | 7 | main.reading
-%+8.2v value=7 width=8/true precision=2/true plus=true
-operation: write; cleanup: close: true true
+%v  error=7
+%#v reading(7)
+%d  7
+%x  6572726f723d37
+%T  main.reading

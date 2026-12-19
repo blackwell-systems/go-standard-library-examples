@@ -55,10 +55,6 @@ func TestRunesAndGrammar(t *testing.T) {
 	if err != nil || r != 255 || multi || tail != "rest" {
 		t.Fatal(r, multi, tail, err)
 	}
-	q, tail, err := prefix(`"go" tail`)
-	if err != nil || q != `"go"` || tail != " tail" {
-		t.Fatal(q, tail, err)
-	}
 	if _, err := strconv.Unquote(`"go" tail`); err == nil {
 		t.Fatal("accepted extra input")
 	}

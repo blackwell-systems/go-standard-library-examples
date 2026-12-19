@@ -22,56 +22,12 @@ func parsePort(text string) (uint16, error) {
 
 // end::port[]
 
-// tag::classify[]
-func classify(err error) string {
-	switch {
-	case err == nil:
-		return "ok"
-	case errors.Is(err, strconv.ErrSyntax):
-		return "syntax"
-	case errors.Is(err, strconv.ErrRange):
-		return "range"
-	default:
-		return "other"
-	}
-}
-
-// end::classify[]
-
-// tag::append-fields[]
-func appendFields(dst []byte, port uint16, secure bool) []byte {
-	dst = append(dst, "port="...)
-	dst = strconv.AppendUint(dst, uint64(port), 10)
-	dst = append(dst, " secure="...)
-	return strconv.AppendBool(dst, secure)
-}
-
-// end::append-fields[]
-
-// tag::base[]
-func bases(text string) (int64, error) {
-	return strconv.ParseInt(text, 0, 32)
-}
-
-// end::base[]
-
 func run(w io.Writer) error {
 	for _, text := range []string{"443", "65536", "-1", "0"} {
 		n, err := parsePort(text)
-		if _, e := fmt.Fprintf(w, "%q: %d %s\n", text, n, classify(err)); e != nil {
-			return e
-		}
+		fmt.Fprintf(w, "%-7q %d %v\n", text, n, err)
 	}
-	n, err := bases("0x1_f")
-	if err != nil {
-		return err
-	}
-	secure, err := strconv.ParseBool("TRUE")
-	if err != nil {
-		return err
-	}
-	_, err = fmt.Fprintf(w, "base zero: %d\n%s\n", n, appendFields(nil, 443, secure))
-	return err
+	return nil
 }
 
 func main() {

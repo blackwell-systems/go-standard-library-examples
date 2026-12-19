@@ -1,0 +1,7 @@
+%d    %!d(string=oak)
+%d %s 1 %!s(MISSING)
+%d    1%!(EXTRA int=2)
+%[1]d 1
+%[3]d %!d(BADINDEX)
+%*d   %!(BADWIDTH)1
+%d%   50%!(NOVERB)

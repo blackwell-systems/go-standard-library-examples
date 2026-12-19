@@ -1,0 +1,4 @@
+{old oak {2 3} []}
+{Name:old oak At:{X:2 Y:3} Tags:[]}
+main.pin{Name:"old oak", At:main.point{X:2, Y:3}, Tags:[]string(nil)}
+main.pin

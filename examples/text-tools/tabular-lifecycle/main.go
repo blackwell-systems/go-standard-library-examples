@@ -25,20 +25,19 @@ func report(out io.Writer, rows []string) error {
 // end::lifecycle[]
 
 func run(w io.Writer) error {
+	// tag::flush[]
 	var b bytes.Buffer
 	tw := tabwriter.NewWriter(&b, 0, 4, 1, ' ', 0)
 	if _, err := io.WriteString(tw, "a\tX\n"); err != nil {
 		return err
 	}
-	if _, err := fmt.Fprintf(w, "before flush: %q\n", b.String()); err != nil {
-		return err
-	}
+	fmt.Fprintf(w, "before flush: %q\n", b.String())
 	if err := tw.Flush(); err != nil {
 		return err
 	}
-	if _, err := fmt.Fprintf(w, "after flush: %q\n", b.String()); err != nil {
-		return err
-	}
+	fmt.Fprintf(w, "after flush: %q\n", b.String())
+	// end::flush[]
+
 	return report(w, []string{"id\tstate\n", "job-12\tready\n"})
 }
 

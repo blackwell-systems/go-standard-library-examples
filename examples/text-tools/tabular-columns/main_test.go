@@ -2,10 +2,19 @@ package main
 
 import (
 	"bytes"
+	"io"
 	"os"
 	"testing"
 	"text/tabwriter"
 )
+
+func format(w io.Writer, input string, flags uint) error {
+	tw := tabwriter.NewWriter(w, 0, 4, 1, ' ', flags)
+	if _, err := io.WriteString(tw, input); err != nil {
+		return err
+	}
+	return tw.Flush()
+}
 
 func TestColumnBlocks(t *testing.T) {
 	for _, tc := range []struct {

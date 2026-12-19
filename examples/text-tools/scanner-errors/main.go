@@ -28,12 +28,12 @@ func validateLiteral(input string) (int, bool) {
 // end::validate[]
 
 func run(w io.Writer) error {
-	for _, input := range []string{`"\x41"`, `"\uD800"`, `"\400"`} {
+	for _, input := range []string{
+		`"\x41"`, `"\q"`, `"\uD800"`, `"\400"`,
+	} {
 		count, valid := validateLiteral(input)
-		if _, err := fmt.Fprintf(w, "%q diagnostics=%d value-valid=%t\n",
-			input, count, valid); err != nil {
-			return err
-		}
+		fmt.Fprintf(w, "%-8s diagnostics=%d valid=%t\n",
+			input, count, valid)
 	}
 	return nil
 }

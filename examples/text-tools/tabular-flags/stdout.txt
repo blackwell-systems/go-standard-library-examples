@@ -1,2 +1,5 @@
-right: ".....a|X\n..long|Y\n"
-tabs: "a\t\t|X\nlong\t|Y\n"
+".....a|X\n..long|Y\n"
+"a\t\t|X\nlong\t|Y\n"
+"\t|x    |X\n\t|long |Y\n"
+"a ||X\nb ||Y\n"
+"a | |X\nb | |Y\n"

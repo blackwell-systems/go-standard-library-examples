@@ -7,18 +7,18 @@ import (
 	"text/tabwriter"
 )
 
-// tag::format-table[]
-func format(w io.Writer, input string, flags uint) error {
-	tw := tabwriter.NewWriter(w, 0, 4, 1, ' ', flags)
-	if _, err := io.WriteString(tw, input); err != nil {
+func run(w io.Writer) error {
+	// tag::format-table[]
+	tw := tabwriter.NewWriter(w, 0, 4, 1, ' ', 0)
+	_, err := io.WriteString(tw, "a\tx\tend\n"+
+		"long\tyy\tz\n"+
+		"plain\n"+
+		"b\tq\n")
+	if err != nil {
 		return err
 	}
 	return tw.Flush()
-}
-
-// end::format-table[]
-func run(w io.Writer) error {
-	return format(w, "a\tx\tend\nlong\tyy\tz\nplain\nb\tq\n", 0)
+	// end::format-table[]
 }
 
 func main() {

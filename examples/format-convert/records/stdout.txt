@@ -1,0 +1,4 @@
+"TRUE"  port=443 secure=true
+"0"     port=443 secure=false
+"yes"   strconv.ParseBool: parsing "yes": invalid syntax
+" true" strconv.ParseBool: parsing " true": invalid syntax

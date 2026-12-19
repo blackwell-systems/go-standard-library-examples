@@ -1,0 +1,2 @@
+%+8.2v value=7 width=8/true precision=2/true plus=true
+|   T-7|T-7   |0007|

@@ -1,0 +1,8 @@
+"12 34"     "%d %d" [12 34] <nil>
+"12, 34"    "%d,%d" [12 34] <nil>
+"12 ,34"    "%d,%d" [12] input does not match format
+"1234"      "%2d%d" [12 34] <nil>
+"12\n34"    "%d %d" [12] newline in input does not match format
+"0x1f 010"  "%v %v" [31 8] <nil>
+"0x1f 010"  "%d %d" [0] expected space in input to match format
+"12 34tail" "%d %d" [12 34] <nil>

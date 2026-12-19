@@ -1,0 +1,3 @@
+operation: write; cleanup: close | true true
+operation: write; cleanup: close | false false
+operation: %!w(<nil>) | nil=false

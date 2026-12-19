@@ -1,0 +1,3 @@
+syntax: Atoi, "12a", invalid syntax
+range: ParseUint, "65536", value out of range
+other: ParseInt, "12", invalid base 1

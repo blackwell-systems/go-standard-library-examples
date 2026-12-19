@@ -8,7 +8,6 @@ import (
 	"text/tabwriter"
 )
 
-// tag::alignment[]
 func aligned(input string, minwidth int,
 	pad byte, flags uint) (string, error) {
 	var b bytes.Buffer
@@ -23,20 +22,29 @@ func aligned(input string, minwidth int,
 	return b.String(), nil
 }
 
-// end::alignment[]
-
 func run(w io.Writer) error {
-	input := "a\tX\nlong\tY\n"
-	right, err := aligned(input, 6, '.', tabwriter.AlignRight|tabwriter.Debug)
-	if err != nil {
-		return err
+	// tag::alignment[]
+	const debug = tabwriter.Debug
+	for _, c := range []struct {
+		input    string
+		minwidth int
+		pad      byte
+		flags    uint
+	}{
+		{"a\tX\nlong\tY\n", 6, '.', tabwriter.AlignRight | debug},
+		{"a\tX\nlong\tY\n", 0, '\t', tabwriter.AlignRight | debug},
+		{"\tx\tX\n\tlong\tY\n", 4, ' ', tabwriter.TabIndent | debug},
+		{"a\v\vX\nb\v\vY\n", 0, ' ', tabwriter.DiscardEmptyColumns | debug},
+		{"a\v\tX\nb\v\tY\n", 0, ' ', tabwriter.DiscardEmptyColumns | debug},
+	} {
+		text, err := aligned(c.input, c.minwidth, c.pad, c.flags)
+		if err != nil {
+			return err
+		}
+		fmt.Fprintf(w, "%q\n", text)
 	}
-	tabs, err := aligned(input, 0, '\t', tabwriter.AlignRight|tabwriter.Debug)
-	if err != nil {
-		return err
-	}
-	_, err = fmt.Fprintf(w, "right: %q\ntabs: %q\n", right, tabs)
-	return err
+	// end::alignment[]
+	return nil
 }
 
 func main() {

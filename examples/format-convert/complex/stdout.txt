@@ -1,0 +1,6 @@
+(1.25-2.5i) <nil>
+(1.25-2.5i) <nil>
+(0+3i) <nil>
+(0.1+0i) <nil>
+(0+0i) strconv.ParseComplex: parsing "1 + 2i": invalid syntax
+(+Inf+1i) strconv.ParseComplex: parsing "1e39+1i": value out of range

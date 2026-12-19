@@ -19,6 +19,9 @@ func (p *port) Scan(s fmt.ScanState, verb rune) error {
 	if err != nil {
 		return err
 	}
+	if len(token) == 0 {
+		return io.ErrUnexpectedEOF
+	}
 	n, err := strconv.ParseUint(string(token), 10, 16)
 	if err != nil {
 		return err
@@ -32,21 +35,14 @@ func (p *port) Scan(s fmt.ScanState, verb rune) error {
 
 // end::domain[]
 
-// tag::assignment[]
-func scanPort(input string, p *port) (int, error) {
-	return fmt.Sscan(input, p)
-}
-
-// end::assignment[]
-
 func run(w io.Writer) error {
+	// tag::assignment[]
 	p := port(80)
-	for _, input := range []string{"443", "65536", "0", "bad"} {
-		n, err := scanPort(input, &p)
-		if _, e := fmt.Fprintf(w, "%q: assigned=%d port=%d failed=%t\n", input, n, p, err != nil); e != nil {
-			return e
-		}
+	for _, input := range []string{"443", "65536", "0", "8080,", ""} {
+		_, err := fmt.Sscan(input, &p)
+		fmt.Fprintf(w, "%-7q %d %v\n", input, p, err)
 	}
+	// end::assignment[]
 	return nil
 }
 

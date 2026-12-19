@@ -1,0 +1,5 @@
+Write: no space, output "abc"
+Flush: <nil>, output "abcabcdef\n"
+Write: <nil>, output ""
+Flush: no space, output "abc"
+Flush: <nil>, output "abc"

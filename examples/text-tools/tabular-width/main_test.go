@@ -15,11 +15,11 @@ func TestWidthAndEscape(t *testing.T) {
 		flags uint
 		want  string
 	}{
-		{"界\tX\ne\u0301\tY\n", 0, "界  X\ne\u0301 Y\n"},
-		{escaped, tabwriter.StripEscape, "a\tb  X\nlong Y\n"},
-		{escaped, 0, "\xffa\tb\xff  X\nlong Y\n"},
+		{"界\tX\ne\u0301\tY\n", 0, "界..X\ne\u0301.Y\n"},
+		{escaped, tabwriter.StripEscape, "a\tb..X\nlong.Y\n"},
+		{escaped, 0, "\xffa\tb\xff..X\nlong.Y\n"},
 		{"<b>x</b>&amp;\tX\nabc\tY\n", tabwriter.FilterHTML,
-			"<b>x</b>&amp;  X\nabc Y\n"},
+			"<b>x</b>&amp;..X\nabc.Y\n"},
 		{"\xffabc", tabwriter.StripEscape, "abc"},
 	} {
 		got, err := rendered(tc.input, tc.flags)
@@ -27,7 +27,7 @@ func TestWidthAndEscape(t *testing.T) {
 			t.Fatalf("got %q (%v), want %q", got, err, tc.want)
 		}
 		var b bytes.Buffer
-		tw := tabwriter.NewWriter(&b, 0, 4, 1, ' ', tc.flags)
+		tw := tabwriter.NewWriter(&b, 0, 4, 1, '.', tc.flags)
 		// Every byte is a separate write, including UTF-8 and delimiters.
 		for _, ch := range []byte(tc.input) {
 			if n, err := tw.Write([]byte{ch}); err != nil || n != 1 {

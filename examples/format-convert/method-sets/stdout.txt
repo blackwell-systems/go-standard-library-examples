@@ -1,0 +1,5 @@
+{3}
+gauge 3
+<nil>
+%!v(PANIC=String method: no reading)
+{Shown:5°C hidden:5}

@@ -8,10 +8,9 @@ import (
 	"text/tabwriter"
 )
 
-// tag::width[]
 func rendered(input string, flags uint) (string, error) {
 	var b bytes.Buffer
-	tw := tabwriter.NewWriter(&b, 0, 4, 1, ' ', flags)
+	tw := tabwriter.NewWriter(&b, 0, 4, 1, '.', flags)
 	if _, err := io.WriteString(tw, input); err != nil {
 		return "", err
 	}
@@ -21,26 +20,24 @@ func rendered(input string, flags uint) (string, error) {
 	return b.String(), nil
 }
 
-// end::width[]
-
 func run(w io.Writer) error {
-	for _, tc := range []struct {
-		label string
+	// tag::width[]
+	for _, c := range []struct {
 		input string
 		flags uint
 	}{
-		{"runes", "界\tX\ne\u0301\tY\n", 0},
-		{"escaped", "\xffa\tb\xff\tX\nlong\tY\n", tabwriter.StripEscape},
-		{"markup", "<b>x</b>&amp;\tX\nabc\tY\n", tabwriter.FilterHTML},
+		{"界\tX\ne\u0301\tY\n", 0},
+		{"\xffa\tb\xff\tX\nlong\tY\n", tabwriter.StripEscape},
+		{"<b>x</b>&amp;\tX\nabc\tY\n", tabwriter.FilterHTML},
+		{"R&D\tX\nSales\tY\n", tabwriter.FilterHTML},
 	} {
-		out, err := rendered(tc.input, tc.flags)
+		text, err := rendered(c.input, c.flags)
 		if err != nil {
 			return err
 		}
-		if _, err := fmt.Fprintf(w, "%s: %q\n", tc.label, out); err != nil {
-			return err
-		}
+		fmt.Fprintf(w, "%+q\n", text)
 	}
+	// end::width[]
 	return nil
 }
 

@@ -17,7 +17,7 @@ func TestPort(t *testing.T) {
 		{"65536", 80, false}, {"-1", 80, false}, {"bad", 80, false},
 	} {
 		p := port(80)
-		n, err := scanPort(tc.text, &p)
+		n, err := fmt.Sscan(tc.text, &p)
 		if p != tc.want || (err == nil) != tc.ok || (n == 1) != tc.ok {
 			t.Fatal(tc, p, n, err)
 		}
