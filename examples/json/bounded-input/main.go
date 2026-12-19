@@ -9,10 +9,7 @@ import (
 	"strings"
 )
 
-var (
-	errLimit = errors.New("document exceeds byte limit")
-	errNull  = errors.New("document is null")
-)
+var errLimit = errors.New("document exceeds byte limit")
 
 // tag::bounded-document[]
 func decodeBounded(r io.Reader, dst *int, limit int64) error {
@@ -26,14 +23,11 @@ func decodeBounded(r io.Reader, dst *int, limit int64) error {
 	if int64(len(data)) > limit {
 		return errLimit
 	}
-	var next *int
+	var next int
 	if err := json.Unmarshal(data, &next); err != nil {
 		return err
 	}
-	if next == nil {
-		return errNull
-	}
-	*dst = *next
+	*dst = next
 	return nil
 }
 
