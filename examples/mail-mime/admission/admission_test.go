@@ -54,6 +54,9 @@ func admit(r io.Reader, lim limits) ([]record, error) {
 	if err != nil {
 		return nil, err
 	}
+	if !hasBlankLine(raw) {
+		return nil, io.ErrUnexpectedEOF
+	}
 	s := staging{lim: lim, remaining: lim.total}
 	if err := s.visit(msg.Header, msg.Body, 0); err != nil {
 		return nil, err
@@ -65,6 +68,13 @@ func admit(r io.Reader, lim limits) ([]record, error) {
 }
 
 // end::admission[]
+
+// hasBlankLine reports whether the header block of a parsed message was
+// terminated. ReadMessage also accepts input that ends before that line.
+func hasBlankLine(raw []byte) bool {
+	return bytes.Contains(raw, []byte("\n\r\n")) ||
+		bytes.Contains(raw, []byte("\n\n"))
+}
 
 func one(h map[string][]string, key string, required bool) (string, error) {
 	vs := h[key]
@@ -245,6 +255,27 @@ func TestRejectedRepresentations(t *testing.T) {
 		})
 	}
 }
+func TestIncompleteRootHeader(t *testing.T) {
+	for _, wire := range []string{
+		"Content-Type: text/plain",
+		"Content-Type: text/plain\r\n",
+	} {
+		got, err := admit(strings.NewReader(wire), policy())
+		if got != nil || err != io.ErrUnexpectedEOF {
+			t.Errorf("%q: records=%v err=%v", wire, got, err)
+		}
+	}
+	for _, wire := range []string{
+		"Content-Type: text/plain\r\n\r\n",
+		"Content-Type: text/plain\n\n",
+	} {
+		got, err := admit(strings.NewReader(wire), policy())
+		if len(got) != 1 || len(got[0].data) != 0 || err != nil {
+			t.Errorf("%q: records=%v err=%v", wire, got, err)
+		}
+	}
+}
+
 func TestMissingDelimiters(t *testing.T) {
 	msg := sample()
 	for _, boundary := range []string{"inner", "outer"} {
