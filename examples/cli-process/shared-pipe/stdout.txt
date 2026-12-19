@@ -1,3 +1,2 @@
-first joined: "first\n"
-after release: "tail\n"
-EOF=true holder joined=true
+held: success=true, Wait: exec: WaitDelay expired before I/O complete
+released: success=true, Wait: <nil>

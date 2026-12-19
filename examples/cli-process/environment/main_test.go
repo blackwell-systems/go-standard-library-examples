@@ -51,7 +51,7 @@ func TestEnvironment(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(string(out), `value="parent" present=true`) || !strings.Contains(string(out), "missing=true") {
+	if !strings.Contains(string(out), `value="parent" present=true`) || !strings.Contains(string(out), "missing present=true") {
 		t.Fatalf("inherited: %s", out)
 	}
 	explicit := command(ctx, program)
@@ -59,7 +59,7 @@ func TestEnvironment(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(string(out), `value="last" present=true`) || !strings.Contains(string(out), "missing=false") {
+	if !strings.Contains(string(out), `value="last" present=true`) || !strings.Contains(string(out), "missing present=false") {
 		t.Fatalf("explicit: %s", out)
 	}
 	empty := exec.CommandContext(ctx, program, helper)

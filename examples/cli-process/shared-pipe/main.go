@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bytes"
 	"context"
 	"errors"
 	"fmt"
@@ -12,120 +13,75 @@ import (
 
 const helper = "book-shared-pipe-child"
 
-func child(mode string, in io.Reader, out io.Writer) error {
-	if mode == "holder" {
-		if _, err := io.Copy(io.Discard, in); err != nil {
-			return err
-		}
-		_, err := io.WriteString(out, "tail\n")
+// tag::observe[]
+func child(role string) error {
+	if role == "holder" {
+		_, err := io.Copy(io.Discard, os.Stdin) // Stay until EOF.
 		return err
 	}
-	_, err := io.WriteString(out, "first\n")
-	return err
-}
-
-func closeFile(p **os.File) error {
-	if *p == nil {
-		return nil
+	program, err := os.Executable()
+	if err != nil {
+		return err
 	}
-	f := *p
-	*p = nil
-	return f.Close()
-}
-
-type observation struct {
-	first, tail string
-	eof         bool
-}
-
-// tag::observe[]
-func records(r io.Reader, release func() error) (observation, error) {
-	var result observation
-	first := make([]byte, len("first\n"))
-	if _, err := io.ReadFull(r, first); err != nil {
-		return result, err
+	holder := exec.Command(program, helper, "holder")
+	holder.Stdin, holder.Stdout = os.Stdin, os.Stdout
+	holder.Stderr = os.Stderr
+	if err := holder.Start(); err != nil {
+		return err
 	}
-	result.first = string(first)
-	if err := release(); err != nil {
-		return result, err
-	}
-	tail := make([]byte, len("tail\n"))
-	if _, err := io.ReadFull(r, tail); err != nil {
-		return result, err
-	}
-	result.tail = string(tail)
-	var extra [1]byte
-	n, err := io.ReadFull(r, extra[:])
-	if n != 0 || err != io.EOF {
-		return result, errors.Join(err,
-			errors.New("expected terminal EOF"))
-	}
-	result.eof = true
-	return result, nil
+	_, err = fmt.Println("report")
+	return err // Exit and leave the holder running.
 }
 
 // end::observe[]
 
-func observe(parent context.Context, program, frontProgram string) (result observation, err error) {
-	ctx, cancel := context.WithTimeout(parent, 10*time.Second)
-	defer cancel()
-	r, w, err := os.Pipe()
-	if err != nil {
-		return result, err
-	}
-	defer func() { err = errors.Join(err, closeFile(&r), closeFile(&w)) }()
+// tag::join[]
+func collect(cmd *exec.Cmd, releaseFirst bool) (waitErr, err error) {
 	input, release, err := os.Pipe()
 	if err != nil {
-		return result, err
+		return nil, err
 	}
-	defer func() { err = errors.Join(err, closeFile(&input), closeFile(&release)) }()
-	holder := exec.CommandContext(ctx, program, helper, "holder")
-	holder.Stdout, holder.Stdin = w, input
-	holder.Stderr = os.Stderr
-	if err := holder.Start(); err != nil {
-		return result, err
-	}
-	holderJoined := false
-	defer func() {
-		if !holderJoined {
-			cancel()
-			err = errors.Join(err, holder.Wait())
-		}
-	}()
-	if err := closeFile(&input); err != nil {
-		return result, err
-	}
-	front := exec.CommandContext(ctx, frontProgram, helper, "front")
-	front.Stdout, front.Stderr = w, os.Stderr
-	if err := front.Start(); err != nil {
-		return result, err
-	}
-	frontJoined := false
-	defer func() {
-		if !frontJoined {
-			cancel()
-			err = errors.Join(err, front.Wait())
-		}
-	}()
-	// tag::join[]
-	// The parent no longer owns a writer to the output pipe.
-	if err := closeFile(&w); err != nil {
-		return result, err
-	}
-	frontJoined = true
-	if err := front.Wait(); err != nil {
-		return result, err
-	}
-	// The holder still owns a writer and awaits release on stdin.
-	result, err = records(r, func() error {
-		return closeFile(&release)
-	})
+	gone, mark, err := os.Pipe()
 	if err != nil {
-		return result, err
+		return nil, errors.Join(err, input.Close(), release.Close())
 	}
-	holderJoined = true
-	return result, holder.Wait()
-	// end::join[]
+	cmd.Stdin, cmd.Stderr = input, mark
+	startErr := cmd.Start()
+	err = errors.Join(startErr, input.Close(), mark.Close())
+	if releaseFirst {
+		err = errors.Join(err, release.Close())
+	}
+	if startErr == nil {
+		waitErr = cmd.Wait()
+	}
+	if !releaseFirst {
+		err = errors.Join(err, release.Close())
+	}
+	// EOF here means that the holder has exited too.
+	_, copyErr := io.Copy(os.Stderr, gone)
+	return waitErr, errors.Join(err, copyErr, gone.Close())
+}
+
+// end::join[]
+
+func exercise(w io.Writer, program string, delay time.Duration) error {
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+	defer cancel()
+	cmd := exec.CommandContext(ctx, program, helper, "front")
+	var out bytes.Buffer
+	cmd.Stdout = &out
+	cmd.WaitDelay = delay
+	waitErr, err := collect(cmd, delay == 0)
+	if err != nil {
+		return err
+	}
+	name := "held"
+	if delay == 0 {
+		name = "released"
+	}
+	_, err = fmt.Fprintf(w, "%s: success=%t, Wait: %v\n",
+		name, cmd.ProcessState.Success(), waitErr)
+	return err
 }
 
 func run(w io.Writer) error {
@@ -133,18 +89,16 @@ func run(w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	result, err := observe(context.Background(), program, program)
-	if err != nil {
+	if err := exercise(w, program, 500*time.Millisecond); err != nil {
 		return err
 	}
-	_, err = fmt.Fprintf(w, "first joined: %q\nafter release: %q\nEOF=%t holder joined=true\n", result.first, result.tail, result.eof)
-	return err
+	return exercise(w, program, 0)
 }
 
 func main() {
 	var err error
 	if len(os.Args) == 3 && os.Args[1] == helper {
-		err = child(os.Args[2], os.Stdin, os.Stdout)
+		err = child(os.Args[2])
 	} else {
 		err = run(os.Stdout)
 	}

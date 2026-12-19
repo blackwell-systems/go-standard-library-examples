@@ -1,96 +1,93 @@
 package main
 
 import (
-	"bytes"
 	"context"
-	"errors"
 	"fmt"
 	"io"
 	"os"
 	"os/exec"
-	"sync"
 	"time"
 )
 
 const helper = "book-cancel-child"
 
-var errCancel = errors.New("shutdown hook failed")
-
-func child(in io.Reader, out io.Writer) error {
+// tag::cancel[]
+func child(mode string, in io.Reader, out io.Writer) error {
 	if _, err := io.WriteString(out, "ready\n"); err != nil {
 		return err
 	}
 	_, err := io.Copy(io.Discard, in)
+	if mode == "stubborn" {
+		time.Sleep(time.Minute)
+	}
 	return err
 }
 
-type readiness struct {
-	data  bytes.Buffer
-	once  sync.Once
-	ready chan struct{}
-}
-
-func (r *readiness) Write(p []byte) (int, error) {
-	n, err := r.data.Write(p)
-	if bytes.Contains(r.data.Bytes(), []byte("ready\n")) {
-		r.once.Do(func() { close(r.ready) })
+func command(ctx context.Context, program, mode string,
+	delay time.Duration) (*exec.Cmd, error) {
+	cmd := exec.CommandContext(ctx, program, helper, mode)
+	in, err := cmd.StdinPipe()
+	if err != nil {
+		return nil, err
 	}
-	return n, err
-}
-
-type result struct {
-	waitErr, contextErr error
-	state               *os.ProcessState
-}
-
-// tag::cancel[]
-func configure(cmd *exec.Cmd, in io.Closer, mode string) {
-	cmd.WaitDelay = 3 * time.Second
-	cmd.Cancel = func() error {
-		if err := in.Close(); err != nil {
-			return err
-		}
-		switch mode {
-		case "done":
-			return os.ErrProcessDone
-		case "error":
-			return errCancel
-		}
-		return nil
-	}
-	if mode == "noop" {
-		cmd.Cancel = func() error { return nil }
-		cmd.WaitDelay = 100 * time.Millisecond
-	}
+	cmd.Cancel = in.Close // Ask: the child reads EOF.
+	cmd.WaitDelay = delay // Insist: kill it after this time.
+	return cmd, nil
 }
 
 // end::cancel[]
 
-func exercise(parent context.Context, program, mode string) (result, error) {
-	ctx, cancel := context.WithTimeout(parent, 10*time.Second)
-	defer cancel()
-	cmd := exec.CommandContext(ctx, program, helper)
-	ready := &readiness{ready: make(chan struct{})}
-	cmd.Stdout = ready
-	cmd.Stderr = os.Stderr
-	in, err := cmd.StdinPipe()
-	if err != nil {
-		return result{}, err
+// readiness closes ready when the line "ready" has arrived.
+type readiness struct {
+	seen  []byte
+	ready chan struct{}
+}
+
+func (r *readiness) Write(p []byte) (int, error) {
+	const want = "ready\n"
+	if missing := len(want) - len(r.seen); missing > 0 {
+		r.seen = append(r.seen, p[:min(len(p), missing)]...)
+		if string(r.seen) == want {
+			close(r.ready)
+		}
 	}
-	configure(cmd, in, mode)
-	// tag::lifecycle[]
+	return len(p), nil
+}
+
+// tag::lifecycle[]
+func stopWhenReady(cmd *exec.Cmd, cancel context.CancelFunc) error {
+	out := &readiness{ready: make(chan struct{})}
+	cmd.Stdout = out
 	if err := cmd.Start(); err != nil {
-		return result{contextErr: ctx.Err()}, err
+		return err
 	}
+	finished := make(chan error, 1)
+	go func() { finished <- cmd.Wait() }()
 	select {
-	case <-ready.ready:
+	case <-out.ready:
 		cancel()
-	case <-ctx.Done():
-		// The context watchdog also reaches the cancellation hook.
+		return <-finished
+	case err := <-finished:
+		return err // The child ended before it was ready.
 	}
-	waitErr := cmd.Wait()
-	return result{waitErr, ctx.Err(), cmd.ProcessState}, nil
-	// end::lifecycle[]
+}
+
+// end::lifecycle[]
+
+func exercise(w io.Writer, program, mode string, delay time.Duration) error {
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+	defer cancel()
+	cmd, err := command(ctx, program, mode, delay)
+	if err != nil {
+		return err
+	}
+	waitErr := stopWhenReady(cmd, cancel)
+	if cmd.ProcessState == nil {
+		return waitErr
+	}
+	_, err = fmt.Fprintf(w, "%s: success=%t Wait=%q ctx=%q\n",
+		mode, cmd.ProcessState.Success(), fmt.Sprint(waitErr), ctx.Err().Error())
+	return err
 }
 
 func run(w io.Writer) error {
@@ -98,24 +95,16 @@ func run(w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	for _, mode := range []string{"close", "noop"} {
-		res, err := exercise(context.Background(), program, mode)
-		if err != nil {
-			return err
-		}
-		var exit *exec.ExitError
-		_, err = fmt.Fprintf(w, "%s success=%t canceled=%t exit-error=%t ctx=%t\n", mode, res.state.Success(), errors.Is(res.waitErr, context.Canceled), errors.As(res.waitErr, &exit), errors.Is(res.contextErr, context.Canceled))
-		if err != nil {
-			return err
-		}
+	if err := exercise(w, program, "cooperative", 20*time.Second); err != nil {
+		return err
 	}
-	return nil
+	return exercise(w, program, "stubborn", 100*time.Millisecond)
 }
 
 func main() {
 	var err error
-	if len(os.Args) == 2 && os.Args[1] == helper {
-		err = child(os.Stdin, os.Stdout)
+	if len(os.Args) == 3 && os.Args[1] == helper {
+		err = child(os.Args[2], os.Stdin, os.Stdout)
 	} else {
 		err = run(os.Stdout)
 	}

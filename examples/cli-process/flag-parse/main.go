@@ -8,6 +8,7 @@ import (
 	"os"
 )
 
+// tag::parse[]
 var errUsage = errors.New("invalid report arguments")
 var errReported = errors.New("flag diagnostic already attempted")
 
@@ -17,7 +18,6 @@ type options struct {
 	name    string
 }
 
-// tag::parse[]
 func parse(args []string, diagnostics io.Writer) (options, error) {
 	var opt options
 	f := flag.NewFlagSet("report", flag.ContinueOnError)
@@ -53,8 +53,6 @@ func run(args []string, out, diagnostics io.Writer) error {
 	return err
 }
 
-// end::run[]
-
 func main() {
 	if err := run(os.Args[1:], os.Stdout, os.Stderr); err != nil {
 		if !errors.Is(err, errReported) {
@@ -63,3 +61,5 @@ func main() {
 		os.Exit(1)
 	}
 }
+
+// end::run[]

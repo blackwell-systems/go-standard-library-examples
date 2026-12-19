@@ -1,1 +1,2 @@
-joined=true canceled=true parent-cause=true
+stopped by: interrupt signal received
+is context.Canceled: true

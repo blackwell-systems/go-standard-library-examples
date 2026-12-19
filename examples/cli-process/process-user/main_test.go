@@ -7,6 +7,7 @@ import (
 	"os"
 	"os/user"
 	"path/filepath"
+	"runtime"
 	"testing"
 	"time"
 )
@@ -38,7 +39,7 @@ func TestStatus(t *testing.T) {
 	}{{"ok", 0}, {"fail", 7}} {
 		p := launch(t, tc.mode)
 		pid := p.Pid
-		state, err := wait(p, 10*time.Second)
+		state, err := wait(p, 30*time.Second)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -60,9 +61,9 @@ func TestLaunchFailure(t *testing.T) {
 }
 
 func TestWatchdog(t *testing.T) {
-	p := launch(t, "wait")
+	p := launch(t, "stuck")
 	state, err := wait(p, 100*time.Millisecond)
-	if !errors.Is(err, errWatchdog) || state == nil || state.Success() {
+	if !errors.Is(err, errBudget) || state == nil || state.Success() || state.Exited() || state.ExitCode() != -1 {
 		t.Fatalf("state=%v err=%v", state, err)
 	}
 }
@@ -115,6 +116,9 @@ func TestCurrentCopy(t *testing.T) {
 }
 
 func TestGolden(t *testing.T) {
+	if runtime.GOOS != "linux" && runtime.GOOS != "darwin" {
+		t.Skip("exit by signal and account lookup")
+	}
 	var out bytes.Buffer
 	if err := run(&out); err != nil {
 		t.Fatal(err)

@@ -1,3 +1,5 @@
-ok exited=true success=true code=0
-fail exited=true success=false code=7
-missing=true other=false
+ok: exited=true code=0 "exit status 0" err=<nil>
+fail: exited=true code=7 "exit status 7" err=<nil>
+stuck: exited=false code=-1 "signal: killed" err=budget expired
+user: unknown user no:user, missing=true
+group: unknown group no:group, missing=true

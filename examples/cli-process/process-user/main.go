@@ -11,15 +11,14 @@ import (
 
 const helper = "book-process-child"
 
-var errWatchdog = errors.New("child watchdog fired")
+var errBudget = errors.New("budget expired")
 
 func child(mode string) int {
-	if mode == "wait" {
-		time.Sleep(5 * time.Second)
-		return 0
-	}
-	if mode == "fail" {
+	switch mode {
+	case "fail":
 		return 7
+	case "stuck":
+		time.Sleep(time.Minute)
 	}
 	return 0
 }
@@ -46,7 +45,7 @@ func wait(p *os.Process, budget time.Duration) (
 	state, err := p.Wait()
 	if !timer.Stop() {
 		// The callback may still be running; join its result.
-		err = errors.Join(err, errWatchdog, <-killed)
+		err = errors.Join(err, errBudget, <-killed)
 	}
 	return state, err
 }
@@ -70,23 +69,31 @@ func run(w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	for _, mode := range []string{"ok", "fail"} {
-		p, err := start(program, mode)
+	for _, c := range []struct {
+		mode   string
+		budget time.Duration
+	}{
+		{"ok", 30 * time.Second},
+		{"fail", 30 * time.Second},
+		{"stuck", 100 * time.Millisecond},
+	} {
+		p, err := start(program, c.mode)
 		if err != nil {
 			return err
 		}
-		state, err := wait(p, 10*time.Second)
-		if err != nil {
+		state, err := wait(p, c.budget)
+		if state == nil {
 			return err
 		}
-		if _, err := fmt.Fprintf(w, "%s exited=%t success=%t code=%d\n",
-			mode, state.Exited(), state.Success(), state.ExitCode()); err != nil {
-			return err
-		}
+		fmt.Fprintf(w, "%s: exited=%t code=%d %q err=%v\n",
+			c.mode, state.Exited(), state.ExitCode(), state.String(), err)
 	}
-	// A synthetic lookup error keeps the output independent of the host.
-	_, err = fmt.Fprintf(w, "missing=%t other=%t\n",
-		missing(user.UnknownUserError("fixture")), missing(os.ErrPermission))
+	// A colon separates the fields of an account record, so it cannot
+	// be part of a name.
+	_, userErr := user.Lookup("no:user")
+	_, groupErr := user.LookupGroup("no:group")
+	_, err = fmt.Fprintf(w, "%v, missing=%t\n%v, missing=%t\n",
+		userErr, missing(userErr), groupErr, missing(groupErr))
 	return err
 }
 

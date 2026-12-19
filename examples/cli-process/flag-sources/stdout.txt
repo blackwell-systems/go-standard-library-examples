@@ -1,0 +1,4 @@
+1s from "default", error: <nil>
+5s from "environment", error: <nil>
+1s from "flag", error: <nil>
+0s from "", error: REPORT_TIMEOUT="": parse error

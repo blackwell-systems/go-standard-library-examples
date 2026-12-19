@@ -1,0 +1,5 @@
+relative PATH, tool: path=true dot=true missing=false
+relative PATH, ./tool: path=true dot=false missing=false
+absolute PATH, tool: path=true dot=false missing=false
+absolute PATH, absent: path=false dot=false missing=true
+PATH only in Env: exec: "tool": executable file not found in $PATH true

@@ -97,3 +97,44 @@ func TestRun(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+func TestConsumption(t *testing.T) {
+	for _, tc := range []struct {
+		args    []string
+		verbose bool
+		limit   int
+		rest    []string
+	}{
+		{[]string{"-verbose", "-limit=2", "oak"}, true, 2, []string{"oak"}},
+		{[]string{"--verbose", "--limit=2", "oak"}, true, 2, []string{"oak"}},
+		{[]string{"-verbose=false", "oak"}, false, 3, []string{"oak"}},
+		{[]string{"-verbose", "false", "oak"}, true, 3, []string{"false", "oak"}},
+		{[]string{"-limit", "2", "-limit", "5", "oak"}, false, 5, []string{"oak"}},
+		{[]string{"oak", "-verbose"}, false, 3, []string{"oak", "-verbose"}},
+		{[]string{"--", "-verbose"}, false, 3, []string{"-verbose"}},
+	} {
+		f := flag.NewFlagSet("report", flag.ContinueOnError)
+		f.SetOutput(io.Discard)
+		v := f.Bool("verbose", false, "")
+		n := f.Int("limit", 3, "")
+		if err := f.Parse(tc.args); err != nil || *v != tc.verbose || *n != tc.limit || !reflect.DeepEqual(f.Args(), tc.rest) {
+			t.Errorf("%q: %v %d %q %v", tc.args, *v, *n, f.Args(), err)
+		}
+	}
+}
+
+func TestRejectedValue(t *testing.T) {
+	f := flag.NewFlagSet("report", flag.ContinueOnError)
+	f.SetOutput(io.Discard)
+	n := f.Int("limit", 3, "")
+	s := f.String("title", "", "")
+	if err := f.Parse([]string{"-limit=7", "-limit=x"}); err == nil || *n != 0 {
+		t.Fatal(*n, err)
+	}
+	if err := f.Parse([]string{"-title", "-limit"}); err != nil || *s != "-limit" {
+		t.Fatal(*s, err)
+	}
+	if err := f.Parse([]string{"-5"}); err == nil {
+		t.Fatal("negative operand accepted without a terminator")
+	}
+}

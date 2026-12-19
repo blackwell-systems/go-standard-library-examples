@@ -1,4 +1,4 @@
-labels=oak,elm tags=a,b detail=true
+labels=oak,elm tags=a,b verbosity=2
 address=192.0.2.1 timeout=2s
-set=detail,label,tag,timeout
-all=address,detail,label,tag,timeout
+set=label,tag,timeout,v
+all=address,label,tag,timeout,v

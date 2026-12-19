@@ -1,2 +1,2 @@
-close success=true canceled=true exit-error=false ctx=true
-noop success=false canceled=false exit-error=true ctx=true
+cooperative: success=true Wait="context canceled" ctx="context canceled"
+stubborn: success=false Wait="signal: killed" ctx="context canceled"

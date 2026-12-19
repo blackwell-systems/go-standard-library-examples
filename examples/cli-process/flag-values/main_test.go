@@ -5,6 +5,7 @@ import (
 	"flag"
 	"io"
 	"net/netip"
+	"os"
 	"reflect"
 	"testing"
 	"time"
@@ -34,10 +35,10 @@ func TestDefaults(t *testing.T) {
 
 func TestRepeatedValues(t *testing.T) {
 	f, opt := setup()
-	if err := f.Parse([]string{"-label=oak", "-label=elm", "-tag=a", "-tag=b", "-detail"}); err != nil {
+	if err := f.Parse([]string{"-label=oak", "-label=elm", "-tag=a", "-tag=b", "-v", "-v"}); err != nil {
 		t.Fatal(err)
 	}
-	if !reflect.DeepEqual(opt.labels, labels{"oak", "elm"}) || !reflect.DeepEqual(opt.tags, []string{"a", "b"}) || !opt.detail {
+	if !reflect.DeepEqual(opt.labels, labels{"oak", "elm"}) || !reflect.DeepEqual(opt.tags, []string{"a", "b"}) || opt.verbosity != 2 {
 		t.Fatal(opt)
 	}
 	getter := f.Lookup("label").Value.(flag.Getter)
@@ -50,10 +51,10 @@ func TestRepeatedValues(t *testing.T) {
 
 func TestTextAndDuration(t *testing.T) {
 	f, opt := setup()
-	if err := f.Parse([]string{"-address=192.0.2.7", "-timeout=250ms", "-detail=false"}); err != nil || opt.address != netip.MustParseAddr("192.0.2.7") || opt.timeout != 250*time.Millisecond || opt.detail {
+	if err := f.Parse([]string{"-address=192.0.2.7", "-timeout=250ms"}); err != nil || opt.address != netip.MustParseAddr("192.0.2.7") || opt.timeout != 250*time.Millisecond {
 		t.Fatal(opt, err)
 	}
-	for _, arg := range []string{"-address=bad", "-timeout=bad", "-label=", "-detail=bad"} {
+	for _, arg := range []string{"-address=bad", "-timeout=bad", "-label=", "-v=false", "-v=1"} {
 		f, _ := setup()
 		if err := f.Parse([]string{arg}); err == nil {
 			t.Fatal(arg)
@@ -70,7 +71,7 @@ func TestVisitAndSet(t *testing.T) {
 		t.Fatal(err)
 	}
 	set, all := names(f)
-	if !reflect.DeepEqual(set, []string{"label", "timeout"}) || !reflect.DeepEqual(all, []string{"address", "detail", "label", "tag", "timeout"}) || opt.timeout != time.Second || f.Parsed() {
+	if !reflect.DeepEqual(set, []string{"label", "timeout"}) || !reflect.DeepEqual(all, []string{"address", "label", "tag", "timeout", "v"}) || opt.timeout != time.Second || f.Parsed() {
 		t.Fatal(set, all, opt, f.Parsed())
 	}
 	if err := f.Set("missing", "x"); err == nil {
@@ -83,8 +84,11 @@ func TestGolden(t *testing.T) {
 	if err := run(&b); err != nil {
 		t.Fatal(err)
 	}
-	want := "labels=oak,elm tags=a,b detail=true\naddress=192.0.2.1 timeout=2s\nset=detail,label,tag,timeout\nall=address,detail,label,tag,timeout\n"
-	if b.String() != want {
-		t.Fatalf("%q", b.String())
+	want, err := os.ReadFile("stdout.txt")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.Equal(b.Bytes(), want) {
+		t.Fatalf("got %q, want %q", b.Bytes(), want)
 	}
 }

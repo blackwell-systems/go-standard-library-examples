@@ -11,9 +11,9 @@ import (
 	"time"
 )
 
+// tag::custom[]
 type labels []string
 
-// tag::custom[]
 func (v *labels) String() string {
 	if v == nil {
 		return ""
@@ -31,15 +31,15 @@ func (v *labels) Get() any { return append([]string(nil), *v...) }
 
 // end::custom[]
 
+// tag::declare[]
 type options struct {
-	labels  labels
-	address netip.Addr
-	timeout time.Duration
-	tags    []string
-	detail  bool
+	labels    labels
+	address   netip.Addr
+	timeout   time.Duration
+	tags      []string
+	verbosity int
 }
 
-// tag::declare[]
 func declare(f *flag.FlagSet, opt *options) {
 	f.Var(&opt.labels, "label", "repeat a label")
 	f.TextVar(&opt.address, "address", netip.MustParseAddr("192.0.2.1"),
@@ -49,26 +49,16 @@ func declare(f *flag.FlagSet, opt *options) {
 		opt.tags = append(opt.tags, s)
 		return nil
 	})
-	f.BoolFunc("detail", "record detail flag", func(s string) error {
-		var err error
-		opt.detail, err = parseBool(s)
-		return err
+	f.BoolFunc("v", "repeat for more detail", func(s string) error {
+		if s != "true" {
+			return errors.New("takes no value")
+		}
+		opt.verbosity++
+		return nil
 	})
 }
 
 // end::declare[]
-
-func parseBool(s string) (bool, error) {
-	// BoolFunc receives text even for a bare boolean flag.
-	switch s {
-	case "true":
-		return true, nil
-	case "false":
-		return false, nil
-	default:
-		return false, errors.New("expected true or false")
-	}
-}
 
 // tag::inspect[]
 func names(f *flag.FlagSet) (set, all []string) {
@@ -84,12 +74,12 @@ func run(out io.Writer) error {
 	f := flag.NewFlagSet("report", flag.ContinueOnError)
 	f.SetOutput(io.Discard)
 	declare(f, &opt)
-	if err := f.Parse([]string{"-label=oak", "-label=elm", "-tag=a", "-tag=b", "-detail", "-timeout=2s"}); err != nil {
+	if err := f.Parse([]string{"-label=oak", "-label=elm", "-tag=a", "-tag=b", "-v", "-v", "-timeout=2s"}); err != nil {
 		return err
 	}
 	set, all := names(f)
-	_, err := fmt.Fprintf(out, "labels=%s tags=%s detail=%t\naddress=%s timeout=%s\nset=%s\nall=%s\n",
-		opt.labels.String(), strings.Join(opt.tags, ","), opt.detail,
+	_, err := fmt.Fprintf(out, "labels=%s tags=%s verbosity=%d\naddress=%s timeout=%s\nset=%s\nall=%s\n",
+		opt.labels.String(), strings.Join(opt.tags, ","), opt.verbosity,
 		opt.address, opt.timeout, strings.Join(set, ","), strings.Join(all, ","))
 	return err
 }

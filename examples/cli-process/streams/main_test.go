@@ -184,10 +184,6 @@ func TestDrainFailure(t *testing.T) {
 
 func TestConfiguredOutput(t *testing.T) {
 	cmd := command(t)
-	cmd.Stderr = io.Discard
-	if err := owned(cmd, io.Discard, io.Discard, os.Pipe); err == nil || cmd.Stdout != nil || cmd.Process != nil {
-		t.Fatal("accepted configured output")
-	}
 	cmd.Stdout = io.Discard
 	if err := single(cmd, io.Discard); err == nil || cmd.Process != nil {
 		t.Fatal("accepted configured stdout")

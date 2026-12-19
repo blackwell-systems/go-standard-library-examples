@@ -16,7 +16,7 @@ import (
 
 func TestMain(m *testing.M) {
 	if len(os.Args) == 2 && os.Args[1] == helper {
-		if err := parentDemo(os.Stdout); err != nil {
+		if err := serve(context.Background(), os.Stdout, interrupted); err != nil {
 			os.Exit(1)
 		}
 		os.Exit(0)
@@ -25,6 +25,9 @@ func TestMain(m *testing.M) {
 }
 
 func TestGolden(t *testing.T) {
+	if runtime.GOOS != "linux" && runtime.GOOS != "darwin" {
+		t.Skip("a process interrupts itself")
+	}
 	var out bytes.Buffer
 	if err := run(&out); err != nil {
 		t.Fatal(err)
@@ -37,6 +40,8 @@ func TestGolden(t *testing.T) {
 		t.Fatalf("got %q want %q", out.Bytes(), want)
 	}
 }
+
+var errShutdown = errors.New("parent requested shutdown")
 
 var childTest = flag.Bool("book-signal-isolated", false, "run isolated signal test")
 
@@ -162,13 +167,42 @@ func TestSignal(t *testing.T) {
 type broken struct{}
 
 func (broken) Write([]byte) (int, error) { return 0, io.ErrClosedPipe }
-func TestSummary(t *testing.T) {
-	ctx, cancel := context.WithCancelCause(context.Background())
-	cancel(errShutdown)
-	if err := summarize(context.Background(), ctx, broken{}); !errors.Is(err, io.ErrClosedPipe) {
+
+func TestFinish(t *testing.T) {
+	if err := finish(context.Background(), broken{}, nil); !errors.Is(err, io.ErrClosedPipe) {
 		t.Fatal(err)
 	}
-	if err := summarize(ctx, ctx, io.Discard); !errors.Is(err, context.Canceled) {
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+	if err := finish(ctx, io.Discard, nil); !errors.Is(err, context.Canceled) {
 		t.Fatal(err)
+	}
+}
+
+func TestServeParent(t *testing.T) {
+	if !isolated(t) {
+		return
+	}
+	parent, cancel := context.WithCancelCause(context.Background())
+	defer cancel(nil)
+	var out bytes.Buffer
+	err := serve(parent, &out, func(ctx context.Context) error {
+		cancel(errShutdown)
+		<-ctx.Done()
+		return nil
+	})
+	if err != nil || out.String() != "stopped by: parent requested shutdown\nis context.Canceled: false\n" {
+		t.Fatalf("%v %q", err, out.String())
+	}
+}
+
+func TestResetKeepsIgnore(t *testing.T) {
+	if !isolated(t) {
+		return
+	}
+	signal.Ignore(os.Interrupt)
+	signal.Reset(os.Interrupt)
+	if !signal.Ignored(os.Interrupt) {
+		t.Fatal("Reset restored the default action")
 	}
 }

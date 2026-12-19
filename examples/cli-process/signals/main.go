@@ -13,51 +13,56 @@ import (
 
 const helper = "book-signal-child"
 
-var errShutdown = errors.New("parent requested shutdown")
-
 // tag::shutdown[]
-func shutdown(parent context.Context, w io.Writer) error {
+func serve(parent context.Context, w io.Writer,
+	work func(context.Context) error) error {
 	ctx, stop := signal.NotifyContext(parent, os.Interrupt)
 	defer stop()
-	joined := make(chan struct{})
-	go func() {
-		defer close(joined)
-		<-ctx.Done()
-	}()
-	<-joined
-	stop()
+	joined := make(chan error, 1)
+	go func() { joined <- work(ctx) }()
+	workErr := <-joined
+	cause := context.Cause(ctx)
+	stop() // Another interrupt now ends the program.
 	// Cleanup does not inherit the canceled context.
 	cleanup, cancel := context.WithTimeout(context.Background(),
-		time.Second)
+		10*time.Second)
 	defer cancel()
-	return summarize(cleanup, ctx, w)
+	return errors.Join(workErr, finish(cleanup, w, cause))
 }
 
 // end::shutdown[]
 
-func summarize(cleanup, stopped context.Context, w io.Writer) error {
-	if err := cleanup.Err(); err != nil {
+// finish stands for cleanup work that has a time limit of its own.
+func finish(ctx context.Context, w io.Writer, cause error) error {
+	if err := ctx.Err(); err != nil {
 		return err
 	}
-	_, err := fmt.Fprintf(w, "joined=true canceled=%t parent-cause=%t\n",
-		errors.Is(stopped.Err(), context.Canceled),
-		errors.Is(context.Cause(stopped), errShutdown))
+	_, err := fmt.Fprintf(w, "stopped by: %v\nis context.Canceled: %t\n",
+		cause, errors.Is(cause, context.Canceled))
 	return err
 }
 
-func parentDemo(w io.Writer) error {
-	parent, cancel := context.WithCancelCause(context.Background())
-	defer cancel(errShutdown)
-	cancel(errShutdown)
-	return shutdown(parent, w)
+// tag::interrupt[]
+func interrupted(ctx context.Context) error {
+	self, err := os.FindProcess(os.Getpid())
+	if err != nil {
+		return err
+	}
+	if err := self.Signal(os.Interrupt); err != nil {
+		return err
+	}
+	<-ctx.Done()
+	return nil
 }
+
+// end::interrupt[]
 
 func run(w io.Writer) error {
 	program, err := os.Executable()
 	if err != nil {
 		return err
 	}
-	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 	defer cancel()
 	cmd := exec.CommandContext(ctx, program, helper)
 	cmd.Stdout, cmd.Stderr = w, os.Stderr
@@ -67,7 +72,7 @@ func run(w io.Writer) error {
 func main() {
 	var err error
 	if len(os.Args) == 2 && os.Args[1] == helper {
-		err = parentDemo(os.Stdout)
+		err = serve(context.Background(), os.Stdout, interrupted)
 	} else {
 		err = run(os.Stdout)
 	}

@@ -2555,6 +2555,30 @@
     "stdout": "examples/cli-process/flag-values/stdout.txt"
   },
   {
+    "id": "cli-process-flag-sources",
+    "action": "run",
+    "args": [
+      "./examples/cli-process/flag-sources"
+    ],
+    "stdout": "examples/cli-process/flag-sources/stdout.txt"
+  },
+  {
+    "id": "cli-process-flag-usage",
+    "action": "run",
+    "args": [
+      "./examples/cli-process/flag-usage"
+    ],
+    "stdout": "examples/cli-process/flag-usage/stdout.txt"
+  },
+  {
+    "id": "cli-process-lookup",
+    "action": "run",
+    "args": [
+      "./examples/cli-process/lookup"
+    ],
+    "stdout": "examples/cli-process/lookup/stdout.txt"
+  },
+  {
     "id": "cli-process-environment",
     "action": "run",
     "args": [

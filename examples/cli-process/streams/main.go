@@ -43,9 +43,6 @@ func managed(cmd *exec.Cmd, in io.Reader, out, diag io.Writer) error {
 
 // tag::single[]
 func single(cmd *exec.Cmd, out io.Writer) error {
-	if cmd.Stdout != nil || cmd.Process != nil {
-		return errors.New("need fresh command with unset stdout")
-	}
 	r, err := cmd.StdoutPipe()
 	if err != nil {
 		return err
