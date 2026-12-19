@@ -1,2 +1,4 @@
-public matches: true
-private matches: true
+Ed25519 key: true <nil>
+ECDSA key: unexpected key type
+one more byte: x509: trailing data after ASN.1 of public-key
+SEC 1 as PKCS #8 fails: true

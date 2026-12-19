@@ -1,0 +1,7 @@
+""                   [02 01 07] err=<nil>
+"tag:1"              [81 01 07] err=<nil>
+"explicit,tag:1"     [a1 03 02 01 07] err=<nil>
+"explicit, tag:1"    [a0 03 02 01 07] err=<nil>
+"optional,default:7" [] err=<nil>
+absent "optional"           n=9 err=<nil>
+absent "optional,default:7" n=7 err=<nil>

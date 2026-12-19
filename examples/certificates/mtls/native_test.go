@@ -72,7 +72,6 @@ func fixtures(t *testing.T) credentials {
 	return credentials{roots, issue(t, a, 3, x509.ExtKeyUsageServerAuth, "service.test"), issue(t, a, 4, x509.ExtKeyUsageClientAuth, "client.test"), issue(t, other, 5, x509.ExtKeyUsageClientAuth, "rogue.test")}
 }
 
-// tag::mtls-config[]
 func serverConfig(c credentials, v uint16,
 	mode tls.ClientAuthType) *tls.Config {
 	return &tls.Config{
@@ -85,7 +84,6 @@ func serverConfig(c credentials, v uint16,
 	}
 }
 
-// end::mtls-config[]
 func clientConfig(c credentials, version uint16, presented *tls.Certificate) *tls.Config {
 	cfg := &tls.Config{RootCAs: c.roots, ServerName: "service.test", MinVersion: version, MaxVersion: version, Time: func() time.Time { return at }}
 	// Force the synthetic test identity even if its CA is not advertised.
@@ -143,13 +141,10 @@ func handler(out chan<- observation) http.Handler {
 	})
 }
 
-// tag::require-verified[]
 func verifiedPeer(state tls.ConnectionState) bool {
 	return len(state.VerifiedChains) > 0 &&
 		len(state.VerifiedChains[0]) > 0
 }
-
-// end::require-verified[]
 
 func TestClientAuthMatrix(t *testing.T) {
 	c := fixtures(t)
@@ -234,7 +229,6 @@ func TestResumptionAcrossConfigClone(t *testing.T) {
 		}
 		return nil
 	}
-	// tag::resume-policy[]
 	clone.VerifyConnection = func(s tls.ConnectionState) error {
 		connClone.Add(1)
 		if reject.Load() || !verifiedPeer(s) {
@@ -242,7 +236,6 @@ func TestResumptionAcrossConfigClone(t *testing.T) {
 		}
 		return nil
 	}
-	// end::resume-policy[]
 	var chooseClone atomic.Bool
 	base.GetConfigForClient = func(*tls.ClientHelloInfo) (*tls.Config, error) {
 		if chooseClone.Load() {

@@ -13,21 +13,24 @@ import (
 
 func TestChainAndSignature(t *testing.T) {
 	root, inter, leaf := chain()
-	paths, e := verifyPeer(leaf.cert, pool(root), pool(inter), at)
+	paths, e := verifyPeer(leaf.cert, pool(root), pool(inter), "service.test", at)
 	if e != nil || len(paths) != 1 || len(paths[0]) != 3 || !paths[0][0].Equal(leaf.cert) || !paths[0][2].Equal(root.cert) {
 		t.Fatal(e)
 	}
 	if e = leaf.cert.CheckSignatureFrom(inter.cert); e != nil {
 		t.Fatal(e)
 	}
-	if _, e = verifyPeer(leaf.cert, nil, pool(inter), at); e == nil {
+	if _, e = verifyPeer(leaf.cert, nil, pool(inter), "service.test", at); e == nil {
 		t.Fatal("nil roots admitted")
 	}
+	if _, e = verifyPeer(leaf.cert, pool(root), pool(inter), "", at); e == nil {
+		t.Fatal("empty name admitted")
+	}
 	var unknown x509.UnknownAuthorityError
-	if _, e = verifyPeer(leaf.cert, pool(), pool(inter), at); !errors.As(e, &unknown) {
+	if _, e = verifyPeer(leaf.cert, pool(), pool(inter), "service.test", at); !errors.As(e, &unknown) {
 		t.Fatal(e)
 	}
-	if _, e = verifyPeer(leaf.cert, pool(root), pool(), at); !errors.As(e, &unknown) {
+	if _, e = verifyPeer(leaf.cert, pool(root), pool(), "service.test", at); !errors.As(e, &unknown) {
 		t.Fatal(e)
 	}
 }
@@ -66,7 +69,7 @@ func TestCertificateAndPoolAdmission(t *testing.T) {
 	if !roots.AppendCertsFromPEM(append(valid, bad...)) {
 		t.Fatal("one valid cert")
 	}
-	if _, e := verifyPeer(leaf.cert, roots, pool(inter), at); e != nil {
+	if _, e := verifyPeer(leaf.cert, roots, pool(inter), "service.test", at); e != nil {
 		t.Fatal(e)
 	}
 	if x509.NewCertPool().AppendCertsFromPEM(bad) {
@@ -94,7 +97,7 @@ func TestCSRAndRevocationBoundary(t *testing.T) {
 	if !rl.ThisUpdate.Before(at) || !rl.NextUpdate.After(at) || rl.RevokedCertificateEntries[0].SerialNumber.Cmp(leaf.cert.SerialNumber) != 0 {
 		t.Fatal("CRL control")
 	}
-	if _, e = verifyPeer(leaf.cert, pool(root), pool(inter), at); e != nil {
+	if _, e = verifyPeer(leaf.cert, pool(root), pool(inter), "service.test", at); e != nil {
 		t.Fatal("Verify does not consult CRL", e)
 	}
 }

@@ -6,14 +6,17 @@ import (
 	"encoding/pem"
 	"errors"
 	"fmt"
+	"io"
+	"os"
+	"slices"
 )
 
+// tag::admit[]
 type record struct {
 	ID   int
 	Name string `asn1:"utf8"`
 }
 
-// tag::admit[]
 func decodeRecord(p []byte) (record, error) {
 	if len(p) > 4096 {
 		return record{}, errors.New("invalid envelope")
@@ -40,12 +43,44 @@ func decodeRecord(p []byte) (record, error) {
 
 // end::admit[]
 
-func main() {
-	raw, err := asn1.Marshal(record{7, "cedar"})
+func run(w io.Writer) error {
+	der, err := asn1.Marshal(record{7, "cedar"})
 	if err != nil {
-		panic(err)
+		return err
 	}
-	envelope := pem.EncodeToMemory(&pem.Block{Type: "RECORD", Bytes: raw})
-	r, err := decodeRecord(envelope)
-	fmt.Printf("record: %d %s, accepted: %t\n", r.ID, r.Name, err == nil)
+	longer, err := asn1.Marshal(struct {
+		ID    int
+		Name  string `asn1:"utf8"`
+		Extra int
+	}{7, "cedar", 1})
+	if err != nil {
+		return err
+	}
+	// tag::admit-use[]
+	encode := func(der []byte) []byte {
+		return pem.EncodeToMemory(
+			&pem.Block{Type: "RECORD", Bytes: der})
+	}
+	good := encode(der)
+	for _, c := range []struct {
+		name string
+		data []byte
+	}{
+		{"one block", good},
+		{"two blocks", slices.Concat(good, good)},
+		{"text before the block", slices.Concat([]byte("id 7\n"), good)},
+		{"extra sequence member", encode(longer)},
+	} {
+		r, err := decodeRecord(c.data)
+		fmt.Fprintf(w, "%s: %+v err=%v\n", c.name, r, err)
+	}
+	// end::admit-use[]
+	return nil
+}
+
+func main() {
+	if err := run(os.Stdout); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
 }

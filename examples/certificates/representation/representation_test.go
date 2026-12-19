@@ -109,7 +109,6 @@ func certificate(t *testing.T, ca *x509.Certificate, caKey ed25519.PrivateKey, s
 	return c, key
 }
 
-// tag::pool-policy[]
 func policies(root *x509.Certificate) (*x509.CertPool, *x509.CertPool) {
 	allow := x509.NewCertPool()
 	allow.AddCert(root)
@@ -119,8 +118,6 @@ func policies(root *x509.Certificate) (*x509.CertPool, *x509.CertPool) {
 	})
 	return allow, deny
 }
-
-// end::pool-policy[]
 
 func TestPoolEqualityIsNotPolicyEquality(t *testing.T) {
 	root, key := certificate(t, nil, nil, 1, true)

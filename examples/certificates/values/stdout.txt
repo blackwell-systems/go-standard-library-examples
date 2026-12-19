@@ -1,0 +1,8 @@
+int: 7, rest 02 01 08, err=<nil>
+RawValue: class 0, tag 2, compound false
+  Bytes 07, FullBytes 02 01 07, rest 02 01 08, err=<nil>
+truncated integer: asn1.SyntaxError
+integer into a string: asn1.StructuralError
+area 4x3, 0 bytes left, err=<nil>
+before 30 09 02 01 04 02 01 03 02 01 02
+after  30 09 02 01 04 02 01 03 02 01 02, err=<nil>

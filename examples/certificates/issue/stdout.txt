@@ -1,0 +1,4 @@
+template IsCA: true certificate IsCA: false
+leaf issued, then checked: x509.ConstraintViolationError
+leaf from limited: <nil>
+leaf from below: x509: too many intermediates for path length constraint

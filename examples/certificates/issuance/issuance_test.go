@@ -53,7 +53,6 @@ func request(t *testing.T, names ...string) *x509.CertificateRequest {
 	return r
 }
 
-// tag::admit-request[]
 func admitRequest(r *x509.CertificateRequest, name string) error {
 	if err := r.CheckSignature(); err != nil {
 		return err
@@ -65,8 +64,6 @@ func admitRequest(r *x509.CertificateRequest, name string) error {
 	}
 	return nil
 }
-
-// end::admit-request[]
 
 func issue(t *testing.T, ca *x509.Certificate, k *ecdsa.PrivateKey, r *x509.CertificateRequest, serial int64) *x509.Certificate {
 	t.Helper()
@@ -135,7 +132,6 @@ func list(t *testing.T, ca *x509.Certificate, k *ecdsa.PrivateKey, from, to time
 
 // This fixture assumes an authenticated issuer and a complete direct CRL
 // already selected for its scope. It is not a general revocation validator.
-// tag::direct-list[]
 func directList(r *x509.RevocationList, issuer *x509.Certificate,
 	serial *big.Int, now time.Time) (bool, error) {
 	if !bytes.Equal(r.RawIssuer, issuer.RawSubject) ||
@@ -152,8 +148,6 @@ func directList(r *x509.RevocationList, issuer *x509.Certificate,
 	}
 	return false, nil
 }
-
-// end::direct-list[]
 
 func TestRevocationIsSeparateFromPathVerification(t *testing.T) {
 	ca, k := authority(t)

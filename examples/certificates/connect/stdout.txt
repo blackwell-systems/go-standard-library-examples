@@ -1,0 +1,3 @@
+TLS 1.3 greeting/1 X25519MLKEM768
+verified chains: 1
+read "hello", err=<nil>

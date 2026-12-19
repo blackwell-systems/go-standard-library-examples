@@ -1,2 +1,5 @@
-verified path length: 3
-missing intermediate rejected: true
+none: 1 path, 3 certificates
+no intermediate: no path to a trusted root
+other name: not valid for other.test
+next day: outside the validity period
+client certificate: issued for another purpose

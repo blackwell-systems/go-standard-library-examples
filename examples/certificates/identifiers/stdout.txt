@@ -1,0 +1,4 @@
+2.5.29.32: element 06 03 55 1d 20, content 55 1d 20
+bits: 1 0 1 then 0
+right aligned: [00000101]
+after writing to the result: [00000000]

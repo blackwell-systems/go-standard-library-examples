@@ -1,0 +1,8 @@
+NoClientCert: no certificate; no certificate; no certificate;
+RequestClientCert: no certificate; unverified; unverified;
+RequireAnyClientCert: rejected; unverified; unverified;
+VerifyClientCertIfGiven: no certificate; verified; rejected;
+RequireAndVerifyClientCert: rejected; verified; rejected;
+TLS 1.2 handshake: remote error: tls: handshake failure
+TLS 1.3 handshake: <nil>
+  first read: remote error: tls: certificate required

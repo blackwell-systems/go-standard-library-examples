@@ -1,0 +1,6 @@
+path accepted, length 3
+this certificate: true, <nil>
+another serial number: false, <nil>
+after NextUpdate: false, revocation list not usable
+signed by an impostor: false, x509: ECDSA verification failure
+delta list: false, revocation list not usable

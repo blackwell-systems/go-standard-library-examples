@@ -1,0 +1,6 @@
+other name: certificate refused: x509.HostnameError
+no roots: certificate refused: x509.UnknownAuthorityError
+other protocol: remote error: tls: no application protocol
+old version: remote error: tls: protocol version not supported
+plaintext server: not TLS, starts with "220 m"
+canceled: interrupted

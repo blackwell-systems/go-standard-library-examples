@@ -1,0 +1,4 @@
+api.partner.test: <nil>
+bank.test:        x509.UnknownAuthorityError
+bank.test, root added before: <nil>
+pools are equal: true

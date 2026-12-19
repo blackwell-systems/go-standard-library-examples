@@ -1,0 +1,6 @@
+critical false, unhandled []
+  signature: <nil>
+  path:      <nil>
+critical true, unhandled [1.3.6.1.4.1.32473.2]
+  signature: <nil>
+  path:      x509: unhandled critical extension

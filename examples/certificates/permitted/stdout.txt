@@ -1,0 +1,8 @@
+[www.dept.test shop.test] []
+  name check: <nil>
+  signature:  <nil>
+  path:       DNS name "shop.test" is not permitted by any constraint
+[www.dept.test] [192.0.2.1]
+  name check: <nil>
+  signature:  <nil>
+  path:       <nil>

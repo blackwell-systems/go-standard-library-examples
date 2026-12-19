@@ -1,0 +1,9 @@
+A: resumed false
+B: resumed false
+next key first, old key kept
+A: resumed true
+old key dropped
+B: resumed false
+A: resumed true
+generation changed
+A: resumed false

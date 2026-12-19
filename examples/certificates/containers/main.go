@@ -1,11 +1,15 @@
 package main
 
 import (
+	"crypto/ecdsa"
 	"crypto/ed25519"
+	"crypto/elliptic"
 	"crypto/rand"
 	"crypto/x509"
 	"errors"
 	"fmt"
+	"io"
+	"os"
 )
 
 // tag::public[]
@@ -26,27 +30,44 @@ func readPublic(p []byte) (ed25519.PublicKey, error) {
 
 // end::public[]
 
+func run(w io.Writer) error {
+	edPublic, _, err := ed25519.GenerateKey(rand.Reader)
+	if err != nil {
+		return err
+	}
+	ec, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
+	if err != nil {
+		return err
+	}
+	// tag::containers[]
+	edDER, err := x509.MarshalPKIXPublicKey(edPublic)
+	if err != nil {
+		return err
+	}
+	ecDER, err := x509.MarshalPKIXPublicKey(&ec.PublicKey)
+	if err != nil {
+		return err
+	}
+	key, err := readPublic(edDER)
+	fmt.Fprintln(w, "Ed25519 key:", key.Equal(edPublic), err)
+	_, err = readPublic(ecDER)
+	fmt.Fprintln(w, "ECDSA key:", err)
+	_, err = readPublic(append(edDER, 0))
+	fmt.Fprintln(w, "one more byte:", err)
+
+	sec1, err := x509.MarshalECPrivateKey(ec)
+	if err != nil {
+		return err
+	}
+	_, err = x509.ParsePKCS8PrivateKey(sec1)
+	fmt.Fprintln(w, "SEC 1 as PKCS #8 fails:", err != nil)
+	// end::containers[]
+	return nil
+}
+
 func main() {
-	pub, priv, e := ed25519.GenerateKey(rand.Reader)
-	if e != nil {
-		panic(e)
+	if err := run(os.Stdout); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
 	}
-	p, e := x509.MarshalPKIXPublicKey(pub)
-	if e != nil {
-		panic(e)
-	}
-	q, e := readPublic(p)
-	if e != nil {
-		panic(e)
-	}
-	encoded, e := x509.MarshalPKCS8PrivateKey(priv)
-	if e != nil {
-		panic(e)
-	}
-	restored, e := x509.ParsePKCS8PrivateKey(encoded)
-	if e != nil {
-		panic(e)
-	}
-	fmt.Println("public matches:", q.Equal(pub))
-	fmt.Println("private matches:", restored.(ed25519.PrivateKey).Equal(priv))
 }

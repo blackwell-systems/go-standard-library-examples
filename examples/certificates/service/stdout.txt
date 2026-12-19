@@ -1,0 +1,4 @@
+old connection, certificate 7: oak stored
+new connection, certificate 8: elm stored
+old connection, certificate 7: ash stored
+old connection, certificate 7: fir denied

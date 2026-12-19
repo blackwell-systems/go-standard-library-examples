@@ -1,1 +1,4 @@
-record: 7 cedar, accepted: true
+one block: {ID:7 Name:cedar} err=<nil>
+two blocks: {ID:0 Name:} err=invalid block
+text before the block: {ID:0 Name:} err=unexpected envelope spelling
+extra sequence member: {ID:0 Name:} err=unexpected representation

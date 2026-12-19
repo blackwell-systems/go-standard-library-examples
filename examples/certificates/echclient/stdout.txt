@@ -1,0 +1,5 @@
+matching key: accepted true, err=<nil>
+newer key: rejected true, list offered true
+second attempt: accepted true, err=<nil>
+no ECH support: rejected true, list offered false
+no public certificate: rejected false, *tls.CertificateVerificationError

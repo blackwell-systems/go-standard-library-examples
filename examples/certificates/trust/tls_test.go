@@ -18,7 +18,6 @@ func configs() (server, client *tls.Config) {
 	return
 }
 
-// tag::handshake[]
 func handshake(ctx context.Context, c *tls.Conn) error {
 	deadline, ok := ctx.Deadline()
 	if !ok {
@@ -33,7 +32,6 @@ func handshake(ctx context.Context, c *tls.Conn) error {
 	return c.SetDeadline(time.Time{})
 }
 
-// end::handshake[]
 func connect(t *testing.T, sc, cc *tls.Config) (*tls.Conn, *tls.Conn, error, error) {
 	t.Helper()
 	a, b := net.Pipe()

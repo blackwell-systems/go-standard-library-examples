@@ -123,13 +123,10 @@ func configs(t *testing.T, name string) (*tls.Config, *tls.Config, []byte, []byt
 	return c, s, single, key
 }
 
-// tag::classify-ech[]
 func rejected(err error) bool {
 	var rejection *tls.ECHRejectionError
 	return errors.As(err, &rejection)
 }
-
-// end::classify-ech[]
 
 func TestECHRejectionIsNotConnectionSuccess(t *testing.T) {
 	c, s, _, _ := configs(t, outer)

@@ -13,7 +13,6 @@ import (
 	"time"
 )
 
-// tag::ticket-protection[]
 func ticketProtection(p *tls.Config) *tls.Config {
 	return &tls.Config{
 		MinVersion:    tls.VersionTLS13,
@@ -21,8 +20,6 @@ func ticketProtection(p *tls.Config) *tls.Config {
 		UnwrapSession: p.DecryptTicket,
 	}
 }
-
-// end::ticket-protection[]
 
 func TestTicketRotationAndState(t *testing.T) {
 	root := root(t, 50, "ticket test root")
@@ -101,12 +98,10 @@ func TestTicketRotationAndState(t *testing.T) {
 	if wraps.Load() != 2 || unwraps.Load() != 0 {
 		t.Fatal("initial tickets")
 	}
-	// tag::rotate-ticket-keys[]
 	protector.SetSessionTicketKeys([][32]byte{next, old})
 	check(a, true) // the old key can still decrypt A's ticket
 	protector.SetSessionTicketKeys([][32]byte{next})
 	check(b, false) // B's old ticket no longer decrypts
-	// end::rotate-ticket-keys[]
 	if wraps.Load() != 4 || unwraps.Load() != 2 || misses.Load() != 1 {
 		t.Fatalf("ticket counts %d/%d/%d", wraps.Load(), unwraps.Load(), misses.Load())
 	}

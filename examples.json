@@ -2960,6 +2960,166 @@
     ]
   },
   {
+    "id": "certificates-bundle",
+    "action": "run",
+    "args": [
+      "./examples/certificates/bundle"
+    ],
+    "stdout": "examples/certificates/bundle/stdout.txt"
+  },
+  {
+    "id": "certificates-clientauth",
+    "action": "run",
+    "args": [
+      "./examples/certificates/clientauth"
+    ],
+    "stdout": "examples/certificates/clientauth/stdout.txt"
+  },
+  {
+    "id": "certificates-connect",
+    "action": "run",
+    "args": [
+      "./examples/certificates/connect"
+    ],
+    "stdout": "examples/certificates/connect/stdout.txt"
+  },
+  {
+    "id": "certificates-critical",
+    "action": "run",
+    "args": [
+      "./examples/certificates/critical"
+    ],
+    "stdout": "examples/certificates/critical/stdout.txt"
+  },
+  {
+    "id": "certificates-echclient",
+    "action": "run",
+    "args": [
+      "./examples/certificates/echclient"
+    ],
+    "stdout": "examples/certificates/echclient/stdout.txt"
+  },
+  {
+    "id": "certificates-failures",
+    "action": "run",
+    "args": [
+      "./examples/certificates/failures"
+    ],
+    "stdout": "examples/certificates/failures/stdout.txt"
+  },
+  {
+    "id": "certificates-identifiers",
+    "action": "run",
+    "args": [
+      "./examples/certificates/identifiers"
+    ],
+    "stdout": "examples/certificates/identifiers/stdout.txt"
+  },
+  {
+    "id": "certificates-issue",
+    "action": "run",
+    "args": [
+      "./examples/certificates/issue"
+    ],
+    "stdout": "examples/certificates/issue/stdout.txt"
+  },
+  {
+    "id": "certificates-keypair",
+    "action": "run",
+    "args": [
+      "./examples/certificates/keypair"
+    ],
+    "stdout": "examples/certificates/keypair/stdout.txt"
+  },
+  {
+    "id": "certificates-names",
+    "action": "run",
+    "args": [
+      "./examples/certificates/names"
+    ],
+    "stdout": "examples/certificates/names/stdout.txt"
+  },
+  {
+    "id": "certificates-parameters",
+    "action": "run",
+    "args": [
+      "./examples/certificates/parameters"
+    ],
+    "stdout": "examples/certificates/parameters/stdout.txt"
+  },
+  {
+    "id": "certificates-permitted",
+    "action": "run",
+    "args": [
+      "./examples/certificates/permitted"
+    ],
+    "stdout": "examples/certificates/permitted/stdout.txt"
+  },
+  {
+    "id": "certificates-policies",
+    "action": "run",
+    "args": [
+      "./examples/certificates/policies"
+    ],
+    "stdout": "examples/certificates/policies/stdout.txt"
+  },
+  {
+    "id": "certificates-pools",
+    "action": "run",
+    "args": [
+      "./examples/certificates/pools"
+    ],
+    "stdout": "examples/certificates/pools/stdout.txt"
+  },
+  {
+    "id": "certificates-requests",
+    "action": "run",
+    "args": [
+      "./examples/certificates/requests"
+    ],
+    "stdout": "examples/certificates/requests/stdout.txt"
+  },
+  {
+    "id": "certificates-resume",
+    "action": "run",
+    "args": [
+      "./examples/certificates/resume"
+    ],
+    "stdout": "examples/certificates/resume/stdout.txt"
+  },
+  {
+    "id": "certificates-revocation",
+    "action": "run",
+    "args": [
+      "./examples/certificates/revocation"
+    ],
+    "stdout": "examples/certificates/revocation/stdout.txt"
+  },
+  {
+    "id": "certificates-service",
+    "action": "run",
+    "args": [
+      "./examples/certificates/service"
+    ],
+    "stdout": "examples/certificates/service/stdout.txt"
+  },
+  {
+    "id": "certificates-tickets",
+    "action": "run",
+    "args": [
+      "./examples/certificates/tickets"
+    ],
+    "stdout": "examples/certificates/tickets/stdout.txt"
+  },
+  {
+    "id": "certificates-values",
+    "action": "run",
+    "args": [
+      "./examples/certificates/values"
+    ],
+    "stdout": "examples/certificates/values/stdout.txt"
+  },
+  {
     "id": "network-representation",
     "action": "run",
     "args": [

@@ -1,0 +1,4 @@
+complete: readBundle 2, err=<nil>
+  AppendCertsFromPEM true, has both: true
+damaged: readBundle 0, err=damaged, foreign or missing block
+  AppendCertsFromPEM true, has both: false

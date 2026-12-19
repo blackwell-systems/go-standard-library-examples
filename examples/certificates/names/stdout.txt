@@ -1,0 +1,9 @@
+O=Cedar+CN=service
+  fields: service, [Cedar]
+  converted back: CN=service,O=Cedar
+CN=service,O=Cedar
+  fields: service, [Cedar]
+  converted back: CN=service,O=Cedar
+parsed attributes: 2
+from the fields:   CN=service
+with ExtraNames:   1.3.6.1.4.1.32473.1=badge 17,CN=backup
