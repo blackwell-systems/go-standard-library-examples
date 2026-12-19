@@ -1,0 +1,6 @@
+i upper: U+0049 Turkish U+0130
+i lower: U+0069 Turkish U+0069
+I upper: U+0049 Turkish U+0049
+I lower: U+0069 Turkish U+0131
+k upper: U+004B Turkish U+004B
+k lower: U+006B Turkish U+006B

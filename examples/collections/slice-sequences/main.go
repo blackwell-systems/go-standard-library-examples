@@ -7,37 +7,26 @@ import (
 	"slices"
 )
 
-// tag::reverse-indices[]
-func reverseIndices(values []int) []int {
-	var indices []int
-	for i := range slices.Backward(values) {
-		indices = append(indices, i)
-	}
-	return indices
-}
-
-// end::reverse-indices[]
-
-// tag::chunks[]
-func chunkSizes(values []int, size int) [][2]int {
-	var sizes [][2]int
-	for chunk := range slices.Chunk(values, size) {
-		sizes = append(sizes, [2]int{len(chunk), cap(chunk)})
-	}
-	return sizes
-}
-
-// end::chunks[]
-
 func run(w io.Writer) error {
-	x := []int{3, 1, 2, 4}
-	indices := reverseIndices(x)
-	if _, err := fmt.Fprintf(w, "backward indices: %v\n", indices); err != nil {
-		return err
+	// tag::reverse-indices[]
+	values := []int{3, 1, 2, 4}
+	for i, v := range slices.Backward(values) {
+		fmt.Fprintf(w, "index %d: %d\n", i, v)
 	}
-	_, err := fmt.Fprintf(w, "sorted: %v chunks: %v\n",
-		slices.Sorted(slices.Values(x)), chunkSizes(x, 3))
-	return err
+	sorted := slices.Sorted(slices.Values(values))
+	fmt.Fprintf(w, "sorted: %v source: %v\n", sorted, values)
+	// end::reverse-indices[]
+
+	// tag::chunks[]
+	for chunk := range slices.Chunk(values, 3) {
+		fmt.Fprintf(w, "chunk: %v len=%d cap=%d\n",
+			chunk, len(chunk), cap(chunk))
+		chunk[0] = 0
+		_ = append(chunk, 9)
+	}
+	fmt.Fprintf(w, "source: %v\n", values)
+	// end::chunks[]
+	return nil
 }
 
 func main() {

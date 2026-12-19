@@ -17,7 +17,7 @@ func TestVariants(t *testing.T) {
 	for _, c := range []struct {
 		p    *template.Template
 		want string
-	}{{base, "base:oak"}, {other, "variant:oak"}, {base, "base:oak"}} {
+	}{{base, "base:oak\n"}, {other, "variant:oak\n"}, {base, "base:oak\n"}} {
 		var b bytes.Buffer
 		if err := c.p.Execute(&b, "oak"); err != nil || b.String() != c.want {
 			t.Fatal(b.String(), err)

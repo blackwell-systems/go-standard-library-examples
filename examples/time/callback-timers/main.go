@@ -23,12 +23,31 @@ func schedule(d time.Duration, work func()) (
 // end::callback-completion[]
 
 func run(w io.Writer) error {
+	// tag::callback-use[]
 	result := 0
 	timer, done := schedule(0, func() { result = 42 })
 	<-done
-	_, err := fmt.Fprintf(w, "channel nil=%t result=%d\n",
-		timer.C == nil, result)
-	return err
+	fmt.Fprintln(w, "channel is nil:", timer.C == nil, "result:", result)
+	// end::callback-use[]
+
+	// tag::callback-overlap[]
+	started := make(chan struct{})
+	release := make(chan struct{})
+	finished := make(chan struct{})
+	timer = time.AfterFunc(0, func() {
+		started <- struct{}{}
+		<-release
+		finished <- struct{}{}
+	})
+	<-started
+	fmt.Fprintln(w, "Stop:", timer.Stop(), "Reset:", timer.Reset(0))
+	<-started
+	fmt.Fprintln(w, "two callbacks are running")
+	close(release)
+	<-finished
+	<-finished
+	// end::callback-overlap[]
+	return nil
 }
 
 func main() {

@@ -119,10 +119,3 @@ func TestEmptyIterators(t *testing.T) {
 		}
 	}
 }
-
-func TestRun(t *testing.T) {
-	var b bytes.Buffer
-	if err := run(&b); err != nil || b.String() != "[0][1][2]\noak=10;elm=11;\n" {
-		t.Fatal(b.String(), err)
-	}
-}

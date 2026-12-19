@@ -1,2 +1,5 @@
-stable: [{1 C} {2 B} {2 A}] total: [{1 C} {2 A} {2 B}]
+stable by key: [{1 C} {2 B} {2 A}]
+by key and ID: [{1 C} {2 A} {2 B}]
+subtraction: 127 cmp.Compare: -1
 first key 2: 1 true
+unsorted input: 0 false

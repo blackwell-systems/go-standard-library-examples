@@ -1,7 +1,6 @@
 package main
 
 import (
-	"bytes"
 	"fmt"
 	"io"
 	"os"
@@ -9,39 +8,25 @@ import (
 	"unicode"
 )
 
-// tag::map[]
-func digits(s string) string {
-	return strings.Map(func(r rune) rune {
+func run(w io.Writer) error {
+	// tag::map[]
+	const s = "x3\u0663y"
+	unicodeDigits := strings.Map(func(r rune) rune {
 		if unicode.IsDigit(r) {
 			return r
 		}
 		return -1
 	}, s)
-}
-
-// end::map[]
-
-// tag::repair[]
-func repair(s []byte) []byte {
-	return bytes.ToValidUTF8(s, []byte("?"))
-}
-
-// end::repair[]
-
-// tag::special[]
-func upper(s string) (string, string) {
-	return strings.ToUpper(s),
-		strings.ToUpperSpecial(unicode.TurkishCase, s)
-}
-
-// end::special[]
-
-func run(w io.Writer) error {
-	a, b := upper("i")
-	_, err := fmt.Fprintf(w, "digits: %s\nrepair: %q\ncase: %s %s\n",
-		digits("x3٣y"), repair([]byte("a\xff\xfeb\uFFFD")),
-		a, b)
-	return err
+	asciiDigits := strings.Map(func(r rune) rune {
+		if '0' <= r && r <= '9' {
+			return r
+		}
+		return -1
+	}, s)
+	fmt.Fprintf(w, "Unicode: %+q\nASCII: %+q\n",
+		unicodeDigits, asciiDigits)
+	// end::map[]
+	return nil
 }
 
 func main() {

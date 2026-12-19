@@ -8,37 +8,21 @@ import (
 	"unicode"
 )
 
-// tag::fold-cycle[]
-func foldCycle(start rune) []rune {
-	result := []rune{start}
-	r := unicode.SimpleFold(start)
-	for r != start {
-		result = append(result, r)
-		r = unicode.SimpleFold(r)
-	}
-	return result
-}
-
-// end::fold-cycle[]
-
-// tag::case-choice[]
-func lowerI() (rune, rune) {
-	return unicode.ToLower('I'), unicode.TurkishCase.ToLower('I')
-}
-
-// end::case-choice[]
-
 func run(w io.Writer) error {
-	if _, err := fmt.Fprintf(w, "K orbit: %U\n", foldCycle('K')); err != nil {
-		return err
+	// tag::fold-cycle[]
+	for _, start := range []rune{'K', '\u03c3', '1'} {
+		class := []rune{start}
+		r := unicode.SimpleFold(start)
+		for r != start {
+			class = append(class, r)
+			r = unicode.SimpleFold(r)
+		}
+		fmt.Fprintf(w, "%U\n", class)
 	}
-	a, b := lowerI()
-	if _, err := fmt.Fprintf(w, "I lower: %U %U\n", a, b); err != nil {
-		return err
-	}
-	_, err := fmt.Fprintf(w, "K equals Kelvin: %t; sharp s equals ss: %t\n",
-		strings.EqualFold("K", "\u212a"), strings.EqualFold("\u00df", "ss"))
-	return err
+	fmt.Fprintln(w, "K and Kelvin:", strings.EqualFold("K", "\u212a"))
+	fmt.Fprintln(w, "sharp s and ss:", strings.EqualFold("\u00df", "ss"))
+	// end::fold-cycle[]
+	return nil
 }
 
 func main() {

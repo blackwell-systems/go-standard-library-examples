@@ -40,7 +40,7 @@ func TestHelpers(t *testing.T) {
 			t.Fatal("writer wrapper mismatch", s)
 		}
 	}
-	if got := queryValue("A&B"); got != "A%26B" || got != htmltemplate.URLQueryEscaper("A&B") {
+	if got := template.URLQueryEscaper("A&B"); got != "A%26B" || got != htmltemplate.URLQueryEscaper("A&B") {
 		t.Fatal(got)
 	}
 }
@@ -54,7 +54,7 @@ func (s *failingSink) Write([]byte) (int, error) {
 
 func TestWriterError(t *testing.T) {
 	s := &failingSink{}
-	if err := writeText(s, "A&B"); !errors.Is(err, io.ErrClosedPipe) {
+	if err := run(s); !errors.Is(err, io.ErrClosedPipe) {
 		t.Fatal(err)
 	}
 	for _, f := range []func(io.Writer, []byte){template.HTMLEscape, template.JSEscape, htmltemplate.HTMLEscape, htmltemplate.JSEscape} {

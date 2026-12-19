@@ -1,5 +1,4 @@
-0: U+0041 width=1
-1: U+FFFD width=3
-4: U+FFFD width=1
-5: U+20AC width=3
-last: 5 U+20AC width=3 valid=false count=4
+0: U+0041 width=1 bytes=41
+1: U+FFFD width=3 bytes=ef bf bd
+4: U+FFFD width=1 bytes=ff
+5: U+20AC width=3 bytes=e2 82 ac

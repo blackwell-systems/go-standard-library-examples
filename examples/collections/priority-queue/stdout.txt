@@ -1,1 +1,4 @@
-priority order: [A B C]
+storage order: [B D C A]
+changed: true canceled: true
+taken: [A B C]
+changed after removal: false

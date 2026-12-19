@@ -1,1 +1,8 @@
-literal=true unicode=true ascii=false
+^job=a+b$         "job=a+b"       false
+^job=a\+b$        "job=a+b"       true
+^ready|done$      "ready or not"  true
+^(?:ready|done)$  "ready or not"  false
+^\w+$             "\u00e9"        false
+^\p{L}+$          "\u00e9"        true
+^\p{L}+$          "e\u0301"       false
+(?i)^[a-z]+$      "\u212a"        true

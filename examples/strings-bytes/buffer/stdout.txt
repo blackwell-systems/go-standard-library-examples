@@ -1,3 +1,2 @@
-peek: "Xbc" len=3 eof=true
-next: "X" rest: "bc"
-committed: "bc42\n"
+before Write: "n=" len=2
+after Write:  "n=42\n" len=5

@@ -3,7 +3,6 @@ package main
 import (
 	"fmt"
 	"io"
-	"iter"
 	"maps"
 	"os"
 	"slices"
@@ -19,18 +18,18 @@ func entries(yield func(string, int) bool) {
 
 // end::entries[]
 
-// tag::sorted-keys[]
-func keys(m map[string]int) []string {
-	return slices.Sorted(maps.Keys(m))
-}
-
-// end::sorted-keys[]
-
 func run(w io.Writer) error {
-	m := maps.Collect(iter.Seq2[string, int](entries))
-	_, err := fmt.Fprintf(w, "keys: %v a=%d b=%d\n",
-		keys(m), m["a"], m["b"])
-	return err
+	// tag::sorted-keys[]
+	collected := maps.Collect(entries)
+	for _, key := range slices.Sorted(maps.Keys(collected)) {
+		fmt.Fprintf(w, "%s=%d\n", key, collected[key])
+	}
+
+	existing := map[string]int{"b": 8, "c": 9}
+	maps.Insert(existing, entries)
+	fmt.Fprintf(w, "after Insert: %v\n", existing)
+	// end::sorted-keys[]
+	return nil
 }
 
 func main() {

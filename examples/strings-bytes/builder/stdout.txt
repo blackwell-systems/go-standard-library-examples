@@ -1,2 +1,1 @@
-built: a:b✓
-snapshots: one one:two new
+"a:b\u2713 (2 parts)" len=16

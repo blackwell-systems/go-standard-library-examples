@@ -1232,6 +1232,78 @@
     "stdout": "examples/strings-bytes/transfer/stdout.txt"
   },
   {
+    "id": "strings-bytes-casing",
+    "action": "run",
+    "args": [
+      "./examples/strings-bytes/casing"
+    ],
+    "stdout": "examples/strings-bytes/casing/stdout.txt"
+  },
+  {
+    "id": "strings-bytes-comparison",
+    "action": "run",
+    "args": [
+      "./examples/strings-bytes/comparison"
+    ],
+    "stdout": "examples/strings-bytes/comparison/stdout.txt"
+  },
+  {
+    "id": "strings-bytes-ownership",
+    "action": "run",
+    "args": [
+      "./examples/strings-bytes/ownership"
+    ],
+    "stdout": "examples/strings-bytes/ownership/stdout.txt"
+  },
+  {
+    "id": "strings-bytes-peek",
+    "action": "run",
+    "args": [
+      "./examples/strings-bytes/peek"
+    ],
+    "stdout": "examples/strings-bytes/peek/stdout.txt"
+  },
+  {
+    "id": "strings-bytes-reader-source",
+    "action": "run",
+    "args": [
+      "./examples/strings-bytes/reader-source"
+    ],
+    "stdout": "examples/strings-bytes/reader-source/stdout.txt"
+  },
+  {
+    "id": "strings-bytes-repair",
+    "action": "run",
+    "args": [
+      "./examples/strings-bytes/repair"
+    ],
+    "stdout": "examples/strings-bytes/repair/stdout.txt"
+  },
+  {
+    "id": "strings-bytes-snapshots",
+    "action": "run",
+    "args": [
+      "./examples/strings-bytes/snapshots"
+    ],
+    "stdout": "examples/strings-bytes/snapshots/stdout.txt"
+  },
+  {
+    "id": "strings-bytes-split",
+    "action": "run",
+    "args": [
+      "./examples/strings-bytes/split"
+    ],
+    "stdout": "examples/strings-bytes/split/stdout.txt"
+  },
+  {
+    "id": "strings-bytes-trim",
+    "action": "run",
+    "args": [
+      "./examples/strings-bytes/trim"
+    ],
+    "stdout": "examples/strings-bytes/trim/stdout.txt"
+  },
+  {
     "id": "unicode-representation",
     "action": "run",
     "args": [
@@ -1286,6 +1358,54 @@
       "./examples/unicode/utf16"
     ],
     "stdout": "examples/unicode/utf16/stdout.txt"
+  },
+  {
+    "id": "unicode-decode-last",
+    "action": "run",
+    "args": [
+      "./examples/unicode/decode-last"
+    ],
+    "stdout": "examples/unicode/decode-last/stdout.txt"
+  },
+  {
+    "id": "unicode-predicates",
+    "action": "run",
+    "args": [
+      "./examples/unicode/predicates"
+    ],
+    "stdout": "examples/unicode/predicates/stdout.txt"
+  },
+  {
+    "id": "unicode-ranges",
+    "action": "run",
+    "args": [
+      "./examples/unicode/ranges"
+    ],
+    "stdout": "examples/unicode/ranges/stdout.txt"
+  },
+  {
+    "id": "unicode-special-case",
+    "action": "run",
+    "args": [
+      "./examples/unicode/special-case"
+    ],
+    "stdout": "examples/unicode/special-case/stdout.txt"
+  },
+  {
+    "id": "unicode-utf16-sequence",
+    "action": "run",
+    "args": [
+      "./examples/unicode/utf16-sequence"
+    ],
+    "stdout": "examples/unicode/utf16-sequence/stdout.txt"
+  },
+  {
+    "id": "unicode-validation",
+    "action": "run",
+    "args": [
+      "./examples/unicode/validation"
+    ],
+    "stdout": "examples/unicode/validation/stdout.txt"
   },
   {
     "id": "collections-storage",
@@ -1366,6 +1486,14 @@
       "./examples/collections/search-adapters"
     ],
     "stdout": "examples/collections/search-adapters/stdout.txt"
+  },
+  {
+    "id": "collections-indexed-sort",
+    "action": "run",
+    "args": [
+      "./examples/collections/indexed-sort"
+    ],
+    "stdout": "examples/collections/indexed-sort/stdout.txt"
   },
   {
     "id": "collections-priority-queue",
@@ -1646,6 +1774,14 @@
       "./examples/patterns/all-split"
     ],
     "stdout": "examples/patterns/all-split/stdout.txt"
+  },
+  {
+    "id": "patterns-split",
+    "action": "run",
+    "args": [
+      "./examples/patterns/split"
+    ],
+    "stdout": "examples/patterns/split/stdout.txt"
   },
   {
     "id": "patterns-replacement",
@@ -2678,6 +2814,14 @@
       "./examples/templates/iterators"
     ],
     "stdout": "examples/templates/iterators/stdout.txt"
+  },
+  {
+    "id": "templates-execution",
+    "action": "run",
+    "args": [
+      "./examples/templates/execution"
+    ],
+    "stdout": "examples/templates/execution/stdout.txt"
   },
   {
     "id": "archives-acquisition",

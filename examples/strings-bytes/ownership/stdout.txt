@@ -1,0 +1,2 @@
+source=a=b=C tail=C kept=c
+head=a=b!! source=a=b!! tail=! kept=c

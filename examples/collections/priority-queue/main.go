@@ -58,12 +58,7 @@ func (q *queue) add(name string, priority int) *item {
 	return p
 }
 
-// change requires a live item in q with a current index.
-func (q *queue) change(p *item, priority int) {
-	p.priority = priority
-	heap.Fix(q, p.index)
-}
-
+// take returns false if the queue is empty.
 func (q *queue) take() (*item, bool) {
 	if q.Len() == 0 {
 		return nil, false
@@ -73,18 +68,54 @@ func (q *queue) take() (*item, bool) {
 
 // end::typed-queue[]
 
+// tag::repair[]
+func (q queue) contains(p *item) bool {
+	return p.index >= 0 && p.index < len(q) && q[p.index] == p
+}
+
+// change returns false if p is not in the queue.
+func (q *queue) change(p *item, priority int) bool {
+	if !q.contains(p) {
+		return false
+	}
+	p.priority = priority
+	heap.Fix(q, p.index)
+	return true
+}
+
+// cancel returns false if p is not in the queue.
+func (q *queue) cancel(p *item) bool {
+	if !q.contains(p) {
+		return false
+	}
+	heap.Remove(q, p.index)
+	return true
+}
+
+// end::repair[]
+
 func run(w io.Writer) error {
+	// tag::queue-use[]
 	var q queue
 	a := q.add("A", 4)
 	q.add("B", 2)
 	q.add("C", 2)
-	q.change(a, 1)
-	var names []string
-	for p, ok := q.take(); ok; p, ok = q.take() {
-		names = append(names, p.name)
+	d := q.add("D", 3)
+	var stored, taken []string
+	for _, p := range q {
+		stored = append(stored, p.name)
 	}
-	_, err := fmt.Fprintf(w, "priority order: %v\n", names)
-	return err
+	fmt.Fprintf(w, "storage order: %v\n", stored)
+
+	fmt.Fprintf(w, "changed: %t canceled: %t\n",
+		q.change(a, 1), q.cancel(d))
+	for p, ok := q.take(); ok; p, ok = q.take() {
+		taken = append(taken, p.name)
+	}
+	fmt.Fprintf(w, "taken: %v\n", taken)
+	fmt.Fprintf(w, "changed after removal: %t\n", q.change(a, 5))
+	// end::queue-use[]
+	return nil
 }
 
 func main() {

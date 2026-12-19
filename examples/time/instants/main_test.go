@@ -19,9 +19,10 @@ func TestZeroAndEpoch(t *testing.T) {
 }
 
 func TestNegativeEpoch(t *testing.T) {
-	s, ns, ms, us := negativeEpoch()
-	if s != -1 || ns != 999999999 || ms != -1 || us != -1 {
-		t.Fatal(s, ns, ms, us)
+	v := time.Unix(0, -1)
+	if v.Unix() != -1 || v.Nanosecond() != 999999999 ||
+		v.UnixMilli() != -1 || v.UnixMicro() != -1 {
+		t.Fatal(v)
 	}
 }
 
@@ -47,7 +48,8 @@ func TestConstructorsAndUnits(t *testing.T) {
 }
 
 func TestNormalizedDate(t *testing.T) {
-	civil, instant := normalizedComponents()
+	civil := time.Date(2026, time.February, 30, 0, 0, 0, 0, time.UTC)
+	instant := time.Unix(-1, 1500000000)
 	if civil != time.Date(2026, time.March, 2, 0, 0, 0, 0, time.UTC) ||
 		!instant.Equal(time.Unix(0, 500000000)) {
 		t.Fatal(civil, instant)

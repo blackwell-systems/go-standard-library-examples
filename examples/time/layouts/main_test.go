@@ -10,14 +10,32 @@ import (
 
 func TestFractions(t *testing.T) {
 	v := time.Date(2026, 3, 1, 12, 4, 5, 120000000, time.UTC)
-	a, b := fractions(v)
-	if a != "12:04:05.120" || b != "12:04:05.12" {
-		t.Fatal(a, b)
+	for _, tc := range []struct {
+		t              time.Time
+		fixed, trimmed string
+	}{
+		{v, "12:04:05.120", "12:04:05.12"},
+		{v.Truncate(time.Second), "12:04:05.000", "12:04:05"},
+	} {
+		if got := tc.t.Format("15:04:05.000"); got != tc.fixed {
+			t.Error(got)
+		}
+		if got := tc.t.Format("15:04:05.999"); got != tc.trimmed {
+			t.Error(got)
+		}
 	}
-	a, b = fractions(v.Truncate(time.Second))
-	if a != "12:04:05.000" || b != "12:04:05" {
-		t.Fatal(a, b)
+}
+
+func TestUnpaddedLiteralDigits(t *testing.T) {
+	v := time.Date(2026, 3, 8, 0, 0, 0, 0, time.UTC)
+	if got := v.Format("1st __2 002"); got != "3st  67 067" {
+		t.Fatal(got)
 	}
+}
+
+func appendTimestamp(dst []byte, t time.Time) []byte {
+	dst = append(dst, "at="...)
+	return t.UTC().AppendFormat(dst, time.RFC3339Nano)
 }
 
 func TestAppend(t *testing.T) {

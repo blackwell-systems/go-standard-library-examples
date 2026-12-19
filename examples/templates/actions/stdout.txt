@@ -1,1 +1,6 @@
 team: [Ada/team] [Lin/team]
+copy, verify
+backup has no owner
+true true
+a nonempty string is true
+23<45 -3

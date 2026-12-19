@@ -8,13 +8,6 @@ import (
 	"time"
 )
 
-// tag::shared-deadline[]
-func remaining(deadline, now time.Time) time.Duration {
-	return max(0, deadline.Sub(now))
-}
-
-// end::shared-deadline[]
-
 // tag::periodic-owner[]
 func periodic(ctx context.Context, period time.Duration,
 	work func()) error {
@@ -36,13 +29,20 @@ func periodic(ctx context.Context, period time.Duration,
 // end::periodic-owner[]
 
 func run(w io.Writer) error {
-	start := time.Unix(0, 0)
-	deadline := start.Add(time.Second)
-	_, err := fmt.Fprintf(w, "remaining=%s then=%s tick nil=%t\n",
-		remaining(deadline, start.Add(400*time.Millisecond)),
-		remaining(deadline, start.Add(750*time.Millisecond)),
-		time.Tick(0) == nil)
-	return err
+	// tag::periodic-use[]
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	calls := 0
+	err := periodic(ctx, time.Millisecond, func() {
+		calls++
+		if calls == 3 {
+			cancel()
+		}
+	})
+	fmt.Fprintln(w, "calls:", calls, "error:", err)
+	fmt.Fprintln(w, "Tick(0) is nil:", time.Tick(0) == nil)
+	// end::periodic-use[]
+	return nil
 }
 
 func main() {

@@ -17,6 +17,11 @@ var (
 	_ encoding.BinaryUnmarshaler = (*time.Time)(nil)
 )
 
+func fixed(offset int) time.Time {
+	return time.Date(2026, time.March, 1, 12, 0, 0, 5,
+		time.FixedZone("example", offset))
+}
+
 func TestPinnedSubminuteOffset(t *testing.T) {
 	original := fixed(3661)
 	for _, c := range codecs {
@@ -71,6 +76,18 @@ func TestAppendPreservesPrefix(t *testing.T) {
 			!bytes.Equal(b, append([]byte("t="), want...)) {
 			t.Fatal(b, want, err, marshalErr)
 		}
+	}
+}
+
+func TestAppendErrorResult(t *testing.T) {
+	far := time.Date(10000, 1, 1, 0, 0, 0, 0, time.UTC)
+	if b, err := far.AppendText([]byte("t=")); err == nil || b != nil {
+		t.Fatal(b, err)
+	}
+	odd := fixed(-61)
+	if b, err := odd.AppendBinary([]byte("t=")); err == nil ||
+		string(b) != "t=" {
+		t.Fatal(b, err)
 	}
 }
 

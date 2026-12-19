@@ -7,13 +7,6 @@ import (
 	"text/template"
 )
 
-func TestPipeline(t *testing.T) {
-	var b bytes.Buffer
-	if err := render(&b, "right"); err != nil || b.String() != "left:right\n" {
-		t.Fatal(b.String(), err)
-	}
-}
-
 func TestEvaluation(t *testing.T) {
 	for _, c := range []struct {
 		source, want string
@@ -50,5 +43,33 @@ func TestFunctionError(t *testing.T) {
 	var execErr template.ExecError
 	if !errors.Is(err, stop) || !errors.As(err, &execErr) || execErr.Name != "pair" || b.String() != "prefix:" {
 		t.Fatal(b.String(), err)
+	}
+}
+
+func TestMixedComparisons(t *testing.T) {
+	for _, c := range []struct {
+		source string
+		fail   bool
+	}{
+		{`{{if lt -1 .}}ok{{end}}`, false},
+		{`{{if eq . 1}}ok{{end}}`, false},
+		{`{{if eq . 1.0}}ok{{end}}`, true},
+	} {
+		var b bytes.Buffer
+		p := template.Must(template.New("x").Parse(c.source))
+		err := p.Execute(&b, uint(1))
+		if (err != nil) != c.fail || !c.fail && b.String() != "ok" {
+			t.Fatal(c.source, b.String(), err)
+		}
+	}
+}
+
+func TestPanicBecomesError(t *testing.T) {
+	p := template.Must(template.New("x").Funcs(template.FuncMap{
+		"boom": func() string { panic("boom") },
+	}).Parse(`{{boom}}`))
+	var execErr template.ExecError
+	if err := p.Execute(new(bytes.Buffer), nil); !errors.As(err, &execErr) {
+		t.Fatal(err)
 	}
 }

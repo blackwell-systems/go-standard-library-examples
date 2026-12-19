@@ -1,3 +1,6 @@
-remaining: [1 4] removed: [2 3]
-full cycle detached: false
-joined: [1 2 3 4] old successor: 4
+from 1: [1 2 3 4] from 3: [3 4 1 2]
+split: [1 4] and [2 3]
+joined: [1 2 3 4] returned: 4
+Unlink(4): ring [1 2 3 4] result [2 3 4 1]
+detach 4: []
+detach 2: [2 3] leaves [1 4]

@@ -1,3 +1,5 @@
-K orbit: [U+004B U+006B U+212A]
-I lower: U+0069 U+0131
-K equals Kelvin: true; sharp s equals ss: false
+[U+004B U+006B U+212A]
+[U+03C3 U+03A3 U+03C2]
+[U+0031]
+K and Kelvin: true
+sharp s and ss: false

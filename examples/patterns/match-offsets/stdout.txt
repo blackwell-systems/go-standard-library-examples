@@ -1,1 +1,5 @@
-word="aéz" span=[0 4] empty=[0 0] missing=true
+word: [0 4] "aéz"
+x*: text="" index=[0 0] nil=false
+\p{L}+: text="" index=[] nil=true
+found=99 kept=17
+invalid byte: [[0 1] [1 2] [2 3]]

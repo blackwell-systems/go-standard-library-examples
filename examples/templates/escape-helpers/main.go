@@ -8,24 +8,19 @@ import (
 	"text/template"
 )
 
-// tag::explicit[]
-func writeText(w io.Writer, value string) error {
-	_, err := io.WriteString(w, html.EscapeString(value))
-	return err
-}
-
-func queryValue(value string) string {
-	return template.URLQueryEscaper(value)
-}
-
-// end::explicit[]
-
 func run(w io.Writer) error {
-	if err := writeText(w, "A&B"); err != nil {
+	// tag::explicit[]
+	text := html.EscapeString("A&B")
+	if _, err := io.WriteString(w, text+"\n"); err != nil {
 		return err
 	}
-	_, err := fmt.Fprintf(w, "\nquery=%s\n", queryValue("A&B"))
-	return err
+	fmt.Fprintln(w, template.URLQueryEscaper("A&B C"))
+
+	fmt.Fprintln(w, html.UnescapeString("&#65;&amp;&lt;"))
+	fmt.Fprintln(w, template.HTMLEscaper("a", "b"),
+		template.HTMLEscaper(1, 2), template.HTMLEscaper(nil))
+	// end::explicit[]
+	return nil
 }
 
 func main() {

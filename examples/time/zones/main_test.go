@@ -2,16 +2,53 @@ package main
 
 import (
 	"bytes"
+	"encoding/binary"
 	"os"
 	"testing"
 	"time"
 )
 
+// Synthetic TZif v1, not IANA data: two explicit 2026 transitions.
+func syntheticLocation() (*time.Location, error) {
+	b := append([]byte("TZif"), make([]byte, 16)...)
+	for _, n := range []uint32{0, 0, 0, 2, 2, 8} {
+		b = binary.BigEndian.AppendUint32(b, n)
+	}
+	for _, v := range []time.Time{
+		time.Date(2026, 3, 8, 7, 0, 0, 0, time.UTC),
+		time.Date(2026, 11, 1, 6, 0, 0, 0, time.UTC),
+	} {
+		b = binary.BigEndian.AppendUint32(b, uint32(v.Unix()))
+	}
+	b = append(b, 1, 0)
+	for i, offset := range []int32{-18000, -14400} {
+		b = binary.BigEndian.AppendUint32(b, uint32(offset))
+		b = append(b, byte(i), byte(4*i))
+	}
+	b = append(b, "STD\x00DST\x00"...)
+	return time.LoadLocationFromTZData("Example/Rules", b)
+}
+
+func civilDayLength(t time.Time) time.Duration {
+	return t.AddDate(0, 0, 1).Sub(t)
+}
+
 func TestTransitions(t *testing.T) {
-	loc, err := syntheticLocation()
+	supplied, err := syntheticLocation()
 	if err != nil {
 		t.Fatal(err)
 	}
+	named, err := time.LoadLocation("America/New_York")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, loc := range []*time.Location{supplied, named} {
+		checkTransitions(t, loc)
+	}
+}
+
+func checkTransitions(t *testing.T, loc *time.Location) {
+	t.Helper()
 	spring := time.Date(2026, 3, 8, 7, 0, 0, 0, time.UTC)
 	fall := time.Date(2026, 11, 1, 6, 0, 0, 0, time.UTC)
 	before := spring.Add(-time.Second).In(loc)

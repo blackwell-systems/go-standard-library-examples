@@ -1,1 +1,9 @@
-expanded="port:42" literal="${key}:$2"
+"${key}:$2"    expanded="port:42"     literal="${key}:$2"
+"$2x"          expanded=""            literal="$2x"
+"${2}x"        expanded="42x"         literal="${2}x"
+"costs $5.00"  expanded="costs .00"   literal="costs $5.00"
+"costs $$5.00" expanded="costs $5.00" literal="costs $$5.00"
+joined:   port=42!;
+appended: port=42!!
+"web:80, api:8080" <nil>
+"" port at byte 12 is too large

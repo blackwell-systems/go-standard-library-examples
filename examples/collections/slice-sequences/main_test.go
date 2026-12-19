@@ -11,7 +11,11 @@ import (
 
 func TestSequences(t *testing.T) {
 	x := []int{3, 1, 2, 4}
-	if !slices.Equal(reverseIndices(x), []int{3, 2, 1, 0}) {
+	var indices []int
+	for i := range slices.Backward(x) {
+		indices = append(indices, i)
+	}
+	if !slices.Equal(indices, []int{3, 2, 1, 0}) {
 		t.Fatal("original indices")
 	}
 	calls := 0
@@ -35,8 +39,10 @@ func TestSequences(t *testing.T) {
 		!slices.Equal(x, []int{3, 1, 2, 4}) {
 		t.Fatal("sorted copy")
 	}
-	if !slices.Equal(chunkSizes(x, 3), [][2]int{{3, 3}, {1, 1}}) {
-		t.Fatal("clipped chunks")
+	for chunk := range slices.Chunk(x, 3) {
+		if cap(chunk) != len(chunk) {
+			t.Fatal("clipped chunks")
+		}
 	}
 	for chunk := range slices.Chunk(x, 3) {
 		chunk[0] = 9

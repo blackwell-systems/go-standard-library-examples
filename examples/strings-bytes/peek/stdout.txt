@@ -1,0 +1,2 @@
+Peek: "abc" error=EOF len=3
+Next: "X" left="bc" len=2

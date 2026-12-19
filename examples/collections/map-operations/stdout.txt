@@ -1,2 +1,6 @@
-source=7 clone=9
-a=3 length=1
+NaN value: Equal=false EqualFunc=true
+NaN keys after DeleteFunc: 2
+NaN keys after clear: 0
+source: map[x:[7 2]] cloned: map[x:[9]]
+after Copy: map[ash:4 elm:2 oak:3]
+after DeleteFunc: map[ash:4 oak:3]

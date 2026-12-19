@@ -1,1 +1,9 @@
-elapsed=350ms remaining=650ms expired=0s
+Now true
+Add true
+AddDate false
+UTC false
+Round(0) false
+operator: false Equal: true
+elapsed: 400ms difference: 600ms remaining: 600ms
+elapsed: 750ms difference: 250ms remaining: 250ms
+elapsed: 2s difference: -1s remaining: 0s

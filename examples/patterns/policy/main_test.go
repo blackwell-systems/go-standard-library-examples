@@ -44,6 +44,25 @@ func TestEarliestStart(t *testing.T) {
 	}
 }
 
+func TestPOSIXAnchorsMatchLines(t *testing.T) {
+	if regexp.MustCompile("^b$").MatchString("a\nb\nc") ||
+		!regexp.MustCompilePOSIX("^b$").MatchString("a\nb\nc") {
+		t.Fatal("anchors")
+	}
+	for _, pattern := range []string{`\Ab`, `b\z`, `\d`, `\pL`} {
+		if _, err := regexp.CompilePOSIX(pattern); err == nil {
+			t.Fatalf("POSIX accepted %q", pattern)
+		}
+	}
+}
+
+func TestLiteralPrefixIgnoresAnchors(t *testing.T) {
+	prefix, complete := regexp.MustCompile("^abc$").LiteralPrefix()
+	if prefix != "abc" || !complete {
+		t.Fatal(prefix, complete)
+	}
+}
+
 func TestOutput(t *testing.T) {
 	want, err := os.ReadFile("stdout.txt")
 	if err != nil {

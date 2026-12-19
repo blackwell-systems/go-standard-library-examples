@@ -1,2 +1,5 @@
 base:oak
 variant:oak
+defined; defined templates are: "page.txt"
+template: site: "site" is an incomplete or empty template
+custom page

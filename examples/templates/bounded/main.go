@@ -44,12 +44,18 @@ func render(dst io.Writer, t *template.Template,
 
 // end::deliver[]
 
-func run(out io.Writer) error {
+func run(w io.Writer) error {
+	// tag::bounded-use[]
 	t, err := template.New("report").Parse("report: {{.}}\n")
 	if err != nil {
 		return err
 	}
-	return render(out, t, "oak", 12)
+	for _, value := range []string{"oak", "sequoia"} {
+		err := render(w, t, value, 12)
+		fmt.Fprintln(w, "error:", err)
+	}
+	// end::bounded-use[]
+	return nil
 }
 
 func main() {

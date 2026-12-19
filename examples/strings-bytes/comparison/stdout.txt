@@ -1,0 +1,5 @@
+"Go" "go": compare=-1 lower=true fold=true
+"\u03c2" "\u03a3": compare=1 lower=false fold=true
+"\u00e9" "e\u0301": compare=1 lower=false fold=false
+"\xff" "\xfe": compare=1 lower=true fold=true
+nil equals empty: true

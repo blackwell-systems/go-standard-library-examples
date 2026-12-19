@@ -1,0 +1,6 @@
+""              valid=true count=0
+"\ufffd"        valid=true count=1
+"\uffff"        valid=true count=1
+"\xe2\x82"      valid=false count=2
+"\xc0\x80"      valid=false count=2
+"\xed\xa0\x80"  valid=false count=3

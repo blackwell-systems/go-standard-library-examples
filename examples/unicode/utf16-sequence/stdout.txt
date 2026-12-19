@@ -1,0 +1,3 @@
+[0041 D83D DE00] -> [U+0041 U+1F600]
+append U+D800: false, 3 units
+[D83D 0041 DE00] -> [U+FFFD U+0041 U+FFFD]

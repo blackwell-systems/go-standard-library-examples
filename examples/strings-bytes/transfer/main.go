@@ -6,59 +6,43 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"strings"
+	"testing/iotest"
 )
 
-var errSource = errors.New("source failed")
-var errSink = errors.New("sink failed")
+var errFull = errors.New("destination full")
 
-type source struct {
-	done bool
+type limited struct {
+	left int
+	got  []byte
 }
 
-func (s *source) Read(p []byte) (int, error) {
-	if s.done {
-		return 0, io.EOF
+func (l *limited) Write(p []byte) (int, error) {
+	n := min(len(p), l.left)
+	l.got = append(l.got, p[:n]...)
+	l.left -= n
+	if n < len(p) {
+		return n, errFull
 	}
-	s.done = true
-	return copy(p, "abc"), errSource
+	return n, nil
 }
-
-type sink struct {
-	got []byte
-}
-
-func (s *sink) Write(p []byte) (int, error) {
-	n := min(2, len(p))
-	s.got = append(s.got, p[:n]...)
-	return n, errSink
-}
-
-// tag::input[]
-func input(b *bytes.Buffer) (int64, error) {
-	return b.ReadFrom(&source{})
-}
-
-// end::input[]
-
-// tag::output[]
-func output(b *bytes.Buffer, w io.Writer) (int64, error) {
-	return b.WriteTo(w)
-}
-
-// end::output[]
 
 func run(w io.Writer) error {
+	// tag::input[]
+	source := io.MultiReader(strings.NewReader("abc"),
+		iotest.ErrReader(errors.New("source failed")))
 	var b bytes.Buffer
-	n, err := input(&b)
-	if _, e := fmt.Fprintf(w, "read: %d %q failed=%t\n", n,
-		b.String(), errors.Is(err, errSource)); e != nil {
-		return e
-	}
-	s := new(sink)
-	n, err = output(&b, s)
-	_, e := fmt.Fprintf(w, "written: %d %q remaining: %q failed=%t\n",
-		n, s.got, b.String(), errors.Is(err, errSink))
-	return e
+	n, err := b.ReadFrom(source)
+	fmt.Fprintf(w, "read: %d buffer=%q error: %v\n", n, b.String(), err)
+	// end::input[]
+
+	// tag::output[]
+	dst := &limited{left: 2}
+	n, err = b.WriteTo(dst)
+	fmt.Fprintf(w, "written: %d %q buffer=%q error: %v\n",
+		n, dst.got, b.String(), err)
+	// end::output[]
+	return nil
 }
 
 func main() {

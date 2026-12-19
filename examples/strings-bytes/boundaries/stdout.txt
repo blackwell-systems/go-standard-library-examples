@@ -1,3 +1,6 @@
-last: "a=b" "c" true
-source: a=b=C copy: c
-trim: "" "did"
+"a=b=c" first: "a" "b=c" true
+"a=b=c" last:  "a=b" "c" true
+"name=" first: "name" "" true
+"name=" last:  "name" "" true
+"name" first: "name" "" false
+"name" last:  "name" "" false

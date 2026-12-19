@@ -1,1 +1,9 @@
-<p>A&amp;B</p><input value="A&amp;B"><a href="/search?q=A%26B">Search</a>
+<p>A&amp;B</p>
+<input value="A&amp;B">
+<a href="/search?q=A%26B">Search</a>
+<a href="https://example.com/?a=1&amp;b=2">Home</a>
+<a href="/home">Home</a>
+<a href="#ZgotmplZ">Home</a>
+<script>const oak = {"Name":"\u003c/script\u003e","Height":12};</script>
+ErrBranchEnd: true
+html/template: cannot Parse after Execute

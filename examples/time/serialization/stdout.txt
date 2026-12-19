@@ -1,5 +1,9 @@
-json="2026-03-01T12:00:00.000000005+01:01"
-text equal=false shift=1s offset=3660
-json equal=false shift=1s offset=3660
-binary equal=true shift=0s offset=3661
-gob equal=true shift=0s offset=3661
+2026-03-01T12:00:00.000000005+01:01
+text 1s 0s
+json 1s 0s
+binary 0s 0s
+gob 0s 0s
+text: error=true zero=true
+json: error=true zero=true
+null: error=false zero=false
+binary: error=true zero=false

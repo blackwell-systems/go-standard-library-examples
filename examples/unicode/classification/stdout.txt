@@ -1,4 +1,3 @@
-alias: true
-stride A B E: true false true
-Arabic digit: true ASCII: false
-NBSP space=true graphic=true print=false pattern=false
+Uppercase_Letter: A=true 7=false
+Nd: A=false 7=true
+Capital: unknown category

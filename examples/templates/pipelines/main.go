@@ -7,25 +7,33 @@ import (
 	"text/template"
 )
 
-// tag::pipeline[]
-func render(w io.Writer, value string) error {
+func run(w io.Writer) error {
+	// tag::pipeline[]
 	funcs := template.FuncMap{
 		"join": func(a, b string) string {
 			return a + ":" + b
 		},
 	}
-	t, err := template.New("pair").Funcs(funcs).
-		Parse("{{. | join \"left\"}}\n")
-	if err != nil {
-		return err
+	for _, source := range []string{
+		`{{. | join "left"}}`,
+		`{{. | join "left" | printf "%q"}}`,
+		`{{or "" "fallback"}} {{and "first" .}}`,
+		`{{if eq . "wrong" "right"}}one of them{{end}}`,
+	} {
+		t, err := template.New("pair").Funcs(funcs).Parse(source + "\n")
+		if err != nil {
+			return err
+		}
+		if err := t.Execute(w, "right"); err != nil {
+			return err
+		}
 	}
-	return t.Execute(w, value)
+	// end::pipeline[]
+	return nil
 }
 
-// end::pipeline[]
-
 func main() {
-	if err := render(os.Stdout, "right"); err != nil {
+	if err := run(os.Stdout); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}

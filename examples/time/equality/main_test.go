@@ -3,6 +3,7 @@ package main
 import (
 	"bytes"
 	"os"
+	"slices"
 	"testing"
 	"time"
 )
@@ -11,7 +12,7 @@ func TestInstantKeys(t *testing.T) {
 	a := time.Unix(0, 0).UTC()
 	b := a.In(time.FixedZone("west", -3600))
 	if a == b || !a.Equal(b) || a.Compare(b) != 0 ||
-		a.Before(b) || a.After(b) || instantKey(a) != instantKey(b) {
+		a.Before(b) || a.After(b) || a.UTC() != b.UTC() {
 		t.Fatal(a, b)
 	}
 	if a.Compare(a.Add(time.Second)) != -1 ||
@@ -23,9 +24,17 @@ func TestInstantKeys(t *testing.T) {
 func TestMonotonicKey(t *testing.T) {
 	a := time.Now()
 	b := a.Round(0)
-	if !a.Equal(b) || a.Compare(b) != 0 || instantKey(a) != instantKey(b) {
+	if !a.Equal(b) || a.Compare(b) != 0 || a.UTC() != b.UTC() {
 		t.Fatal(a, b)
 	}
+}
+
+func ordered(instants []time.Time) []time.Time {
+	out := slices.Clone(instants)
+	slices.SortStableFunc(out, func(a, b time.Time) int {
+		return a.UTC().Compare(b.UTC())
+	})
+	return out
 }
 
 func TestStableOrder(t *testing.T) {

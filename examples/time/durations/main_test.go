@@ -46,7 +46,7 @@ func TestDurationParse(t *testing.T) {
 			t.Fatal(back, err)
 		}
 	}
-	for _, input := range []string{"1", "1d", "1month", "999999999999h"} {
+	for _, input := range []string{"1", "1.5", "1 h", "1H", "1h-5m", "1d", "1month", "999999999999h"} {
 		if _, err := time.ParseDuration(input); err == nil {
 			t.Fatal("accepted", input)
 		}
@@ -55,9 +55,9 @@ func TestDurationParse(t *testing.T) {
 
 func TestDurationArithmetic(t *testing.T) {
 	d := -1500 * time.Millisecond
-	trunc, round := rounded(d)
-	if trunc != -time.Second || round != -2*time.Second {
-		t.Fatal(trunc, round)
+	if d.Truncate(time.Second) != -time.Second ||
+		d.Round(time.Second) != -2*time.Second {
+		t.Fatal(d)
 	}
 	if d.Round(0) != d || d.Truncate(-time.Second) != d {
 		t.Fatal("nonpositive multiple")

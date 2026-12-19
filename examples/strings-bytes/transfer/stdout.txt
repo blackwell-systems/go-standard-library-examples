@@ -1,2 +1,2 @@
-read: 3 "abc" failed=true
-written: 2 "ab" remaining: "c" failed=true
+read: 3 buffer="abc" error: source failed
+written: 2 "ab" buffer="c" error: destination full

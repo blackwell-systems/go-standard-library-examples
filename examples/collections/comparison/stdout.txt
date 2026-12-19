@@ -1,2 +1,3 @@
-equal=false order=-1 cross=true
-NaN equal=false ordered=0
+equal=false order=-1 shorter=-1
+same text=true
+NaN: equal=false order=0 contains=false

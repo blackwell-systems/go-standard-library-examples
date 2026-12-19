@@ -1,47 +1,27 @@
 package main
 
 import (
-	"bytes"
 	"fmt"
 	"io"
 	"os"
 	"strings"
 )
 
-// tag::offset[]
-func independent(r *strings.Reader) (string, byte, int, error) {
-	var p [2]byte
-	if _, err := r.ReadAt(p[:], 2); err != nil {
-		return "", 0, 0, err
-	}
-	b, err := r.ReadByte()
-	return string(p[:]), b, r.Len(), err
-}
-
-// end::offset[]
-
-// tag::mutable[]
-func mutable(s []byte) (byte, error) {
-	r := bytes.NewReader(s)
-	s[0] = 'X'
-	return r.ReadByte()
-}
-
-// end::mutable[]
-
 func run(w io.Writer) error {
+	// tag::offset[]
 	r := strings.NewReader("abcd")
-	p, b, remaining, err := independent(r)
+	p := make([]byte, 2)
+	if _, err := r.ReadAt(p, 2); err != nil {
+		return err
+	}
+	fmt.Fprintf(w, "ReadAt: %s len=%d size=%d\n", p, r.Len(), r.Size())
+	b, err := r.ReadByte()
 	if err != nil {
 		return err
 	}
-	m, err := mutable([]byte("abc"))
-	if err != nil {
-		return err
-	}
-	_, err = fmt.Fprintf(w, "at: %s next: %c remaining: %d size: %d\n"+
-		"mutable: %c\n", p, b, remaining, r.Size(), m)
-	return err
+	fmt.Fprintf(w, "ReadByte: %c len=%d size=%d\n", b, r.Len(), r.Size())
+	// end::offset[]
+	return nil
 }
 
 func main() {

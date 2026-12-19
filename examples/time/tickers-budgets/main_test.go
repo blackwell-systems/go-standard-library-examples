@@ -60,24 +60,6 @@ func TestInvalidTicker(t *testing.T) {
 	}
 }
 
-func TestSharedBudget(t *testing.T) {
-	synctest.Test(t, func(t *testing.T) {
-		deadline := time.Now().Add(time.Second)
-		synctest.Sleep(400 * time.Millisecond)
-		if remaining(deadline, time.Now()) != 600*time.Millisecond {
-			t.Fatal("first operation")
-		}
-		synctest.Sleep(350 * time.Millisecond)
-		if remaining(deadline, time.Now()) != 250*time.Millisecond {
-			t.Fatal("second operation")
-		}
-		synctest.Sleep(500 * time.Millisecond)
-		if remaining(deadline, time.Now()) != 0 {
-			t.Fatal("exhausted budget")
-		}
-	})
-}
-
 func TestPeriodicCancellation(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
 		ctx, cancel := context.WithCancel(context.Background())

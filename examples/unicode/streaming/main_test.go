@@ -4,7 +4,6 @@ import (
 	"bytes"
 	"errors"
 	"io"
-	"os"
 	"strings"
 	"testing"
 	"unicode/utf8"
@@ -52,19 +51,5 @@ func TestStream(t *testing.T) {
 		!utf8.FullRune([]byte{0xff}) || !utf8.FullRuneInString("\xff") ||
 		utf8.FullRuneInString("\xe2\x82") {
 		t.Fatal("full rune versus valid rune")
-	}
-}
-
-func TestOutput(t *testing.T) {
-	want, err := os.ReadFile("stdout.txt")
-	if err != nil {
-		t.Fatal(err)
-	}
-	var b bytes.Buffer
-	if err := run(&b); err != nil {
-		t.Fatal(err)
-	}
-	if !bytes.Equal(b.Bytes(), want) {
-		t.Fatalf("got %q, want %q", b.Bytes(), want)
 	}
 }

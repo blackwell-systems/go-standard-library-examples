@@ -10,10 +10,6 @@ import (
 )
 
 func TestMapOperations(t *testing.T) {
-	a, b := shallow()
-	if a != 7 || b != 9 {
-		t.Fatal(a, b)
-	}
 	var empty map[string]int
 	if !maps.Equal(empty, map[string]int{}) || maps.Clone(empty) != nil {
 		t.Fatal("nil and empty")

@@ -5,33 +5,10 @@ import (
 	"errors"
 	"html/template"
 	"io"
-	"os"
 	"strings"
 	"testing"
 	text "text/template"
 )
-
-func TestContexts(t *testing.T) {
-	var b bytes.Buffer
-	if err := render(&b, "A&B"); err != nil {
-		t.Fatal(err)
-	}
-	golden, err := os.ReadFile("stdout.txt")
-	if err != nil {
-		t.Fatal(err)
-	}
-	fragments, err := os.ReadFile("testdata/context-fragments.txt")
-	if err != nil {
-		t.Fatal(err)
-	}
-	lines := strings.Split(strings.TrimSuffix(string(fragments), "\n"), "\n")
-	if len(lines) != 3 || strings.Join(lines, "")+"\n" != string(golden) {
-		t.Fatalf("display fragments do not match golden: %q", fragments)
-	}
-	if !bytes.Equal(b.Bytes(), golden) {
-		t.Fatalf("rendered %q, want %q", b.String(), golden)
-	}
-}
 
 func TestTextComparison(t *testing.T) {
 	p, err := text.New("p").Parse(`<p>{{.}}</p>`)
@@ -45,21 +22,14 @@ func TestTextComparison(t *testing.T) {
 }
 
 func TestBranchContext(t *testing.T) {
-	raw, err := os.ReadFile("testdata/branch.txt")
-	if err != nil {
-		t.Fatal(err)
-	}
-	source := strings.TrimSuffix(string(raw), "\n")
-	if !strings.HasSuffix(source, "{{.}}") {
-		t.Fatal("expected a following action in the printed source")
-	}
+	source := `{{if .}}<a title="{{end}}{{.}}`
 	for _, input := range []string{source, strings.TrimSuffix(source, "{{.}}")} {
 		p, err := template.New("p").Parse(input)
 		if err != nil {
 			t.Fatal(err)
 		}
 		var b bytes.Buffer
-		err = p.Execute(&b, true)
+		err = p.Execute(&b, strings.HasSuffix(input, "{{.}}"))
 		var escapeErr *template.Error
 		if !errors.As(err, &escapeErr) || escapeErr.ErrorCode != template.ErrBranchEnd || b.Len() != 0 {
 			t.Fatalf("%q: %q %v", input, b.String(), err)
@@ -118,5 +88,40 @@ func TestTrustedConstant(t *testing.T) {
 		if err := p.Execute(&b, c.value); err != nil || b.String() != c.want {
 			t.Fatal(b.String(), err)
 		}
+	}
+}
+
+func TestNilAndMissing(t *testing.T) {
+	for _, data := range []any{nil, map[string]any{}} {
+		var b bytes.Buffer
+		p := template.Must(template.New("p").Parse(`<p>{{.x}}</p>`))
+		if err := p.Execute(&b, data); err != nil || b.String() != "<p></p>" {
+			t.Fatal(b.String(), err)
+		}
+	}
+}
+
+func TestURLSchemes(t *testing.T) {
+	for address, kept := range map[string]bool{
+		"http://example.com": true, "HTTPS://example.com": true,
+		"mailto:a@example.com": true, "//example.com/a": true,
+		"tel:123": false, "data:,x": false,
+	} {
+		var b bytes.Buffer
+		p := template.Must(template.New("p").Parse(`<a href="{{.}}">`))
+		if err := p.Execute(&b, address); err != nil {
+			t.Fatal(err)
+		}
+		if strings.Contains(b.String(), "ZgotmplZ") == kept {
+			t.Error(address, b.String())
+		}
+	}
+}
+
+func TestDefinitionsOnlyRoot(t *testing.T) {
+	p := template.Must(template.New("p").Parse(`{{define "a"}}x{{end}}`))
+	var b bytes.Buffer
+	if err := p.Execute(&b, nil); err != nil || b.Len() != 0 {
+		t.Fatal(b.String(), err)
 	}
 }

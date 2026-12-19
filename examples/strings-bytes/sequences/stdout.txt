@@ -1,3 +1,4 @@
-fresh counts: 3 3
-line: "one\n"
-retained: one source: One two
+first pass: ["a" "b" "c"]
+same value: ["c"]
+new value:  ["a" "b" "c"]
+first line: "one\n"

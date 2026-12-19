@@ -1,2 +1,8 @@
-channel capacity=0
-received twice; canceled=true
+pending: true
+stopped: false false
+received: false false
+expired, not received: true
+nothing to receive
+elapsed: <nil>
+interrupted: context canceled
+already canceled: context canceled

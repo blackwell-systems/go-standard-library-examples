@@ -25,28 +25,36 @@ func delay(ctx context.Context, d time.Duration) error {
 
 // end::cancelable-delay[]
 
-// tag::reset-owned-timer[]
-func resetOwnedTimer(timer *time.Timer, d time.Duration) {
-	timer.Reset(d)
-}
-
-// end::reset-owned-timer[]
-
 func run(w io.Writer) error {
-	timer := time.NewTimer(0)
-	defer timer.Stop()
+	// tag::timer-lifecycle[]
+	timer := time.NewTimer(time.Hour)
+	fmt.Fprintln(w, "pending:", timer.Stop())
+	fmt.Fprintln(w, "stopped:", timer.Stop(), timer.Reset(0))
+
 	<-timer.C
-	if _, err := fmt.Fprintf(w, "channel capacity=%d\n",
-		cap(timer.C)); err != nil {
-		return err
+	fmt.Fprintln(w, "received:", timer.Stop(),
+		timer.Reset(time.Millisecond))
+
+	time.Sleep(20 * time.Millisecond)
+	fmt.Fprintln(w, "expired, not received:", timer.Stop())
+	select {
+	case <-timer.C:
+		fmt.Fprintln(w, "stale value")
+	default:
+		fmt.Fprintln(w, "nothing to receive")
 	}
-	resetOwnedTimer(timer, 0)
-	<-timer.C
+	// end::timer-lifecycle[]
+
+	// tag::delay-use[]
 	ctx, cancel := context.WithCancel(context.Background())
-	cancel()
-	_, err := fmt.Fprintf(w, "received twice; canceled=%t\n",
-		delay(ctx, time.Hour) == context.Canceled)
-	return err
+	defer cancel()
+	fmt.Fprintln(w, "elapsed:", delay(ctx, time.Millisecond))
+
+	time.AfterFunc(time.Millisecond, cancel)
+	fmt.Fprintln(w, "interrupted:", delay(ctx, time.Hour))
+	fmt.Fprintln(w, "already canceled:", delay(ctx, 0))
+	// end::delay-use[]
+	return nil
 }
 
 func main() {

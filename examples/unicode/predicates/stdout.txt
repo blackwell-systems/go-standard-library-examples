@@ -1,0 +1,8 @@
+U+0037: number digit ascii graphic print
+U+0663: number digit graphic print
+U+00B2: number graphic print
+U+0024: symbol graphic print
+U+0301: mark graphic print
+U+0009: control space pattern
+U+00A0: space graphic
+U+200B:

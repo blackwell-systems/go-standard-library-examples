@@ -21,7 +21,6 @@ func pairs() iter.Seq2[string, int] {
 
 // end::pairs[]
 
-// tag::range[]
 func render(w io.Writer, source string, data any) error {
 	t, err := template.New("range").Parse(source)
 	if err != nil {
@@ -30,13 +29,30 @@ func render(w io.Writer, source string, data any) error {
 	return t.Execute(w, data)
 }
 
-// end::range[]
-
 func run(w io.Writer) error {
-	if err := render(w, "{{range 3}}[{{.}}]{{end}}\n", nil); err != nil {
-		return err
+	// tag::range[]
+	const (
+		none = `{{range .}}[{{.}}]{{end}}`
+		one  = `{{range $v := .}}[{{$v}} dot={{.}}]{{end}}`
+		two  = `{{range $k, $v := .}}[{{$k}} {{$v}} dot={{.}}]{{end}}`
+	)
+	heights := map[string]int{"oak": 10, "elm": 11}
+	for _, c := range []struct {
+		source string
+		data   any
+	}{
+		{none, 3},
+		{one, heights},
+		{two, heights},
+		{one, pairs()},
+		{two, pairs()},
+	} {
+		if err := render(w, c.source+"\n", c.data); err != nil {
+			return err
+		}
 	}
-	return render(w, "{{range $k, $v := .}}{{$k}}={{$v}};{{end}}\n", pairs())
+	// end::range[]
+	return nil
 }
 
 func main() {

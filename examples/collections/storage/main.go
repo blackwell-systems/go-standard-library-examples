@@ -7,39 +7,29 @@ import (
 	"slices"
 )
 
-// tag::ownership[]
-func ownership() (int, int, int, int) {
+func run(w io.Writer) error {
+	// tag::ownership[]
 	source := make([]int, 2, 4)
 	copy(source, []int{10, 20})
 	clipped := slices.Clip(source)
 	cloned := slices.Clone(source)
 	clipped[0] = 30
 	cloned[0] = 40
-	return source[0], cloned[0], len(clipped), cap(clipped)
-}
+	clipped = append(clipped, 50)
+	fmt.Fprintf(w, "source array: %v\nclipped: %v\ncloned: %v\n",
+		source[:4], clipped, cloned)
+	// end::ownership[]
 
-// end::ownership[]
-
-// tag::reserve[]
-func reserve(s []int, n int) []int {
-	return slices.Grow(s, n)
-}
-
-// end::reserve[]
-
-func run(w io.Writer) error {
-	shared, independent, length, capacity := ownership()
-	if _, err := fmt.Fprintf(w,
-		"source=%d clone=%d clip len=%d cap=%d\n",
-		shared, independent, length, capacity); err != nil {
-		return err
-	}
-	empty := reserve(nil, 0)
-	grown := reserve(nil, 4)
-	_, err := fmt.Fprintf(w,
-		"zero growth nil=%t positive growth nil=%t len=%d enough=%t\n",
-		empty == nil, grown == nil, len(grown), cap(grown) >= 4)
-	return err
+	// tag::reserve[]
+	var names []string
+	zero := slices.Grow(names, 0)
+	grown := slices.Grow(names, 3)
+	fmt.Fprintf(w, "nil after Grow by 0: %t, by 3: %t\n",
+		zero == nil, grown == nil)
+	fmt.Fprintf(w, "length: %d, room for 3: %t\n",
+		len(grown), cap(grown)-len(grown) >= 3)
+	// end::reserve[]
+	return nil
 }
 
 func main() {

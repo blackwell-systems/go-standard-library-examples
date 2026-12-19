@@ -11,16 +11,12 @@ import (
 )
 
 func TestComparison(t *testing.T) {
-	equal, order, cross := compare()
-	if equal || order != -1 || !cross {
-		t.Fatal(equal, order, cross)
-	}
 	if !slices.Equal([]int(nil), []int{}) ||
 		slices.Compare([]int(nil), []int{}) != 0 {
 		t.Fatal("empty sequences")
 	}
 	calls := 0
-	equal = slices.EqualFunc([]int{1, 2}, []int{9, 2},
+	equal := slices.EqualFunc([]int{1, 2}, []int{9, 2},
 		func(a, b int) bool { calls++; return a == b })
 	if equal || calls != 1 {
 		t.Fatal("first mismatch", calls)

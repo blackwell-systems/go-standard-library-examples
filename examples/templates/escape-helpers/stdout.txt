@@ -1,2 +1,4 @@
 A&amp;B
-query=A%26B
+A%26B+C
+A&<
+ab 1 2 &lt;no value&gt;

@@ -8,11 +8,6 @@ import (
 )
 
 func TestOwnership(t *testing.T) {
-	shared, independent, length, capacity := ownership()
-	if shared != 30 || independent != 40 ||
-		length != 2 || capacity != 2 {
-		t.Fatal(shared, independent, length, capacity)
-	}
 	nested := [][]int{{1, 2}}
 	cloned := slices.Clone(nested)
 	cloned[0][0] = 7
@@ -27,10 +22,10 @@ func TestOwnership(t *testing.T) {
 
 // C48-1: version-specific discrepancy with the Grow documentation.
 func TestGrowNilObservation(t *testing.T) {
-	if reserve(nil, 0) != nil {
+	if slices.Grow([]int(nil), 0) != nil {
 		t.Fatal("zero growth from nil")
 	}
-	grown := reserve(nil, 4)
+	grown := slices.Grow([]int(nil), 4)
 	if grown == nil || len(grown) != 0 || cap(grown) < 4 {
 		t.Fatal("positive growth from nil")
 	}
@@ -40,7 +35,7 @@ func TestGrowNilObservation(t *testing.T) {
 	}
 	s := make([]int, 1, 5)
 	s[0] = 9
-	grown = reserve(s, 4)
+	grown = slices.Grow(s, 4)
 	if &grown[0] != &s[0] || grown[0] != 9 {
 		t.Fatal("existing append budget should suffice")
 	}
@@ -68,7 +63,7 @@ func TestNegativeGrow(t *testing.T) {
 			t.Error("negative growth must panic")
 		}
 	}()
-	reserve(nil, -1)
+	_ = slices.Grow([]int(nil), -1)
 }
 
 func TestOutput(t *testing.T) {

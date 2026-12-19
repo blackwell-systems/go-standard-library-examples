@@ -1,0 +1,2 @@
+ordinary: "I STRA\u00dfE"
+Turkish:  "\u0130 STRA\u00dfE"

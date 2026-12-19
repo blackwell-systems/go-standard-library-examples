@@ -8,40 +8,46 @@ import (
 )
 
 // tag::month-policy[]
-func nextMonthClamped(t time.Time) time.Time {
-	y, m, d := t.Date()
-	h, min, s := t.Clock()
-	last := time.Date(y, m+2, 0, 0, 0, 0, 0, time.UTC).Day()
-	if d > last {
-		d = last
-	}
-	loc := t.Location()
-	return time.Date(y, m+1, d, h, min, s, t.Nanosecond(), loc)
+func monthsAfter(t time.Time, n int) time.Time {
+	year, month, day := t.Date()
+	hour, minute, second := t.Clock()
+	month += time.Month(n)
+	last := time.Date(year, month+1, 0, 0, 0, 0, 0, time.UTC).Day()
+	return time.Date(year, month, min(day, last),
+		hour, minute, second, t.Nanosecond(), t.Location())
 }
 
 // end::month-policy[]
 
-// tag::absolute-rounding[]
+// tag::civil-day[]
 func startOfCivilDay(t time.Time) time.Time {
 	y, m, d := t.Date()
 	return time.Date(y, m, d, 0, 0, 0, 0, t.Location())
 }
 
-// end::absolute-rounding[]
+// end::civil-day[]
 
 func run(w io.Writer) error {
+	// tag::month-policy-use[]
 	t := time.Date(2026, time.January, 31, 12, 0, 0, 0, time.UTC)
-	if _, err := fmt.Fprintf(w, "normalized=%s clamped=%s\n",
-		t.AddDate(0, 1, 0).Format(time.DateOnly),
-		nextMonthClamped(t).Format(time.DateOnly)); err != nil {
-		return err
+	for n := 1; n <= 3; n++ {
+		fmt.Fprintln(w, t.AddDate(0, n, 0).Format(time.DateOnly),
+			monthsAfter(t, n).Format(time.DateOnly))
 	}
-	loc := time.FixedZone("east", 19800)
-	local := time.Date(2026, 3, 1, 12, 10, 0, 0, loc)
-	_, err := fmt.Fprintf(w, "truncated=%s civil-start=%s\n",
-		local.Truncate(time.Hour).Format(time.TimeOnly),
-		startOfCivilDay(local).Format(time.TimeOnly))
-	return err
+	// end::month-policy-use[]
+
+	// tag::civil-day-use[]
+	india := time.FixedZone("IST", 5*60*60+30*60)
+	local := time.Date(2026, 3, 1, 12, 10, 0, 0, india)
+	for _, t := range []time.Time{
+		local.Truncate(time.Hour),
+		local.Truncate(24 * time.Hour),
+		startOfCivilDay(local),
+	} {
+		fmt.Fprintln(w, t.Format(time.DateTime))
+	}
+	// end::civil-day-use[]
+	return nil
 }
 
 func main() {

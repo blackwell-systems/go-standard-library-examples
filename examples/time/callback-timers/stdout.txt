@@ -1,1 +1,3 @@
-channel nil=true result=42
+channel is nil: true result: 42
+Stop: false Reset: false
+two callbacks are running

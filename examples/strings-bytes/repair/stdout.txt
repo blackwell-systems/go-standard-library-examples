@@ -1,0 +1,4 @@
+input:   "a\xff\xfeb\ufffd"
+upper:   "A\ufffd\ufffdB\ufffd"
+repair:  "a?b\ufffd"
+removed: "ab\ufffd"

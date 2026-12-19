@@ -37,6 +37,8 @@ func TestActions(t *testing.T) {
 		{`{{$v := "outer"}}{{with "inner"}}{{$v := .}}{{$v}}{{end}}/{{$v}}`, nil, "inner/outer"},
 		{`{{$v := "outer"}}{{with "inner"}}{{$v = .}}{{end}}{{$v}}`, nil, "inner"},
 		{`{{define "part"}}{{.}}/{{$}}{{end}}{{template "part" "child"}}`, "parent", "child/child"},
+		{`{{if eq . "a"}}A{{else if eq . "b"}}B{{end}}`, "b", "B"},
+		{`{{with .x}}x{{else with .y}}{{.}}{{end}}`, map[string]int{"y": 5}, "5"},
 		{`{{range .}}{{if eq . "skip"}}{{continue}}{{end}}{{if eq . "stop"}}{{break}}{{end}}{{.}}{{end}}`, []string{"a", "skip", "b", "stop", "c"}, "ab"},
 	} {
 		p, err := template.New("x").Parse(c.source)

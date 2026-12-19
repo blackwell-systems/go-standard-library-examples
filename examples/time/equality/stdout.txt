@@ -1,2 +1,5 @@
-equal=true operator=false compare=0 raw-keys=2 instant-keys=1
-sorted=true ties-preserved=true
+Equal: true operator: false Compare: 0
+raw: 2 normalized: 1 value: b
+07:00:00 -05:00
+12:00:00 +00:00
+12:00:01 +00:00

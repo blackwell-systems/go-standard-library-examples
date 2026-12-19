@@ -1,3 +1,2 @@
-digits: 3٣
-repair: "a?b�"
-case: I İ
+Unicode: "3\u0663"
+ASCII: "3"

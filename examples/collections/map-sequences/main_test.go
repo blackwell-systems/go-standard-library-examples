@@ -12,7 +12,7 @@ import (
 func TestMapSequences(t *testing.T) {
 	m := maps.Collect(iter.Seq2[string, int](entries))
 	if !maps.Equal(m, map[string]int{"a": 2, "b": 3}) ||
-		!slices.Equal(keys(m), []string{"a", "b"}) {
+		!slices.Equal(slices.Sorted(maps.Keys(m)), []string{"a", "b"}) {
 		t.Fatal(m)
 	}
 	dst := map[string]int{"b": 0, "c": 4}

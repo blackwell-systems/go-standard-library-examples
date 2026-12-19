@@ -7,20 +7,27 @@ import (
 	"testing"
 )
 
+var errSource = errors.New("source failed")
+
+// source returns its data and its error in the same call.
+type source struct{}
+
+func (source) Read(p []byte) (int, error) {
+	return copy(p, "abc"), errSource
+}
+
 func TestTransfer(t *testing.T) {
 	var b bytes.Buffer
-	n, err := input(&b)
+	n, err := b.ReadFrom(source{})
 	if n != 3 || !errors.Is(err, errSource) || b.String() != "abc" {
 		t.Fatal(n, err, b.String())
 	}
-	s := new(sink)
-	n, err = output(&b, s)
-	if n != 2 || !errors.Is(err, errSink) ||
-		string(s.got) != "ab" || b.String() != "c" {
-		t.Fatal(n, err, s.got, b.String())
+	if n, err = b.WriteTo(&limited{left: 2}); n != 2 ||
+		!errors.Is(err, errFull) || b.String() != "c" {
+		t.Fatal(n, err, b.String())
 	}
 	var dst bytes.Buffer
-	n, err = output(&b, &dst)
+	n, err = b.WriteTo(&dst)
 	if n != 1 || err != nil || dst.String() != "c" || b.Len() != 0 {
 		t.Fatal("retry", n, err, dst.String(), b.Len())
 	}
@@ -30,16 +37,5 @@ func TestTransfer(t *testing.T) {
 	}
 	if p, err := b.ReadBytes('\n'); string(p) != "last" || err != io.EOF {
 		t.Fatal(p, err)
-	}
-}
-
-func TestOutput(t *testing.T) {
-	var b bytes.Buffer
-	if err := run(&b); err != nil {
-		t.Fatal(err)
-	}
-	const want = "read: 3 \"abc\" failed=true\nwritten: 2 \"ab\" remaining: \"c\" failed=true\n"
-	if b.String() != want {
-		t.Fatalf("got %q, want %q", b.String(), want)
 	}
 }

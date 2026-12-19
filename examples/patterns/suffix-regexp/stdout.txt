@@ -1,1 +1,5 @@
-direct=[[1 4]] indexed=[[1 4]]
+ana   "banana" n=-1 direct=[[1 4]] indexed=[[1 4]]
+ana   "banana" n=1  direct=[[1 4]] indexed=[[3 6]]
+a|ab  "ab"     n=-1 direct=[[0 2]] indexed=[[0 1]]
+^a$   "banana" n=-1 direct=[] indexed=[[1 2] [3 4] [5 6]]
+ab|ac "ad ac"  n=-1 direct=[[3 5]] indexed=[[0 5]]

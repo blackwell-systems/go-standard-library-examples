@@ -1,29 +1,30 @@
 package main
 
 import (
+	"errors"
 	"fmt"
 	"io"
 	"os"
 	"regexp"
 )
 
-// tag::participation[]
 func run(w io.Writer) error {
-	re := regexp.MustCompile("^(?P<optional>a)?(?P<empty>b*)$")
-	spans := re.FindStringSubmatchIndex("")
+	// tag::participation[]
+	re := regexp.MustCompile(
+		"(?P<word>éz)(?P<digit>[0-9])?(?P<tail>!*)")
+	input := "aéz"
+	spans := re.FindStringSubmatchIndex(input)
 	if spans == nil {
-		return fmt.Errorf("expected a match")
+		return errors.New("no match")
 	}
+	values := re.FindStringSubmatch(input)
 	for i, name := range re.SubexpNames() {
-		if _, err := fmt.Fprintf(w, "%d %q %v\n",
-			i, name, spans[2*i:2*i+2]); err != nil {
-			return err
-		}
+		fmt.Fprintf(w, "%d %-7q %-7s %q\n",
+			i, name, fmt.Sprint(spans[2*i:2*i+2]), values[i])
 	}
+	// end::participation[]
 	return nil
 }
-
-// end::participation[]
 
 func main() {
 	if err := run(os.Stdout); err != nil {

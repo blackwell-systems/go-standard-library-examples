@@ -1,17 +1,17 @@
 package main
 
 import (
-	"bytes"
 	"fmt"
 	"io"
 	"os"
+	"testing/fstest"
 	"text/template"
 )
 
 // tag::variants[]
 func variants() (*template.Template, *template.Template, error) {
 	base, err := template.New("page").Parse(
-		`{{block "heading" .}}base:{{.}}{{end}}`)
+		`{{block "heading" .}}base:{{.}}{{end}}` + "\n")
 	if err != nil {
 		return nil, nil, err
 	}
@@ -28,20 +28,33 @@ func variants() (*template.Template, *template.Template, error) {
 
 // end::variants[]
 
-func run(out io.Writer) error {
+func run(w io.Writer) error {
 	base, other, err := variants()
 	if err != nil {
 		return err
 	}
-	for _, p := range []*template.Template{base, other} {
-		var b bytes.Buffer
-		if err := p.Execute(&b, "oak"); err != nil {
-			return err
-		}
-		if _, err := fmt.Fprintln(out, b.String()); err != nil {
+	for _, t := range []*template.Template{base, other} {
+		if err := t.Execute(w, "oak"); err != nil {
 			return err
 		}
 	}
+
+	// tag::files[]
+	files := fstest.MapFS{
+		"default/page.txt": {Data: []byte("default page\n")},
+		"custom/page.txt":  {Data: []byte("custom page\n")},
+	}
+	t, err := template.New("site").ParseFS(files,
+		"default/*.txt", "custom/*.txt")
+	if err != nil {
+		return err
+	}
+	fmt.Fprintln(w, "defined"+t.DefinedTemplates())
+	fmt.Fprintln(w, t.Execute(w, nil))
+	if err := t.ExecuteTemplate(w, "page.txt", nil); err != nil {
+		return err
+	}
+	// end::files[]
 	return nil
 }
 

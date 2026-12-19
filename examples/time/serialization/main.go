@@ -38,31 +38,46 @@ func roundTrip(t time.Time, c codec) (time.Time, error) {
 
 // end::time-round-trip[]
 
-func fixed(offset int) time.Time {
-	return time.Date(2026, time.March, 1, 12, 0, 0, 5,
-		time.FixedZone("example", offset))
-}
-
 func run(w io.Writer) error {
-	original := fixed(3661)
-	b, err := original.MarshalJSON()
+	// tag::time-loss[]
+	zone := time.FixedZone("example", 3661)
+	original := time.Date(2026, time.March, 1, 12, 0, 0, 5, zone)
+	b, err := original.MarshalText()
 	if err != nil {
 		return err
 	}
-	if _, err := fmt.Fprintf(w, "json=%s\n", b); err != nil {
-		return err
-	}
+	fmt.Fprintf(w, "%s\n", b)
 	for _, c := range codecs {
-		got, err := roundTrip(original, c)
+		direct, err := roundTrip(original, c)
 		if err != nil {
 			return err
 		}
-		_, offset := got.Zone()
-		if _, err := fmt.Fprintf(w, "%s equal=%t shift=%s offset=%d\n",
-			c.name, got.Equal(original), got.Sub(original), offset); err != nil {
+		throughUTC, err := roundTrip(original.UTC(), c)
+		if err != nil {
 			return err
 		}
+		fmt.Fprintln(w, c.name, direct.Sub(original),
+			throughUTC.Sub(original))
 	}
+	// end::time-loss[]
+
+	// tag::time-failures[]
+	for _, c := range []struct {
+		name   string
+		decode func(*time.Time, []byte) error
+		input  string
+	}{
+		{"text", (*time.Time).UnmarshalText, "tomorrow"},
+		{"json", (*time.Time).UnmarshalJSON, `"tomorrow"`},
+		{"null", (*time.Time).UnmarshalJSON, "null"},
+		{"binary", (*time.Time).UnmarshalBinary, "\x63"},
+	} {
+		t := original
+		err := c.decode(&t, []byte(c.input))
+		fmt.Fprintf(w, "%s: error=%t zero=%t\n",
+			c.name, err != nil, t.IsZero())
+	}
+	// end::time-failures[]
 	return nil
 }
 

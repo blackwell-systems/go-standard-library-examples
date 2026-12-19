@@ -1,2 +1,7 @@
-descending: [3 2 1]
-Find=1 true BinarySearchFunc=1 true
+0: Find=0 false BinarySearchFunc=0 false
+3: Find=1 true BinarySearchFunc=1 true
+4: Find=3 false BinarySearchFunc=3 false
+8: Find=4 false BinarySearchFunc=4 false
+NaN: SearchFloat64s=3 BinarySearch=0 true
+100 jobs, 8 each: 13 true
+100 jobs, 4 each: false

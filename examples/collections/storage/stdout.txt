@@ -1,2 +1,5 @@
-source=30 clone=40 clip len=2 cap=2
-zero growth nil=true positive growth nil=false len=0 enough=true
+source array: [30 20 0 0]
+clipped: [30 20 50]
+cloned: [40 20]
+nil after Grow by 0: true, by 3: false
+length: 0, room for 3: true

@@ -1,2 +1,7 @@
+match ends at 3, unread bytes: 0
+broken input matches: true
 12
-34
+error: line 2: invalid record
+56
+7
+error: connection lost

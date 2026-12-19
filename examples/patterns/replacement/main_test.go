@@ -58,6 +58,27 @@ func TestByteReplacement(t *testing.T) {
 	}
 }
 
+func TestRewritePorts(t *testing.T) {
+	got, err := rewritePorts("a web=80; api=8080 z")
+	if err != nil || got != "a web:80; api:8080 z" {
+		t.Fatal(got, err)
+	}
+	if got, err := rewritePorts("web=80 api=65536"); err == nil || got != "" {
+		t.Fatal(got, err)
+	}
+	if got, err := rewritePorts("none"); err != nil || got != "none" {
+		t.Fatal(got, err)
+	}
+}
+
+func TestCallbackAppendOverwritesSource(t *testing.T) {
+	src := []byte("port=42;")
+	setting.ReplaceAllFunc(src, func(b []byte) []byte { return append(b, '!') })
+	if string(src) != "port=42!" {
+		t.Fatalf("%q", src)
+	}
+}
+
 func TestOutput(t *testing.T) {
 	want, err := os.ReadFile("stdout.txt")
 	if err != nil {

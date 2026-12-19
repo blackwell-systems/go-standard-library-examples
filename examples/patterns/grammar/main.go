@@ -7,23 +7,29 @@ import (
 	"regexp"
 )
 
-// tag::literal-pattern[]
 func run(w io.Writer) error {
-	input := "job=a+b"
-	pattern := "^job=" + regexp.QuoteMeta("a+b") + "$"
-	re, err := regexp.Compile(pattern)
-	if err != nil {
-		return err
+	// tag::literal-pattern[]
+	literal := "^job=" + regexp.QuoteMeta("a+b") + "$"
+	for _, c := range []struct{ pattern, input string }{
+		{"^job=a+b$", "job=a+b"},
+		{literal, "job=a+b"},
+		{"^ready|done$", "ready or not"},
+		{"^(?:ready|done)$", "ready or not"},
+		{`^\w+$`, "\u00e9"},
+		{`^\p{L}+$`, "\u00e9"},
+		{`^\p{L}+$`, "e\u0301"},
+		{`(?i)^[a-z]+$`, "\u212a"},
+	} {
+		re, err := regexp.Compile(c.pattern)
+		if err != nil {
+			return err
+		}
+		fmt.Fprintf(w, "%-17s %+-15q %t\n", c.pattern,
+			c.input, re.MatchString(c.input))
 	}
-	unicodeWord := regexp.MustCompile("^\\p{L}+$")
-	asciiWord := regexp.MustCompile("^\\w+$")
-	_, err = fmt.Fprintf(w, "literal=%t unicode=%t ascii=%t\n",
-		re.MatchString(input), unicodeWord.MatchString("é"),
-		asciiWord.MatchString("é"))
-	return err
+	// end::literal-pattern[]
+	return nil
 }
-
-// end::literal-pattern[]
 
 func main() {
 	if err := run(os.Stdout); err != nil {

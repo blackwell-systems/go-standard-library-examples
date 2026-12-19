@@ -50,17 +50,37 @@ func (r *recency) keys() []string {
 // end::traverse[]
 
 func run(w io.Writer) error {
+	// tag::recency-use[]
 	r := newRecency()
-	r.touch("A")
-	r.touch("B")
-	r.touch("A")
-	if _, err := fmt.Fprintf(w, "recent first: %v\n", r.keys()); err != nil {
-		return err
+	for _, key := range []string{"A", "B", "A"} {
+		r.touch(key)
 	}
+	fmt.Fprintf(w, "recent first: %v\n", r.keys())
 	key, ok := r.evict()
-	_, err := fmt.Fprintf(w, "evicted: %s %t remaining: %v\n",
-		key, ok, r.keys())
-	return err
+	fmt.Fprintf(w, "evicted: %s %t remaining: %v\n", key, ok, r.keys())
+	// end::recency-use[]
+
+	// tag::handles[]
+	l := list.New()
+	for n := range 4 {
+		l.PushBack(n)
+	}
+	for e := l.Front(); e != nil; {
+		next := e.Next()
+		if e.Value.(int)%2 == 1 {
+			l.Remove(e)
+		}
+		e = next
+	}
+	first := l.Front()
+	fmt.Fprintf(w, "left: %v %v length: %d\n",
+		first.Value, l.Back().Value, l.Len())
+
+	l.Init()
+	l.Remove(first)
+	fmt.Fprintf(w, "length after using a stale element: %d\n", l.Len())
+	// end::handles[]
+	return nil
 }
 
 func main() {

@@ -1,1 +1,2 @@
-remaining=600ms then=250ms tick nil=true
+calls: 3 error: context canceled
+Tick(0) is nil: true

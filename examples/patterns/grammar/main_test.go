@@ -74,6 +74,27 @@ func TestContinuationFigure(t *testing.T) {
 	}
 }
 
+func TestFoldingReachesBeyondASCII(t *testing.T) {
+	for _, pattern := range []string{`(?i)^[a-z]+$`, `(?i)^\w+$`} {
+		re := regexp.MustCompile(pattern)
+		if !re.MatchString("\u212a") || !re.MatchString("\u017f") {
+			t.Fatal(pattern)
+		}
+	}
+	if regexp.MustCompile(`^\w+$`).MatchString("\u212a") {
+		t.Fatal("unfolded word class is ASCII")
+	}
+	if _, err := regexp.Compile("a\xff"); err == nil {
+		t.Fatal("invalid UTF-8 pattern")
+	}
+	if _, err := regexp.Compile("(a{100}){11}"); err == nil {
+		t.Fatal("nested repetition above 1000")
+	}
+	if regexp.MustCompile("^a$").MatchString("a\n") {
+		t.Fatal("$ must not match before a final newline")
+	}
+}
+
 func TestOutput(t *testing.T) {
 	want, err := os.ReadFile("stdout.txt")
 	if err != nil {

@@ -1,0 +1,2 @@
+ascending:  [10 30 30] [start stop report]
+descending: [30 30 10] [stop report start]

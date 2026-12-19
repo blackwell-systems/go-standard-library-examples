@@ -9,28 +9,23 @@ import (
 	"strconv"
 )
 
-// tag::compare[]
-func compare() (bool, int, bool) {
-	a, b := []int{1, 2}, []int{1, 3}
-	equal := slices.Equal(a, b)
-	order := slices.Compare(a, b)
-	cross := slices.EqualFunc(a, []string{"1", "2"},
-		func(n int, s string) bool { return strconv.Itoa(n) == s })
-	return equal, order, cross
-}
-
-// end::compare[]
-
 func run(w io.Writer) error {
-	equal, order, cross := compare()
-	if _, err := fmt.Fprintf(w, "equal=%t order=%d cross=%t\n",
-		equal, order, cross); err != nil {
-		return err
-	}
+	// tag::compare[]
+	a, b := []int{1, 2}, []int{1, 3}
+	fmt.Fprintf(w, "equal=%t order=%d shorter=%d\n",
+		slices.Equal(a, b), slices.Compare(a, b),
+		slices.Compare(a[:1], a))
+
+	same := slices.EqualFunc(a, []string{"1", "2"},
+		func(n int, s string) bool { return strconv.Itoa(n) == s })
+	fmt.Fprintf(w, "same text=%t\n", same)
+
 	nan := []float64{math.NaN()}
-	_, err := fmt.Fprintf(w, "NaN equal=%t ordered=%d\n",
-		slices.Equal(nan, nan), slices.Compare(nan, nan))
-	return err
+	fmt.Fprintf(w, "NaN: equal=%t order=%d contains=%t\n",
+		slices.Equal(nan, nan), slices.Compare(nan, nan),
+		slices.Contains(nan, nan[0]))
+	// end::compare[]
+	return nil
 }
 
 func main() {

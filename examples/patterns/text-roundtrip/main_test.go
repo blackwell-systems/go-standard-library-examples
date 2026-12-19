@@ -29,6 +29,17 @@ func TestRoundTrip(t *testing.T) {
 	}
 }
 
+func TestUnmarshalResetsLongest(t *testing.T) {
+	var re regexp.Regexp
+	re.Longest()
+	if err := re.UnmarshalText([]byte("a|ab")); err != nil {
+		t.Fatal(err)
+	}
+	if re.FindString("ab") != "a" {
+		t.Fatal("UnmarshalText keeps Longest")
+	}
+}
+
 func TestOutput(t *testing.T) {
 	want, err := os.ReadFile("stdout.txt")
 	if err != nil {

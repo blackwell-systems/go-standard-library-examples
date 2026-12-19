@@ -1,8 +1,6 @@
 package main
 
 import (
-	"bytes"
-	"os"
 	"testing"
 	"unicode/utf8"
 )
@@ -33,19 +31,5 @@ func TestDecoding(t *testing.T) {
 			utf8.RuneCount(p) != tc.count || utf8.RuneCountInString(tc.s) != tc.count {
 			t.Fatalf("unexpected result for % x", p)
 		}
-	}
-}
-
-func TestOutput(t *testing.T) {
-	want, err := os.ReadFile("stdout.txt")
-	if err != nil {
-		t.Fatal(err)
-	}
-	var b bytes.Buffer
-	if err := run(&b); err != nil {
-		t.Fatal(err)
-	}
-	if !bytes.Equal(b.Bytes(), want) {
-		t.Fatalf("got %q, want %q", b.Bytes(), want)
 	}
 }

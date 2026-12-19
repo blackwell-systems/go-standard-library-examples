@@ -8,19 +8,32 @@ import (
 	"regexp"
 )
 
-// tag::literal-indexed[]
 func run(w io.Writer) error {
-	source := []byte("banana")
-	idx := suffixarray.New(source)
-	re := regexp.MustCompile("ana")
-	direct := re.FindAllIndex(source, -1)
-	indexed := idx.FindAllIndex(re, -1)
-	_, err := fmt.Fprintf(w, "direct=%v indexed=%v\n",
-		direct, indexed)
-	return err
+	// tag::literal-indexed[]
+	for _, c := range []struct {
+		pattern, source string
+		n               int
+		longest         bool
+	}{
+		{"ana", "banana", -1, false},
+		{"ana", "banana", 1, false},
+		{"a|ab", "ab", -1, true},
+		{"^a$", "banana", -1, false},
+		{"ab|ac", "ad ac", -1, false},
+	} {
+		re := regexp.MustCompile(c.pattern)
+		if c.longest {
+			re.Longest()
+		}
+		source := []byte(c.source)
+		index := suffixarray.New(source)
+		fmt.Fprintf(w, "%-5s %-8q n=%-2d direct=%v indexed=%v\n",
+			c.pattern, c.source, c.n, re.FindAllIndex(source, c.n),
+			index.FindAllIndex(re, c.n))
+	}
+	// end::literal-indexed[]
+	return nil
 }
-
-// end::literal-indexed[]
 
 func main() {
 	if err := run(os.Stdout); err != nil {

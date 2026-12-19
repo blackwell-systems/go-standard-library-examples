@@ -1,0 +1,3 @@
+"id:42": TrimLeft "42" TrimPrefix "42" CutPrefix "42" true
+"id:did": TrimLeft "" TrimPrefix "did" CutPrefix "did" true
+"did": TrimLeft "" TrimPrefix "did" CutPrefix "did" false

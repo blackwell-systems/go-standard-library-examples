@@ -8,49 +8,46 @@ import (
 	"strings"
 )
 
-var errDestination = errors.New("destination full")
+var errFull = errors.New("destination full")
 
+// tag::limited[]
 type limited struct {
 	left int
-	text strings.Builder
+	got  []byte
 }
 
-func (w *limited) Write(p []byte) (int, error) {
-	n := min(len(p), w.left)
-	// Builder.Write returns len(p) and a nil error.
-	_, _ = w.text.Write(p[:n])
-	w.left -= n
+func (l *limited) Write(p []byte) (int, error) {
+	n := min(len(p), l.left)
+	l.got = append(l.got, p[:n]...)
+	l.left -= n
 	if n < len(p) {
-		return n, errDestination
+		return n, errFull
 	}
 	return n, nil
 }
 
-// tag::priority[]
-func priorities(s string) (string, string) {
-	a := strings.NewReplacer("ab", "X", "a", "Y")
-	b := strings.NewReplacer("a", "Y", "ab", "X")
-	return a.Replace(s), b.Replace(s)
-}
-
-// end::priority[]
-
-// tag::delivery[]
-func deliver(w io.Writer, s string) (int, error) {
-	r := strings.NewReplacer("ab", "XYZ")
-	return r.WriteString(w, s)
-}
-
-// end::delivery[]
+// end::limited[]
 
 func run(w io.Writer) error {
-	a, b := priorities("ab")
+	// tag::priority[]
+	abFirst := strings.NewReplacer("ab", "X", "a", "Y")
+	aFirst := strings.NewReplacer("a", "Y", "ab", "X")
+	fmt.Fprintln(w, "priority:", abFirst.Replace("ab"),
+		aFirst.Replace("ab"))
+
+	swap := strings.NewReplacer("a", "b", "b", "a")
+	chained := strings.ReplaceAll("ab", "a", "b")
+	chained = strings.ReplaceAll(chained, "b", "a")
+	fmt.Fprintln(w, "swap:", swap.Replace("ab"), "chained:", chained)
+	// end::priority[]
+
+	// tag::delivery[]
 	dst := &limited{left: 2}
-	n, failure := deliver(dst, "ab")
-	_, err := fmt.Fprintf(w, "priority: %s %s\n"+
-		"delivered: %d %q failed=%t\n",
-		a, b, n, dst.text.String(), errors.Is(failure, errDestination))
-	return err
+	r := strings.NewReplacer("ab", "XYZ")
+	n, err := r.WriteString(dst, "ab")
+	fmt.Fprintf(w, "written: %d %q error: %v\n", n, dst.got, err)
+	// end::delivery[]
+	return nil
 }
 
 func main() {

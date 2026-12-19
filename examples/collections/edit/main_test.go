@@ -10,7 +10,7 @@ import (
 func TestEdits(t *testing.T) {
 	a, b, c := 1, 2, 3
 	original := []*int{&a, &b, &c}
-	got := deleteMiddle(original)
+	got := slices.Delete(original, 1, 2)
 	if !slices.Equal(got, []*int{&a, &c}) || original[2] != nil {
 		t.Fatal("delete and tail clearing")
 	}
@@ -25,7 +25,7 @@ func TestEdits(t *testing.T) {
 		original[1] != nil || original[2] != nil {
 		t.Fatal("delete predicate and tail clearing")
 	}
-	if !slices.Equal(compactRuns([]int{1, 1, 2, 1}), []int{1, 2, 1}) {
+	if !slices.Equal(slices.Compact([]int{1, 1, 2, 1}), []int{1, 2, 1}) {
 		t.Fatal("adjacent runs only")
 	}
 	s := []int{1, 2, 3}

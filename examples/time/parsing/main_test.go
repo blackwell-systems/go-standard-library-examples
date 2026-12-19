@@ -8,15 +8,37 @@ import (
 	"time"
 )
 
+func accepted(s string) (parse, text bool) {
+	_, err := time.Parse(time.RFC3339, s)
+	var decoded time.Time
+	return err == nil, decoded.UnmarshalText([]byte(s)) == nil
+}
+
+var inputs = []string{
+	"2026-03-01T01:04:05Z",
+	"2026-03-01T1:04:05Z",
+	"2026-03-01T01:04:05,5Z",
+	"2026-03-01T01:04:05+24:00",
+	"2026-03-01T01:04:05+00:60",
+	"2026-03-01t01:04:05z",
+	"2026-12-31T23:59:60Z",
+}
+
 func TestPinnedRFC3339Boundary(t *testing.T) {
 	want := []bool{true, true, true, true, true, false, false}
-	for i, tc := range inputs {
-		t.Run(tc.name, func(t *testing.T) {
-			parse, text := accepted(tc.text)
+	for i, input := range inputs {
+		t.Run(input, func(t *testing.T) {
+			parse, text := accepted(input)
 			if parse != want[i] || text != want[i] {
 				t.Fatal(parse, text, want[i])
 			}
 		})
+	}
+}
+
+func TestSpaceSeparatorRejected(t *testing.T) {
+	if parse, text := accepted("2026-03-01 01:04:05Z"); parse || text {
+		t.Fatal(parse, text)
 	}
 }
 
@@ -76,13 +98,10 @@ func TestLocationPolicy(t *testing.T) {
 }
 
 func TestParseError(t *testing.T) {
-	layout, value, ok := errorFields("not-a-date")
-	if !ok || layout != time.DateOnly || value != "not-a-date" {
-		t.Fatal(layout, value, ok)
-	}
 	_, err := time.Parse(time.DateOnly, "2026-02-30")
-	var detail *time.ParseError
-	if !errors.As(err, &detail) || detail.Message == "" {
+	detail, ok := errors.AsType[*time.ParseError](err)
+	if !ok || detail.Message == "" || detail.Layout != time.DateOnly ||
+		detail.Value != "2026-02-30" {
 		t.Fatal(err)
 	}
 }

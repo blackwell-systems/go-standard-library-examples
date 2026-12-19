@@ -56,6 +56,20 @@ func TestQueue(t *testing.T) {
 	}
 }
 
+func TestForeignItems(t *testing.T) {
+	var q, other queue
+	q.add("A", 1)
+	b := other.add("B", 2)
+	if b.index != 0 || q.change(b, 0) || q.cancel(b) ||
+		b.priority != 2 || q.Len() != 1 {
+		t.Fatal("item of another queue accepted")
+	}
+	p, _ := q.take()
+	if q.change(p, 3) || q.cancel(p) || p.priority != 1 {
+		t.Fatal("removed item accepted")
+	}
+}
+
 func TestOutput(t *testing.T) {
 	want, err := os.ReadFile("stdout.txt")
 	if err != nil {

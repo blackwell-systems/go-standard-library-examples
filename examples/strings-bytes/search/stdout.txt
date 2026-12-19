@@ -1,3 +1,9 @@
-offsets: 2 5 6
-count: 2 5
-compare: -1 true true
+bytes: 7
+rune: 2
+any: 0
+literal: -1
+digit: 6
+invalid: 5
+byte A9: 1
+empty: 5
+overlap: 2

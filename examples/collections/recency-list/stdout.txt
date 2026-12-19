@@ -1,2 +1,4 @@
 recent first: [A B]
 evicted: B true remaining: [A]
+left: 0 2 length: 2
+length after using a stale element: -1

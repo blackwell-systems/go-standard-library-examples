@@ -1,2 +1,2 @@
-at: cd next: a remaining: 3 size: 4
-mutable: X
+ReadAt: cd len=4 size=4
+ReadByte: a len=3 size=4

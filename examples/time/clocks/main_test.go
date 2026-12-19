@@ -10,6 +10,10 @@ import (
 	"time"
 )
 
+func remaining(deadline, now time.Time) time.Duration {
+	return max(0, deadline.Sub(now))
+}
+
 func TestBudget(t *testing.T) {
 	start := time.Unix(0, 0)
 	deadline := start.Add(time.Second)
@@ -29,6 +33,24 @@ func TestFakeElapsed(t *testing.T) {
 		if time.Since(start) != 350*time.Millisecond ||
 			time.Until(deadline) != 650*time.Millisecond {
 			t.Fatal("elapsed or remaining")
+		}
+	})
+}
+
+func TestSharedBudget(t *testing.T) {
+	synctest.Test(t, func(t *testing.T) {
+		deadline := time.Now().Add(time.Second)
+		synctest.Sleep(400 * time.Millisecond)
+		if remaining(deadline, time.Now()) != 600*time.Millisecond {
+			t.Fatal("first operation")
+		}
+		synctest.Sleep(350 * time.Millisecond)
+		if remaining(deadline, time.Now()) != 250*time.Millisecond {
+			t.Fatal("second operation")
+		}
+		synctest.Sleep(500 * time.Millisecond)
+		if remaining(deadline, time.Now()) != 0 {
+			t.Fatal("exhausted budget")
 		}
 	})
 }

@@ -1,3 +1,6 @@
-zero=true epoch-zero=false equal=false
-seconds=-1 fraction=999999999 ms=-1 us=-1
-date=2026-03-02 instant=1970-01-01T00:00:00.5Z
+zero: 0001-01-01T00:00:00Z true
+epoch: 1970-01-01T00:00:00Z false
+instant: seconds=-1 fraction=999999999 ms=-1 us=-1
+duration: ns=-1 ms=0 us=0
+date: 2026-03-02
+unix: 1970-01-01T00:00:00.5Z

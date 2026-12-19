@@ -1,2 +1,5 @@
 [0][1][2]
-oak=10;elm=11;
+[11 dot=11][10 dot=10]
+[elm 11 dot=11][oak 10 dot=10]
+[oak dot=oak][elm dot=elm]
+[oak 10 dot=10][elm 11 dot=11]

@@ -2,12 +2,39 @@ package main
 
 import (
 	"bytes"
+	"cmp"
 	"math"
 	"os"
 	"slices"
 	"sort"
 	"testing"
 )
+
+type descending []int
+
+func (d descending) Len() int           { return len(d) }
+func (d descending) Less(i, j int) bool { return d[i] > d[j] }
+func (d descending) Swap(i, j int)      { d[i], d[j] = d[j], d[i] }
+
+func locate(x []int, target int) (int, bool, int, bool) {
+	i, found := sort.Find(len(x),
+		func(i int) int { return cmp.Compare(target, x[i]) })
+	j, exists := slices.BinarySearchFunc(x, target, cmp.Compare[int])
+	return i, found, j, exists
+}
+
+func TestWorkers(t *testing.T) {
+	for _, tc := range []struct {
+		jobs, perWorker, limit, count int
+		ok                            bool
+	}{{100, 8, 20, 13, true}, {100, 5, 20, 20, true}, {100, 4, 20, 21, false},
+		{0, 1, 5, 1, true}, {1, 1, 0, 1, false}} {
+		count, ok := workers(tc.jobs, tc.perWorker, tc.limit)
+		if count != tc.count || ok != tc.ok {
+			t.Fatal(tc, count, ok)
+		}
+	}
+}
 
 func TestSearch(t *testing.T) {
 	x := []int{1, 3, 3, 5}

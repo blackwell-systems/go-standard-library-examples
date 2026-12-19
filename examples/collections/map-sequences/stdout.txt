@@ -1,1 +1,3 @@
-keys: [a b] a=2 b=3
+a=2
+b=3
+after Insert: map[a:2 b:3 c:9]

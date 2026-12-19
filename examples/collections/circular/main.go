@@ -7,6 +7,7 @@ import (
 	"os"
 )
 
+// tag::ring-values[]
 func newRing(values ...int) *ring.Ring {
 	r := ring.New(len(values))
 	p := r
@@ -17,7 +18,6 @@ func newRing(values ...int) *ring.Ring {
 	return r
 }
 
-// tag::ring-values[]
 func values(r *ring.Ring) []int {
 	var result []int
 	r.Do(func(value any) {
@@ -44,20 +44,26 @@ func detach(r *ring.Ring, n int) *ring.Ring {
 // end::detach[]
 
 func run(w io.Writer) error {
+	// tag::splice[]
 	r := newRing(1, 2, 3, 4)
+	fmt.Fprintf(w, "from 1: %v from 3: %v\n",
+		values(r), values(r.Move(2)))
+
+	removed := r.Link(r.Move(3))
+	fmt.Fprintf(w, "split: %v and %v\n", values(r), values(removed))
+	old := r.Link(removed)
+	fmt.Fprintf(w, "joined: %v returned: %v\n", values(r), old.Value)
+	// end::splice[]
+
+	// tag::detach-use[]
+	same := r.Unlink(4)
+	fmt.Fprintf(w, "Unlink(4): ring %v result %v\n",
+		values(r), values(same))
+	fmt.Fprintf(w, "detach 4: %v\n", values(detach(r, 4)))
 	part := detach(r, 2)
-	if _, err := fmt.Fprintf(w, "remaining: %v removed: %v\n",
-		values(r), values(part)); err != nil {
-		return err
-	}
-	if _, err := fmt.Fprintf(w, "full cycle detached: %t\n",
-		detach(r, r.Len()) != nil); err != nil {
-		return err
-	}
-	old := r.Link(part)
-	_, err := fmt.Fprintf(w, "joined: %v old successor: %d\n",
-		values(r), old.Value)
-	return err
+	fmt.Fprintf(w, "detach 2: %v leaves %v\n", values(part), values(r))
+	// end::detach-use[]
+	return nil
 }
 
 func main() {
