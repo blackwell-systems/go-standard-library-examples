@@ -1,0 +1,6 @@
+prefixA: d94a812a d94a812a
+prefixB: 4043d090 4043d090
+digest 4 bytes, state 12 bytes
+resumed: 294654d3 294654d3
+other table: hash/crc32: tables do not match
+cut short: hash/crc32: invalid hash state size

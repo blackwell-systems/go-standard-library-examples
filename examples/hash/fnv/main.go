@@ -4,15 +4,31 @@ import (
 	"fmt"
 	"hash"
 	"hash/fnv"
+	"io"
+	"os"
 )
 
-// tag::variants[]
-func main() {
-	for _, h := range []hash.Hash{fnv.New32(), fnv.New32a(),
-		fnv.New64(), fnv.New64a(), fnv.New128(), fnv.New128a()} {
-		h.Write([]byte("hello"))
-		fmt.Printf("%d bits: %x\n", 8*h.Size(), h.Sum(nil))
+func run(w io.Writer) error {
+	// tag::variants[]
+	for _, v := range []struct {
+		name string
+		hash hash.Hash
+	}{
+		{"FNV-1", fnv.New32()}, {"FNV-1a", fnv.New32a()},
+		{"FNV-1", fnv.New64()}, {"FNV-1a", fnv.New64a()},
+		{"FNV-1", fnv.New128()}, {"FNV-1a", fnv.New128a()},
+	} {
+		io.WriteString(v.hash, "hello")
+		fmt.Fprintf(w, "%3d bits %-6s %x\n",
+			8*v.hash.Size(), v.name, v.hash.Sum(nil))
 	}
+	// end::variants[]
+	return nil
 }
 
-// end::variants[]
+func main() {
+	if err := run(os.Stdout); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
+}

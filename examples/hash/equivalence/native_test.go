@@ -1,35 +1,9 @@
 package main
 
 import (
-	"encoding/binary"
 	"hash/maphash"
-	"strings"
 	"testing"
 )
-
-type key struct{ region, name string }
-type keyHasher struct{}
-
-// tag::equivalence[]
-func canonical(k key) key {
-	return key{strings.ToLower(k.region), strings.ToLower(k.name)}
-}
-
-func (keyHasher) Equal(a, b key) bool {
-	return canonical(a) == canonical(b)
-}
-
-func (keyHasher) Hash(h *maphash.Hash, k key) {
-	k = canonical(k)
-	for _, s := range []string{k.region, k.name} {
-		var size [8]byte
-		binary.BigEndian.PutUint64(size[:], uint64(len(s)))
-		h.Write(size[:])
-		h.WriteString(s)
-	}
-}
-
-// end::equivalence[]
 
 var _ maphash.Hasher[key] = keyHasher{}
 

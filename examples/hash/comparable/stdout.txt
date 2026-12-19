@@ -1,0 +1,5 @@
+equal: true same hash: true
+string: <nil>
+slice: panic: runtime error: hash of unhashable type []int
+unseeded, a lost: true
+seeded, a lost: false

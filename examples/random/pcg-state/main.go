@@ -20,7 +20,7 @@ func run(out io.Writer) error {
 	if err := restored.UnmarshalBinary(data); err != nil {
 		return err
 	}
-	if _, err := fmt.Fprintf(out, "next=%016x replay=%016x\n",
+	if _, err := fmt.Fprintf(out, "original=%016x restored=%016x\n",
 		p.Uint64(), restored.Uint64()); err != nil {
 		return err
 	}

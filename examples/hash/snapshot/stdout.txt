@@ -1,0 +1,6 @@
+abc:     352441c2
+id:+abc: 69643a352441c2
+abcdef:  4b8e39ef 4b8e39ef
+number:        cbf43926
+Sum:           cb f4 39 26
+little-endian: 26 39 f4 cb

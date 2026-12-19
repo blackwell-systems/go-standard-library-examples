@@ -1,3 +1,3 @@
 same input: true
-seed retained: true
-empty state: true
+seed kept by Reset: true
+input discarded: true

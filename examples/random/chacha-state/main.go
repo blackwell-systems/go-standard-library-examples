@@ -13,9 +13,7 @@ func run(out io.Writer) error {
 	seed := [32]byte{1}
 	c := rand.NewChaCha8(seed)
 	prefix := make([]byte, 3)
-	if n, err := c.Read(prefix); err != nil || n != len(prefix) {
-		return fmt.Errorf("short read: %d: %v", n, err)
-	}
+	c.Read(prefix)
 	data, err := c.MarshalBinary()
 	if err != nil {
 		return err
@@ -27,13 +25,9 @@ func run(out io.Writer) error {
 		return err
 	}
 	a, b := make([]byte, 5), make([]byte, 5)
-	if n, err := c.Read(a); err != nil || n != len(a) {
-		return fmt.Errorf("short read: %d: %v", n, err)
-	}
-	if n, err := restored.Read(b); err != nil || n != len(b) {
-		return fmt.Errorf("short read: %d: %v", n, err)
-	}
-	if _, err := fmt.Fprintf(out, "%x + %x replay=%t\n",
+	c.Read(a)
+	restored.Read(b)
+	if _, err := fmt.Fprintf(out, "%x + %x same=%t\n",
 		prefix, a, bytes.Equal(a, b)); err != nil {
 		return err
 	}
@@ -43,8 +37,33 @@ func run(out io.Writer) error {
 	if err != nil {
 		return err
 	}
-	_, err = fmt.Fprintf(out, "prefix=%s\n", appended[:6])
+	if _, err := fmt.Fprintf(out, "prefix=%s then %d bytes\n",
+		appended[:6], len(appended)-6); err != nil {
+		return err
+	}
 	// end::chacha-append[]
+	// tag::chacha-used[]
+	source := rand.NewChaCha8([32]byte{2})
+	snapshot, err := source.MarshalBinary()
+	if err != nil {
+		return err
+	}
+	used := rand.NewChaCha8([32]byte{1})
+	used.Read(make([]byte, 3))
+	var fresh rand.ChaCha8
+	for _, c := range []*rand.ChaCha8{used, &fresh} {
+		if err := c.UnmarshalBinary(snapshot); err != nil {
+			return err
+		}
+	}
+	next := make([]byte, 5)
+	source.Read(next)
+	fmt.Fprintf(out, "source %x\n", next)
+	used.Read(next)
+	fmt.Fprintf(out, "used   %x\n", next)
+	fresh.Read(next)
+	_, err = fmt.Fprintf(out, "fresh  %x\n", next)
+	// end::chacha-used[]
 	return err
 }
 

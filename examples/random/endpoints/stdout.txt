@@ -1,0 +1,5 @@
+exponential: 0 +Inf
+normal: -Inf +Inf
+nil for s=1: true
+nil for s=NaN: false
+rank above imax: true

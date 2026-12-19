@@ -2416,6 +2416,14 @@
     "stdout": "examples/random/chacha-state/stdout.txt"
   },
   {
+    "id": "random-endpoints",
+    "action": "run",
+    "args": [
+      "./examples/random/endpoints"
+    ],
+    "stdout": "examples/random/endpoints/stdout.txt"
+  },
+  {
     "id": "archives-tar-records",
     "action": "run",
     "args": [
@@ -3076,10 +3084,51 @@
   },
   {
     "id": "hash-equivalence",
-    "action": "test",
+    "action": "run",
     "args": [
       "./examples/hash/equivalence"
-    ]
+    ],
+    "stdout": "examples/hash/equivalence/stdout.txt"
+  },
+  {
+    "id": "hash-snapshot",
+    "action": "run",
+    "args": [
+      "./examples/hash/snapshot"
+    ],
+    "stdout": "examples/hash/snapshot/stdout.txt"
+  },
+  {
+    "id": "hash-state",
+    "action": "run",
+    "args": [
+      "./examples/hash/state"
+    ],
+    "stdout": "examples/hash/state/stdout.txt"
+  },
+  {
+    "id": "hash-crc64",
+    "action": "run",
+    "args": [
+      "./examples/hash/crc64"
+    ],
+    "stdout": "examples/hash/crc64/stdout.txt"
+  },
+  {
+    "id": "hash-table",
+    "action": "run",
+    "args": [
+      "./examples/hash/table"
+    ],
+    "stdout": "examples/hash/table/stdout.txt"
+  },
+  {
+    "id": "hash-comparable",
+    "action": "run",
+    "args": [
+      "./examples/hash/comparable"
+    ],
+    "stdout": "examples/hash/comparable/stdout.txt"
   },
   {
     "id": "crypto-primitives-signing",

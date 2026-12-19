@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"hash/crc32"
 	"io"
+	"os"
 	"strings"
 )
 
@@ -29,9 +30,31 @@ func admit(r io.Reader, limit int64) ([]byte, uint32, error) {
 
 // end::admit[]
 
+// tag::interrupted[]
+type interrupted struct{}
+
+func (interrupted) Read(p []byte) (int, error) {
+	return copy(p, "123"), errors.New("connection lost")
+}
+
+// end::interrupted[]
+
+func run(w io.Writer) error {
+	// tag::use[]
+	show := func(name string, r io.Reader) {
+		data, sum, err := admit(r, 9)
+		fmt.Fprintf(w, "%s: %q %08x %v\n", name, data, sum, err)
+	}
+	show("nine bytes", strings.NewReader("123456789"))
+	show("ten bytes", strings.NewReader("1234567890"))
+	show("cut off", interrupted{})
+	// end::use[]
+	return nil
+}
+
 func main() {
-	data, sum, err := admit(strings.NewReader("123456789"), 9)
-	fmt.Printf("data=%s crc=%08x error=%v\n", data, sum, err)
-	_, _, err = admit(strings.NewReader("1234567890"), 9)
-	fmt.Println("oversize rejected:", err != nil)
+	if err := run(os.Stdout); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
 }

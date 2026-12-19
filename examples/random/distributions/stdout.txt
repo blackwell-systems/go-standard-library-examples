@@ -1,4 +1,5 @@
-finite simulated values admitted
-0
-0
-0
+measure 94.7, wait 0.558 s
+measure 122.0, wait 0.150 s
+measure 106.8, wait 0.103 s
+drawn:    [1454 355 151 90]
+expected: [1440 360 160 90]

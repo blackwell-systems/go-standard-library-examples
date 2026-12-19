@@ -1,2 +1,5 @@
-6ae678 + 3f4fbde91b replay=true
-prefix=state=
+6ae678 + 3f4fbde91b same=true
+prefix=state= then 48 bytes
+source 1490066b77
+used   3f4fbde91b
+fresh  1490066b77

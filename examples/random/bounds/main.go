@@ -5,8 +5,10 @@ import (
 	"io"
 	"math/rand/v2"
 	"os"
+	"time"
 )
 
+// tag::scripted[]
 type scriptedSource struct {
 	words []uint64
 	calls int
@@ -21,14 +23,17 @@ func (s *scriptedSource) Uint64() uint64 {
 	return x
 }
 
+// end::scripted[]
+
 func run(out io.Writer) error {
 	// tag::generic-local[]
 	type Count int16
 	r := rand.New(rand.NewPCG(7, 11))
 	var n Count = r.N(Count(8))
 	var m uint8 = r.N[uint8](8)
-	if _, err := fmt.Fprintf(out, "%T=%d %T=%d\n",
-		n, n, m, m); err != nil {
+	wait := r.N(10 * time.Second)
+	if _, err := fmt.Fprintf(out, "%T=%d %T=%d wait=%v\n",
+		n, n, m, m, wait); err != nil {
 		return err
 	}
 	// end::generic-local[]

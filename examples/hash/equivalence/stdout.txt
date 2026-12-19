@@ -1,0 +1,2 @@
+equal: true same hash: true
+(ab,c) equal to (a,bc): false

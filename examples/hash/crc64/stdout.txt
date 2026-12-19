@@ -1,0 +1,4 @@
+ISO: b90956c775a41001
+ECMA: 995dc9bbdf1939fa
+CRC-64/ECMA-182: 6c40df5f0b497347
+same polynomial, reversed: true
