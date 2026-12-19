@@ -14,8 +14,8 @@ func run(out io.Writer) error {
 	r, theta := cmplx.Polar(z)
 	back := cmplx.Rect(r, theta)
 	if _, err := fmt.Fprintf(out,
-		"magnitude=%.0f conjugate=%v polar match=%t\n",
-		r, cmplx.Conj(z), cmplx.Abs(back-z) < 1e-14); err != nil {
+		"magnitude=%.0f phase=%.4f back=%.2f conjugate=%v\n",
+		r, theta, back, cmplx.Conj(z)); err != nil {
 		return err
 	}
 	// end::complex-polar[]
@@ -34,9 +34,7 @@ func run(out io.Writer) error {
 	// tag::complex-log[]
 	z = complex(0.25, 2*math.Pi+0.25)
 	w := cmplx.Log(cmplx.Exp(z))
-	_, err := fmt.Fprintf(out, "log(exp(z)): wrapped=%t original=%t\n",
-		cmplx.Abs(w-complex(0.25, 0.25)) < 1e-14,
-		cmplx.Abs(w-z) < 1e-14)
+	_, err := fmt.Fprintf(out, "z=%.4f log(exp(z))=%.4f\n", z, w)
 	// end::complex-log[]
 	return err
 }

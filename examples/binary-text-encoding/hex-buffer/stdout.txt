@@ -1,3 +1,4 @@
-raw=de ad be ef (4 bytes)
-hex=deadbeef (8 bytes)
-partial=a5 12 invalid=x
+4 bytes become deadbeef, 8 characters
+12AB: a5 12 ab, <nil>
+12f: a5 12, odd length
+12xz: a5 12, invalid byte 'x'

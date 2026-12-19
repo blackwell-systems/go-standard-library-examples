@@ -91,6 +91,16 @@ func TestPinnedPaddingAlphabetConstruction(t *testing.T) {
 	}
 }
 
+func TestPaddingInAlphabetChangesLength(t *testing.T) {
+	const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+="
+	enc := base64.NewEncoding(alphabet)
+	text := enc.EncodeToString([]byte{0xFF, 0xFF})
+	got, err := enc.DecodeString(text)
+	if err != nil || len(got) != 3 {
+		t.Fatal(text, got, err)
+	}
+}
+
 func TestOutput(t *testing.T) {
 	want, err := os.ReadFile("stdout.txt")
 	if err != nil {

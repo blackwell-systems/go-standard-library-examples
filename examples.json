@@ -2528,6 +2528,14 @@
     "stdout": "examples/math/stability/stdout.txt"
   },
   {
+    "id": "math-tolerance",
+    "action": "run",
+    "args": [
+      "./examples/math/tolerance"
+    ],
+    "stdout": "examples/math/tolerance/stdout.txt"
+  },
+  {
     "id": "math-angles",
     "action": "run",
     "args": [
@@ -2550,6 +2558,14 @@
       "./examples/math/limits"
     ],
     "stdout": "examples/math/limits/stdout.txt"
+  },
+  {
+    "id": "math-float-to-int",
+    "action": "run",
+    "args": [
+      "./examples/math/float-to-int"
+    ],
+    "stdout": "examples/math/float-to-int/stdout.txt"
   },
   {
     "id": "math-complex",

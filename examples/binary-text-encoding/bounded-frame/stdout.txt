@@ -1,2 +1,6 @@
+00 00 00 02 67 6f 00 00 00 02 69 6f
 payload="go"
 payload="io"
+stopped: EOF
+payload="go"
+stopped: unexpected EOF

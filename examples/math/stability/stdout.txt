@@ -1,4 +1,4 @@
-exp subtraction lost=true expm1 nonzero=true
-log rounded input lost=true log1p nonzero=true
-naive overflow=true hypot finite=true
-separate=0 fused exact=true
+Exp(x)-1=0 Expm1(x)=5.551e-17
+Log(1+x)=0 Log1p(x)=5.551e-17
+square root=+Inf Hypot=1.414e+308
+separate=0 fused=-0x1p-54

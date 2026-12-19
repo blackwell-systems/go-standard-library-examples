@@ -11,16 +11,17 @@ func run(out io.Writer) error {
 	// tag::exceptional-order[]
 	nan := math.NaN()
 	inf := math.Inf(1)
-	library := math.IsInf(math.Max(nan, inf), 1)
-	builtin := math.IsNaN(max(nan, inf))
-	if _, err := fmt.Fprintf(out,
-		"library infinity=%t built-in NaN=%t\n",
-		library, builtin); err != nil {
+	if _, err := fmt.Fprintf(out, "NaN outside 0 to 100: %t\n",
+		nan < 0 || nan > 100); err != nil {
+		return err
+	}
+	if _, err := fmt.Fprintf(out, "math.Max=%g max=%g\n",
+		math.Max(nan, inf), max(nan, inf)); err != nil {
 		return err
 	}
 	neg := math.Copysign(0, -1)
-	_, err := fmt.Fprintf(out, "zero equal=%t signs=%t,%t\n",
-		neg == 0, math.Signbit(neg), math.Signbit(math.Abs(neg)))
+	_, err := fmt.Fprintf(out, "%g: equal=%t signbit=%t abs=%g\n",
+		neg, neg == 0, math.Signbit(neg), math.Abs(neg))
 	// end::exceptional-order[]
 	return err
 }

@@ -33,18 +33,19 @@ func appendField(dst []byte, value uint16) []byte {
 
 func run(w io.Writer) error {
 	u, s := interpretations(0xB6)
-	if _, err := fmt.Fprintf(w, "%08b = %d unsigned, %d signed\n",
-		u, u, s); err != nil {
-		return err
-	}
+	fmt.Fprintf(w, "%08b = %d unsigned, %d signed\n", u, u, s)
+
+	// tag::order-use[]
 	big, little := orders(0x01020304)
-	if _, err := fmt.Fprintf(w, "big=% x little=% x\n",
-		big, little); err != nil {
-		return err
-	}
+	fmt.Fprintf(w, "big=% x little=% x\n", big, little)
+	fmt.Fprintf(w, "read as big:    %#08x\n",
+		binary.BigEndian.Uint32(big[:]))
+	fmt.Fprintf(w, "read as little: %#08x\n",
+		binary.LittleEndian.Uint32(big[:]))
 	field := appendField([]byte{0xA5}, 0x1234)
-	_, err := fmt.Fprintf(w, "prefix and field=% x\n", field)
-	return err
+	fmt.Fprintf(w, "prefix and field=% x\n", field)
+	// end::order-use[]
+	return nil
 }
 
 func main() {

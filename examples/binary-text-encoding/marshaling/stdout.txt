@@ -1,1 +1,5 @@
 binary=01 ab cd text=v1:abcd
+token=v1:abcd
+version 1: 12 34 <nil>
+version 2: 12 34 invalid versioned token
+uppercase: ab cd <nil>

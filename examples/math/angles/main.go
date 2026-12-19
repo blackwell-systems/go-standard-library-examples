@@ -31,13 +31,16 @@ func run(out io.Writer) error {
 	// end::angle-branch[]
 
 	// tag::hyperbolic-inverse[]
-	x := 0.75
-	y := math.Tanh(x)
-	back := math.Atanh(y)
-	_, err := fmt.Fprintf(out, "inverse recovers input: %t\n",
-		math.Abs(back-x) < 1e-14)
+	for _, x := range []float64{0.75, 20} {
+		y := math.Tanh(x)
+		if _, err := fmt.Fprintf(out,
+			"x=%g: Tanh=%.4f Atanh of that=%.4f\n",
+			x, y, math.Atanh(y)); err != nil {
+			return err
+		}
+	}
 	// end::hyperbolic-inverse[]
-	return err
+	return nil
 }
 
 func main() {

@@ -1,2 +1,4 @@
-hex=00abff decoded=00 ab ff
-dump matches=true
+676f20312e32370a
+"go 1.27\n" <nil>
+"go" unexpected EOF
+00000000  67 6f 20 31 2e 32 37 0a                           |go 1.27.|

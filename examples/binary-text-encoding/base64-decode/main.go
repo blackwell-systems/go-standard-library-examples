@@ -33,22 +33,28 @@ func decodeInto(dst []byte, text string) ([]byte, error) {
 // end::partial[]
 
 func run(w io.Writer) error {
-	raw, err := base64.StdEncoding.DecodeString("Zh==")
-	if err != nil {
-		return err
+	// tag::spellings[]
+	std := base64.StdEncoding
+	for _, text := range []string{"Zg==", "Zh==", "Zg==\r\n"} {
+		raw, err := std.DecodeString(text)
+		_, strictErr := std.Strict().DecodeString(text)
+		_, exactErr := decodeCanonical(text)
+		fmt.Fprintf(w, "%-12q %q %v strict=%t exact=%t\n",
+			text, raw, err, strictErr == nil, exactErr == nil)
 	}
-	_, strictErr := base64.StdEncoding.Strict().DecodeString("Zh==")
-	_, spellingErr := decodeCanonical("Zg==\r\n")
-	partial, err := decodeInto([]byte{'!'}, "Zm9v$")
-	var corrupt base64.CorruptInputError
-	if !errors.As(err, &corrupt) {
-		return fmt.Errorf("expected corrupt input, got %v", err)
+	// end::spellings[]
+
+	// tag::partial-use[]
+	for _, text := range []string{"Zm9v$", "Zm9v\r\n$", "Zm9vZg"} {
+		got, err := decodeInto([]byte{'!'}, text)
+		var corrupt base64.CorruptInputError
+		if errors.As(err, &corrupt) {
+			fmt.Fprintf(w, "%-12q %q offset=%d\n",
+				text, got, int64(corrupt))
+		}
 	}
-	_, err = fmt.Fprintf(w,
-		"ordinary=%q strict rejects=%t\ncanonical rejects CRLF=%t\npartial=%q offset=%d\n",
-		raw, strictErr != nil, errors.Is(spellingErr, errSpelling),
-		partial, corrupt)
-	return err
+	// end::partial-use[]
+	return nil
 }
 
 func main() {

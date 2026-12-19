@@ -23,23 +23,27 @@ func decodeField(dst []byte, text string) ([]byte, error) {
 // end::hex-prefix[]
 
 func run(w io.Writer) error {
+	// tag::hex-use[]
 	raw := []byte{0xDE, 0xAD, 0xBE, 0xEF}
 	text := spell(raw)
-	if _, err := fmt.Fprintf(w, "raw=% x (%d bytes)\n",
-		raw, len(raw)); err != nil {
-		return err
+	fmt.Fprintf(w, "%d bytes become %s, %d characters\n",
+		len(raw), text, len(text))
+
+	for _, text := range []string{"12AB", "12f", "12xz"} {
+		got, err := decodeField([]byte{0xA5}, text)
+		var invalid hex.InvalidByteError
+		switch {
+		case errors.Is(err, hex.ErrLength):
+			fmt.Fprintf(w, "%s: % x, odd length\n", text, got)
+		case errors.As(err, &invalid):
+			fmt.Fprintf(w, "%s: % x, invalid byte %q\n",
+				text, got, byte(invalid))
+		default:
+			fmt.Fprintf(w, "%s: % x, %v\n", text, got, err)
+		}
 	}
-	if _, err := fmt.Fprintf(w, "hex=%s (%d bytes)\n",
-		text, len(text)); err != nil {
-		return err
-	}
-	got, err := decodeField([]byte{0xA5}, "12xz")
-	var invalid hex.InvalidByteError
-	if !errors.As(err, &invalid) {
-		return fmt.Errorf("expected invalid hex byte, got %v", err)
-	}
-	_, err = fmt.Fprintf(w, "partial=% x invalid=%c\n", got, invalid)
-	return err
+	// end::hex-use[]
+	return nil
 }
 
 func main() {

@@ -81,6 +81,23 @@ func TestFailureBoundaries(t *testing.T) {
 	}
 }
 
+func TestDumperAfterClose(t *testing.T) {
+	sentinel := errors.New("destination failure")
+	w := &failingWriter{}
+	d := hex.Dumper(w)
+	if _, err := d.Write([]byte("a")); err != nil {
+		t.Fatal(err)
+	}
+	w.err = sentinel
+	if err := d.Close(); !errors.Is(err, sentinel) {
+		t.Fatal(err)
+	}
+	// Go 1.27.4 does not repeat the error.
+	if err := d.Close(); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestOutput(t *testing.T) {
 	want, err := os.ReadFile("stdout.txt")
 	if err != nil {

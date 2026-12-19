@@ -1,4 +1,4 @@
-magnitude=5 conjugate=(3-4i) polar match=true
+magnitude=5 phase=0.9273 back=(3.00+4.00i) conjugate=(3-4i)
 phase/pi=1 root=(0+2i)
 phase/pi=-1 root=(0-2i)
-log(exp(z)): wrapped=true original=false
+z=(0.2500+6.5332i) log(exp(z))=(0.2500+0.2500i)

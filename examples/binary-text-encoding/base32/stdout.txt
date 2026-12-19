@@ -1,1 +1,6 @@
 std=MZXW6=== hex=CPNMU=== raw=MZXW6
+MZXW6YTBOI======
+MZXW6: "foo" <nil>
+MZXW6Y: "" <nil>
+mzxw6: "" illegal base32 data at input byte 0
+MZXW6 then YTB: "foo" illegal base32 data at input byte 0

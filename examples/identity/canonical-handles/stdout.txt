@@ -1,2 +1,6 @@
 equal=true distinct=true
 name=west shared rank=2
+two NaN handles equal: false
+copy of one handle equal: true
++0 and -0 equal: true
+int 1 and int64 1 equal: false

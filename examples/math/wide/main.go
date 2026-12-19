@@ -29,13 +29,16 @@ func divideWord(hi, lo, y uint64) (uint64, uint64, bool) {
 // end::checked-division[]
 
 func run(out io.Writer) error {
-	hi, lo, ok := addCounter(7, math.MaxUint64, 1)
-	if _, err := fmt.Fprintf(out, "counter: hi=%d lo=%d ok=%t\n", hi, lo, ok); err != nil {
-		return err
+	for _, high := range []uint64{7, math.MaxUint64} {
+		hi, lo, ok := addCounter(high, math.MaxUint64, 1)
+		if _, err := fmt.Fprintf(out,
+			"counter: hi=%d lo=%d ok=%t\n", hi, lo, ok); err != nil {
+			return err
+		}
 	}
 	// tag::borrow-propagation[]
 	lo, borrow := bits.Sub64(0, 1, 0)
-	hi, borrow = bits.Sub64(8, 0, borrow)
+	hi, borrow := bits.Sub64(8, 0, borrow)
 	if _, err := fmt.Fprintf(out, "subtract: hi=%d lo=%d borrow=%d\n",
 		hi, lo, borrow); err != nil {
 		return err

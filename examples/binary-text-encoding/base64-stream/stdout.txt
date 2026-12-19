@@ -1,1 +1,4 @@
-encoded=Zm9vYg== decoded="foob"
+Zm9vYg==  one stream
+Zg==b28=Yg==  separate encodings
+in one piece:  "f" illegal base64 data at input byte 4
+in two pieces: "foo" <nil>

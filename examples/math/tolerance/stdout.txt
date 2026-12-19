@@ -1,0 +1,5 @@
+Exp(x)-1: absolute=true relative=false
+Expm1(x): absolute=true relative=true
+0.1+0.2-0.3: absolute=true relative=false
+after 1e20: absolute=false relative=true
+NaN: absolute=false relative=false

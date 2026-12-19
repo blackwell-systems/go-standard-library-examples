@@ -2,6 +2,7 @@ package main
 
 import (
 	"bytes"
+	"crypto/rand"
 	"math"
 	"os"
 	"reflect"
@@ -9,6 +10,7 @@ import (
 	"sync"
 	"testing"
 	"unique"
+	"unsafe"
 )
 
 func TestCanonicalEquality(t *testing.T) {
@@ -104,6 +106,21 @@ func TestConcurrentCanonicalization(t *testing.T) {
 		if h != results[0] {
 			t.Fatal("distinct canonical handles")
 		}
+	}
+}
+
+func TestStringsAreCopied(t *testing.T) {
+	// A new name on each run, so that no earlier entry is found.
+	long := rand.Text() + strings.Repeat("x", 4096)
+	name := long[:30]
+	data := func(s string) *byte { return unsafe.StringData(s) }
+	type key struct{ Name string }
+	if data(unique.Make(key{name}).Value().Name) == data(name) {
+		t.Fatal("string field shares the original storage")
+	}
+	type boxed struct{ Name any }
+	if data(unique.Make(boxed{name}).Value().Name.(string)) != data(name) {
+		t.Fatal("string in an interface field was copied")
 	}
 }
 

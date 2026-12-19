@@ -36,22 +36,22 @@ func dumpChunks(w io.Writer, chunks ...[]byte) error {
 // end::hex-dump[]
 
 func run(w io.Writer) error {
+	// tag::hex-stream-use[]
+	chunks := [][]byte{[]byte("go "), []byte("1.27\n")}
 	var b bytes.Buffer
-	if err := encodeChunks(&b, []byte{0}, []byte{0xAB, 0xFF}); err != nil {
+	if err := encodeChunks(&b, chunks...); err != nil {
 		return err
 	}
 	text := b.String()
-	got, err := io.ReadAll(hex.NewDecoder(strings.NewReader(text)))
-	if err != nil {
-		return err
+	fmt.Fprintln(w, text)
+
+	for _, input := range []string{text, text[:5]} {
+		r := hex.NewDecoder(strings.NewReader(input))
+		raw, err := io.ReadAll(r)
+		fmt.Fprintf(w, "%q %v\n", raw, err)
 	}
-	var dump bytes.Buffer
-	if err := dumpChunks(&dump, got[:1], got[1:]); err != nil {
-		return err
-	}
-	_, err = fmt.Fprintf(w, "hex=%s decoded=% x\ndump matches=%t\n",
-		text, got, dump.String() == hex.Dump(got))
-	return err
+	return dumpChunks(w, chunks...)
+	// end::hex-stream-use[]
 }
 
 func main() {

@@ -32,16 +32,20 @@ func readFields(r io.ByteReader) (uint64, int64, error) {
 // end::varint-read[]
 
 func run(w io.Writer) error {
+	// tag::varint-use[]
 	raw := fields(nil, 300, -2)
-	if _, err := fmt.Fprintf(w, "fields=% x\n", raw); err != nil {
-		return err
-	}
+	fmt.Fprintf(w, "fields=% x\n", raw)
 	count, delta, err := readFields(bytes.NewReader(raw))
-	if err != nil {
-		return err
-	}
-	_, err = fmt.Fprintf(w, "count=%d delta=%d\n", count, delta)
-	return err
+	fmt.Fprintf(w, "count=%d delta=%d %v\n", count, delta, err)
+
+	value, n := binary.Uvarint(raw[:1])
+	fmt.Fprintf(w, "slice ac:     %d count=%d\n", value, n)
+	value, err = binary.ReadUvarint(bytes.NewReader(raw[:1]))
+	fmt.Fprintf(w, "reader ac:    %d %v\n", value, err)
+	value, n = binary.Uvarint([]byte{0x80, 0x00})
+	fmt.Fprintf(w, "slice 80 00:  %d count=%d\n", value, n)
+	// end::varint-use[]
+	return nil
 }
 
 func main() {

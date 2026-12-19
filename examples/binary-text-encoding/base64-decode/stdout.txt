@@ -1,3 +1,6 @@
-ordinary="f" strict rejects=true
-canonical rejects CRLF=true
-partial="!foo" offset=4
+"Zg=="       "f" <nil> strict=true exact=true
+"Zh=="       "f" <nil> strict=false exact=false
+"Zg==\r\n"   "f" <nil> strict=true exact=false
+"Zm9v$"      "!foo" offset=4
+"Zm9v\r\n$"  "!foo" offset=6
+"Zm9vZg"     "!foo" offset=4

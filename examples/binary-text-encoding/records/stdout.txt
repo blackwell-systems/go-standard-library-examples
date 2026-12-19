@@ -1,2 +1,8 @@
-wire=02 00 01 2c 01 ff fe bytes=7
-kind=2 count=300 ready=true delta=-2
+02 00 01 2c 01 ff fe
+encoded=7 in memory=8
+used=7 kind=2 count=300 ready=true delta=-2 <nil>
+slice of six:  buffer too small
+reader of six: unexpected EOF
+size of an int: -1
+prefix kept: false
+binary.Append: some values are not fixed-sized in type int

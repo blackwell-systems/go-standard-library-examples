@@ -32,28 +32,16 @@ type unmarkedOuter struct {
 
 // end::host-marker[]
 
-type marker structs.HostLayout
-
-type derived struct {
-	_ marker
-	A byte
-	B uint64
-}
-
-// tag::layout-observation[]
-func layout() (size, align, offset uintptr) {
-	var p point
-	return unsafe.Sizeof(p), unsafe.Alignof(p), unsafe.Offsetof(p.B)
-}
-
-// end::layout-observation[]
-
 func run(w io.Writer) error {
-	size, align, offset := layout()
-	_, err := fmt.Fprintf(w, "ordered=%t aligned=%t\n",
-		offset >= 1 && size >= offset+8,
-		align > 0 && size%align == 0)
-	return err
+	// tag::layout-observation[]
+	var p point
+	fmt.Fprintf(w, "point:   size=%d align=%d B at %d\n",
+		unsafe.Sizeof(p), unsafe.Alignof(p), unsafe.Offsetof(p.B))
+	var q payload
+	fmt.Fprintf(w, "payload: size=%d align=%d B at %d\n",
+		unsafe.Sizeof(q), unsafe.Alignof(q), unsafe.Offsetof(q.B))
+	// end::layout-observation[]
+	return nil
 }
 
 func main() {

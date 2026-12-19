@@ -1,1 +1,2 @@
-ordered=true aligned=true
+point:   size=16 align=8 B at 8
+payload: size=16 align=8 B at 8

@@ -3,4 +3,5 @@
 (-1,-1): angle/pi=-0.75
 (1,-1): angle/pi=-0.25
 axis: 1*pi, -1*pi
-inverse recovers input: true
+x=0.75: Tanh=0.6351 Atanh of that=0.7500
+x=20: Tanh=1.0000 Atanh of that=+Inf

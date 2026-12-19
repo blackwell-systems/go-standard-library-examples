@@ -105,6 +105,39 @@ func TestTruncatedAndDataWithEOF(t *testing.T) {
 	}
 }
 
+func TestWriteAfterClose(t *testing.T) {
+	var b bytes.Buffer
+	enc := base64.NewEncoder(base64.StdEncoding, &b)
+	for _, chunk := range []string{"f", "oo"} {
+		// Go 1.27.4 accepts the write that follows the first Close.
+		if _, err := io.WriteString(enc, chunk); err != nil {
+			t.Fatal(err)
+		}
+		if err := enc.Close(); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if b.String() != "Zg==b28=" {
+		t.Fatal(b.String())
+	}
+}
+
+func TestStreamErrorOffset(t *testing.T) {
+	const text = "Zm9v\nZm9v$m9v"
+	for _, tc := range []struct {
+		r    io.Reader
+		want base64.CorruptInputError
+	}{
+		{strings.NewReader(text), 8},
+		{iotest.OneByteReader(strings.NewReader(text)), 0},
+	} {
+		got, err := io.ReadAll(base64.NewDecoder(base64.StdEncoding, tc.r))
+		if string(got) != "foofoo" || !errors.Is(err, tc.want) {
+			t.Fatalf("%q %v", got, err)
+		}
+	}
+}
+
 func TestOutput(t *testing.T) {
 	want, err := os.ReadFile("stdout.txt")
 	if err != nil {

@@ -13,8 +13,7 @@ func run(out io.Writer) error {
 	complement := 1 - math.Erf(x)
 	tail := math.Erfc(x)
 	if _, err := fmt.Fprintf(out,
-		"subtraction zero=%t direct tail positive=%t\n",
-		complement == 0, tail > 0); err != nil {
+		"1-Erf(6)=%g Erfc(6)=%.3e\n", complement, tail); err != nil {
 		return err
 	}
 	// end::complement-tail[]
@@ -23,9 +22,8 @@ func run(out io.Writer) error {
 	g := math.Gamma(172)
 	l, sign := math.Lgamma(172)
 	if _, err := fmt.Fprintf(out,
-		"gamma overflow=%t log magnitude finite=%t sign=%d\n",
-		math.IsInf(g, 1), !math.IsInf(l, 0) && !math.IsNaN(l),
-		sign); err != nil {
+		"Gamma(172)=%g Lgamma(172)=%.3f sign=%d\n",
+		g, l, sign); err != nil {
 		return err
 	}
 	// end::gamma-log-magnitude[]
@@ -33,8 +31,9 @@ func run(out io.Writer) error {
 	// tag::gamma-sign[]
 	l, sign = math.Lgamma(-0.5)
 	g = math.Gamma(-0.5)
-	_, err := fmt.Fprintf(out, "negative gamma: sign=%d match=%t\n",
-		sign, math.Abs(float64(sign)*math.Exp(l)-g) < 1e-14)
+	_, err := fmt.Fprintf(out,
+		"Gamma(-0.5)=%.4f sign=%d from logarithm=%.4f\n",
+		g, sign, float64(sign)*math.Exp(l))
 	// end::gamma-sign[]
 	return err
 }

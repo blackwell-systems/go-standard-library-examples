@@ -1,4 +1,5 @@
 counter: hi=8 lo=0 ok=true
+counter: hi=0 lo=0 ok=false
 subtract: hi=7 lo=18446744073709551615 borrow=0
 product: hi=1 lo=18446744073709551614
 division: q=9223372036854775808 r=0 ok=true

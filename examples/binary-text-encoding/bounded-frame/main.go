@@ -46,6 +46,20 @@ func appendFrame(dst, payload []byte) ([]byte, error) {
 
 // end::bounded-append[]
 
+// tag::bounded-use[]
+func printFrames(w io.Writer, r io.Reader) {
+	for {
+		payload, err := readFrame(r)
+		if err != nil {
+			fmt.Fprintln(w, "stopped:", err)
+			return
+		}
+		fmt.Fprintf(w, "payload=%q\n", payload)
+	}
+}
+
+// end::bounded-use[]
+
 func run(w io.Writer) error {
 	raw, err := appendFrame(nil, []byte("go"))
 	if err != nil {
@@ -55,16 +69,9 @@ func run(w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	r := bytes.NewReader(raw)
-	for r.Len() > 0 {
-		payload, err := readFrame(r)
-		if err != nil {
-			return err
-		}
-		if _, err := fmt.Fprintf(w, "payload=%q\n", payload); err != nil {
-			return err
-		}
-	}
+	fmt.Fprintf(w, "% x\n", raw)
+	printFrames(w, bytes.NewReader(raw))
+	printFrames(w, bytes.NewReader(raw[:len(raw)-1]))
 	return nil
 }
 

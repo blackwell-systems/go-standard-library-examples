@@ -8,10 +8,24 @@ import (
 	"path/filepath"
 	"runtime"
 	"strings"
+	"structs"
 	"testing"
 	"time"
 	"unsafe"
 )
+
+type marker structs.HostLayout
+
+type derived struct {
+	_ marker
+	A byte
+	B uint64
+}
+
+func layout() (size, align, offset uintptr) {
+	var p point
+	return unsafe.Sizeof(p), unsafe.Alignof(p), unsafe.Offsetof(p.B)
+}
 
 func TestOrdinaryLayout(t *testing.T) {
 	var d derived
@@ -46,6 +60,8 @@ func TestMarkerBuilds(t *testing.T) {
 		{"plain-conversion", nil, "cannot convert"},
 		{"wasm-exact", []string{"GOOS=wasip1", "GOARCH=wasm"}, ""},
 		{"wasm-derived", []string{"GOOS=wasip1", "GOARCH=wasm"},
+			"go:wasmimport: unsupported parameter type"},
+		{"wasm-nested", []string{"GOOS=wasip1", "GOARCH=wasm"},
 			"go:wasmimport: unsupported parameter type"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {

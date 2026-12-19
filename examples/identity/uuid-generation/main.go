@@ -48,7 +48,7 @@ func run(w io.Writer) error {
 			return err
 		}
 	}
-	// Fixed RFC 9562 Appendix A.6 test vector, not generated now.
+	// The version 7 example in RFC 9562, Appendix A.6.
 	fixed := uuid.MustParse("017f22e2-79b0-7cc3-98c4-dc0c0c07398f")
 	ms, ok := unixMillis(fixed)
 	_, err := fmt.Fprintf(w, "fixed unix milliseconds=%d valid=%t\n", ms, ok)

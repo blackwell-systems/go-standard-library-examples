@@ -74,6 +74,24 @@ func TestMalformed(t *testing.T) {
 	}
 }
 
+func TestAcceptedDamage(t *testing.T) {
+	raw := base32.StdEncoding.WithPadding(base32.NoPadding)
+	for _, text := range []string{"M", "MZX", "MZXW6Y"} {
+		got, err := raw.DecodeString(text)
+		if err != nil || len(got) != 0 {
+			t.Fatal(text, got, err)
+		}
+	}
+	got, err := base32.StdEncoding.DecodeString("MZ======")
+	if err != nil || string(got) != "f" {
+		t.Fatal(got, err)
+	}
+	_, err = base32.StdEncoding.DecodeString("MZXW6\n$==")
+	if !errors.Is(err, base32.CorruptInputError(5)) {
+		t.Fatal(err)
+	}
+}
+
 func TestOutput(t *testing.T) {
 	want, err := os.ReadFile("stdout.txt")
 	if err != nil {

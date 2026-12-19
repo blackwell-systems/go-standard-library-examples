@@ -1,2 +1,5 @@
 fields=ac 02 03
-count=300 delta=-2
+count=300 delta=-2 <nil>
+slice ac:     0 count=0
+reader ac:    44 unexpected EOF
+slice 80 00:  0 count=2

@@ -18,8 +18,8 @@ func run(out io.Writer) error {
 			return err
 		}
 	}
-	if _, err := fmt.Fprintf(out, "gaps: %t %t\n",
-		x-below == 0x1p-53, above-x == 0x1p-52); err != nil {
+	if _, err := fmt.Fprintf(out, "gaps: %x %x\n",
+		x-below, above-x); err != nil {
 		return err
 	}
 	// end::float-neighbors[]

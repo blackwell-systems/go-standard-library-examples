@@ -88,8 +88,24 @@ func run(w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	_, err = fmt.Fprintf(w, "binary=% x text=%s\n", binary, text)
-	return err
+	fmt.Fprintf(w, "binary=% x text=%s\n", binary, text)
+
+	// tag::representation-use[]
+	line, err := v.AppendText([]byte("token="))
+	if err != nil {
+		return err
+	}
+	fmt.Fprintf(w, "%s\n", line)
+
+	var got Token
+	err = got.UnmarshalBinary([]byte{1, 0x12, 0x34})
+	fmt.Fprintf(w, "version 1: % x %v\n", got.Payload, err)
+	err = got.UnmarshalBinary([]byte{2, 0x56, 0x78})
+	fmt.Fprintf(w, "version 2: % x %v\n", got.Payload, err)
+	err = got.UnmarshalText([]byte("v1:ABCD"))
+	fmt.Fprintf(w, "uppercase: % x %v\n", got.Payload, err)
+	// end::representation-use[]
+	return nil
 }
 
 func main() {

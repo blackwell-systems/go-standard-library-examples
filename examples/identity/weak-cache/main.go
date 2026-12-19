@@ -64,34 +64,36 @@ func (c *cache) put(key string, value *item) bool {
 
 // end::cache-capacity[]
 
+func (c *cache) show(w io.Writer, key string) {
+	label := "miss"
+	if live, ok := c.get(key); ok {
+		label = live.Label
+	}
+	fmt.Fprintf(w, "get %s: %s, entries=%d\n", key, label, len(c.items))
+}
+
 func run(w io.Writer) error {
-	c := newCache(1)
+	// tag::cache-use[]
 	first := &item{Label: "first"}
 	second := &item{Label: "second"}
-	defer runtime.KeepAlive(first)
-	defer runtime.KeepAlive(second)
-	if !c.put("key", first) {
-		return fmt.Errorf("initial insertion rejected")
-	}
-	got, hit := c.get("key")
-	_, missing := c.get("absent")
-	full := !c.put("other", second)
-	if !hit || got == nil {
-		return fmt.Errorf("reachable value unavailable")
-	}
-	if _, err := fmt.Fprintf(w, "hit=%s missing=%t full=%t\n",
-		got.Label, !missing, full); err != nil {
-		return err
-	}
-	if !c.put("key", second) {
-		return fmt.Errorf("replacement rejected")
-	}
-	got, hit = c.get("key")
-	if !hit || got == nil {
-		return fmt.Errorf("replacement unavailable")
-	}
-	_, err := fmt.Fprintf(w, "replacement=%s\n", got.Label)
-	return err
+	c := newCache(1)
+	c.put("a", first)
+	c.show(w, "a")
+	c.show(w, "b")
+	fmt.Fprintf(w, "put b: %t\n", c.put("b", second))
+	c.put("a", second)
+	c.show(w, "a")
+
+	// The zero weak pointer stands for an object that is gone.
+	c.items["a"] = weak.Pointer[item]{}
+	c.show(w, "a")
+	c.items["a"] = weak.Pointer[item]{}
+	fmt.Fprintf(w, "put b: %t\n", c.put("b", second))
+	c.show(w, "b")
+	runtime.KeepAlive(first)
+	runtime.KeepAlive(second)
+	// end::cache-use[]
+	return nil
 }
 
 func main() {

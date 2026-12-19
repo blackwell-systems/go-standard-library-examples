@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"io"
+	"math"
 	"os"
 	"strings"
 	"unique"
@@ -38,6 +39,24 @@ func sharedField() (name string, rank int) {
 
 // end::shallow-handle[]
 
+// tag::unusual-values[]
+func unusualValues(w io.Writer) {
+	nan := unique.Make(math.NaN())
+	again := unique.Make(math.NaN())
+	copied := nan
+	fmt.Fprintf(w, "two NaN handles equal: %t\n", nan == again)
+	fmt.Fprintf(w, "copy of one handle equal: %t\n", nan == copied)
+
+	zero := unique.Make(0.0)
+	negative := unique.Make(math.Copysign(0, -1))
+	fmt.Fprintf(w, "+0 and -0 equal: %t\n", zero == negative)
+
+	small, wide := unique.Make[any](1), unique.Make[any](int64(1))
+	fmt.Fprintf(w, "int 1 and int64 1 equal: %t\n", small == wide)
+}
+
+// end::unusual-values[]
+
 func run(w io.Writer) error {
 	equal, distinct := canonicalEquality()
 	if _, err := fmt.Fprintf(w, "equal=%t distinct=%t\n",
@@ -45,8 +64,9 @@ func run(w io.Writer) error {
 		return err
 	}
 	name, rank := sharedField()
-	_, err := fmt.Fprintf(w, "name=%s shared rank=%d\n", name, rank)
-	return err
+	fmt.Fprintf(w, "name=%s shared rank=%d\n", name, rank)
+	unusualValues(w)
+	return nil
 }
 
 func main() {

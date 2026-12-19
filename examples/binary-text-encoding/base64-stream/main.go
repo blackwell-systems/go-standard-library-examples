@@ -2,11 +2,11 @@ package main
 
 import (
 	"bufio"
-	"bytes"
 	"encoding/base64"
 	"fmt"
 	"io"
 	"os"
+	"strings"
 )
 
 // tag::layered[]
@@ -27,18 +27,27 @@ func encodeChunks(w io.Writer, chunks ...string) error {
 // end::layered[]
 
 func run(w io.Writer) error {
-	var b bytes.Buffer
-	if err := encodeChunks(&b, "f", "oo", "b"); err != nil {
+	std := base64.StdEncoding
+	if err := encodeChunks(w, "f", "oo", "b"); err != nil {
 		return err
 	}
-	encoded := b.String()
-	decoded, err := io.ReadAll(base64.NewDecoder(base64.StdEncoding, &b))
-	if err != nil {
-		return err
+	fmt.Fprintln(w, "  one stream")
+	for _, chunk := range []string{"f", "oo", "b"} {
+		io.WriteString(w, std.EncodeToString([]byte(chunk)))
 	}
-	_, err = fmt.Fprintf(w, "encoded=%s decoded=%q\n",
-		encoded, decoded)
-	return err
+	fmt.Fprintln(w, "  separate encodings")
+
+	// tag::stream-join[]
+	whole := strings.NewReader("Zg==b28=")
+	raw, err := io.ReadAll(base64.NewDecoder(std, whole))
+	fmt.Fprintf(w, "in one piece:  %q %v\n", raw, err)
+
+	pieces := io.MultiReader(strings.NewReader("Zg=="),
+		strings.NewReader("b28="))
+	raw, err = io.ReadAll(base64.NewDecoder(std, pieces))
+	fmt.Fprintf(w, "in two pieces: %q %v\n", raw, err)
+	// end::stream-join[]
+	return nil
 }
 
 func main() {
