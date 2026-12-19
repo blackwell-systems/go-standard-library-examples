@@ -9,7 +9,6 @@ import (
 	"testing"
 )
 
-// tag::exchange[]
 func exchange(dk *mlkem.DecapsulationKey768) (bool, error) {
 	ek := dk.EncapsulationKey()
 	secret, ciphertext := ek.Encapsulate()
@@ -20,7 +19,6 @@ func exchange(dk *mlkem.DecapsulationKey768) (bool, error) {
 	return bytes.Equal(secret, recovered), nil
 }
 
-// end::exchange[]
 func TestExchangeAndRepresentation(t *testing.T) {
 	dk, e := mlkem.GenerateKey768()
 	if e != nil {

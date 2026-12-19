@@ -60,12 +60,9 @@ func key(t *testing.T) *ecdsa.PrivateKey {
 	return k
 }
 
-// tag::dispatch[]
 func signRecord(s crypto.Signer, record []byte) ([]byte, error) {
 	return crypto.SignMessage(s, rand.Reader, record, crypto.SHA256)
 }
-
-// end::dispatch[]
 
 func TestDispatch(t *testing.T) {
 	msg := []byte("synthetic record")

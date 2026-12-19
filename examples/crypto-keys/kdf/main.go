@@ -3,30 +3,57 @@
 package main
 
 import (
-	"bytes"
 	"crypto/hkdf"
 	"crypto/rand"
 	"crypto/sha256"
+	"crypto/subtle"
 	"fmt"
+	"io"
+	"os"
 )
 
 // tag::derive[]
-func main() {
-	secret := make([]byte, 32)
-	if _, err := rand.Read(secret); err != nil {
-		panic(err)
-	}
-	key, err := hkdf.Key(sha256.New, secret, nil, "record:v1", 32)
+// deriveKeys computes two independent 32-byte keys from one secret.
+func deriveKeys(secret []byte) (record, index []byte, err error) {
+	record, err = hkdf.Key(
+		sha256.New, secret, nil, "example.com record key v1", 32)
 	if err != nil {
-		panic(err)
+		return nil, nil, err
 	}
-	other, err := hkdf.Key(sha256.New, secret, nil, "index:v1", 32)
+	index, err = hkdf.Key(
+		sha256.New, secret, nil, "example.com index key v1", 32)
 	if err != nil {
-		panic(err)
+		return nil, nil, err
 	}
-	fmt.Println("lengths:", len(key) == 32 && len(other) == 32)
-	distinct := !bytes.Equal(key, other)
-	fmt.Println("separate labels for this input:", distinct)
+	return record, index, nil
 }
 
 // end::derive[]
+
+func run(w io.Writer) error {
+	// tag::use[]
+	secret := make([]byte, 32)
+	rand.Read(secret)
+	record, index, err := deriveKeys(secret)
+	if err != nil {
+		return err
+	}
+	again, _, err := deriveKeys(secret)
+	if err != nil {
+		return err
+	}
+	fmt.Fprintln(w, "bytes:", len(record), len(index))
+	fmt.Fprintln(w, "same key for both labels:",
+		subtle.ConstantTimeCompare(record, index) == 1)
+	fmt.Fprintln(w, "same key when derived again:",
+		subtle.ConstantTimeCompare(record, again) == 1)
+	// end::use[]
+	return nil
+}
+
+func main() {
+	if err := run(os.Stdout); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
+}

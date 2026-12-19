@@ -3,10 +3,13 @@ package main
 import (
 	"bytes"
 	"crypto/hmac"
+	"crypto/rand"
 	"crypto/sha256"
 	"errors"
 	"fmt"
 	"io"
+	"os"
+	"strings"
 )
 
 var errSize = errors.New("message too large")
@@ -35,15 +38,49 @@ func admit(r io.Reader, key, tag []byte, limit int64) ([]byte, error) {
 
 // end::admit[]
 
-func tagFor(key, p []byte) []byte { m := hmac.New(sha256.New, key); m.Write(p); return m.Sum(nil) }
+func tagFor(key, p []byte) []byte {
+	m := hmac.New(sha256.New, key)
+	m.Write(p)
+	return m.Sum(nil)
+}
+
+// tag::broken-reader[]
+// brokenReader returns its data together with an error.
+type brokenReader string
+
+func (r brokenReader) Read(p []byte) (int, error) {
+	return copy(p, r), errors.New("connection lost")
+}
+
+// end::broken-reader[]
+
+func run(w io.Writer) error {
+	// tag::use[]
+	key := make([]byte, 32)
+	rand.Read(key)
+	const msg = "record"
+	tag := tagFor(key, []byte(msg))
+
+	for _, c := range []struct {
+		name string
+		body io.Reader
+	}{
+		{"complete", strings.NewReader(msg)},
+		{"again", strings.NewReader(msg)},
+		{"changed", strings.NewReader("recorD")},
+		{"too long", strings.NewReader(msg + "s")},
+		{"broken", brokenReader(msg)},
+	} {
+		out, err := admit(c.body, key, tag, 6)
+		fmt.Fprintf(w, "%s: %q %v\n", c.name, out, err)
+	}
+	// end::use[]
+	return nil
+}
+
 func main() {
-	// A fixed synthetic key is used only for this local contract fixture.
-	key := []byte("test-only key; never a real credential")
-	msg := []byte("record")
-	out, err := admit(bytes.NewReader(msg), key, tagFor(key, msg), 6)
-	fmt.Println("complete accepted:", err == nil && bytes.Equal(out, msg))
-	_, err = admit(bytes.NewReader(msg), key, tagFor(key, msg), 5)
-	fmt.Println("oversize rejected:", errors.Is(err, errSize))
-	_, err = admit(bytes.NewReader(msg), key, tagFor(key, []byte("other")), 6)
-	fmt.Println("wrong tag rejected:", errors.Is(err, errMAC))
+	if err := run(os.Stdout); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
 }

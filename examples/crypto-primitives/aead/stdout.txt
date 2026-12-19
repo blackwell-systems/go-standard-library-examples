@@ -1,3 +1,4 @@
-accepted: true
-wrong metadata rejected: true
-replay also authenticates: true
+packet bytes: 31
+original: "oak" <nil>
+other metadata: "" cipher: message authentication failed
+second time: "oak" <nil>

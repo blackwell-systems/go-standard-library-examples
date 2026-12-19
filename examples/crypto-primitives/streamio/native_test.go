@@ -110,7 +110,6 @@ type shortWriter struct {
 func (w *shortWriter) Write(p []byte) (int, error) { n, _ := w.Buffer.Write(p[:2]); return n, w.err }
 func (w *shortWriter) Close() error                { w.closed = true; return terminal }
 
-// tag::short-write[]
 func writeOnce(s cipher.Stream, w io.Writer, p []byte) error {
 	sw := cipher.StreamWriter{S: s, W: w}
 	n, err := sw.Write(p)
@@ -121,7 +120,6 @@ func writeOnce(s cipher.Stream, w io.Writer, p []byte) error {
 	return err
 }
 
-// end::short-write[]
 func TestStreamWriterShortWrite(t *testing.T) {
 	for _, e := range []error{nil, terminal} {
 		w := &shortWriter{err: e}

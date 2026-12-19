@@ -1,2 +1,2 @@
-message verified: true
-changed rejected: true
+original: true
+changed: false

@@ -3,17 +3,34 @@ package main
 import (
 	"crypto/rand"
 	"fmt"
+	"io"
 	"math/big"
+	"os"
 )
 
-// tag::random[]
-func main() {
-	secret := make([]byte, 32)
-	n, err := rand.Read(secret)
-	fmt.Println("full read:", n == len(secret) && err == nil)
-	v, err := rand.Int(rand.Reader, big.NewInt(17))
-	fmt.Println("in range:", err == nil &&
-		v.Sign() >= 0 && v.Cmp(big.NewInt(17)) < 0)
+func run(w io.Writer) error {
+	// tag::random[]
+	key := make([]byte, 32)
+	rand.Read(key) // It fills key or ends the program.
+
+	token := rand.Text()
+
+	limit := big.NewInt(17)
+	n, err := rand.Int(rand.Reader, limit)
+	if err != nil {
+		return err
+	}
+
+	fmt.Fprintln(w, "key bytes:", len(key))
+	fmt.Fprintln(w, "token has 26 or more characters:", len(token) >= 26)
+	fmt.Fprintln(w, "number is below 17:", n.Cmp(limit) < 0)
+	// end::random[]
+	return nil
 }
 
-// end::random[]
+func main() {
+	if err := run(os.Stdout); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
+}

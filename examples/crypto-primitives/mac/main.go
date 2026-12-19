@@ -5,6 +5,8 @@ import (
 	"crypto/rand"
 	"crypto/sha256"
 	"fmt"
+	"io"
+	"os"
 )
 
 // tag::mac[]
@@ -15,20 +17,28 @@ func tag(key, body []byte) []byte {
 }
 
 func valid(key, body, received []byte) bool {
-	return len(received) == sha256.Size &&
-		hmac.Equal(tag(key, body), received)
+	return hmac.Equal(tag(key, body), received)
 }
 
 // end::mac[]
 
-func main() {
+func run(w io.Writer) error {
+	// tag::use[]
 	key := make([]byte, 32)
-	if _, err := rand.Read(key); err != nil {
-		panic(err)
-	}
+	rand.Read(key)
+
 	body := []byte("record:oak")
 	mac := tag(key, body)
-	fmt.Println("valid:", valid(key, body, mac))
-	fmt.Println("changed:", valid(key, []byte("record:elm"), mac))
-	fmt.Println("short:", valid(key, body, mac[:16]))
+	fmt.Fprintln(w, "original:", valid(key, body, mac))
+	fmt.Fprintln(w, "changed body:", valid(key, []byte("record:elm"), mac))
+	fmt.Fprintln(w, "shortened tag:", valid(key, body, mac[:16]))
+	// end::use[]
+	return nil
+}
+
+func main() {
+	if err := run(os.Stdout); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
 }

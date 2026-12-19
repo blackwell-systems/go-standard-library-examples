@@ -1,2 +1,3 @@
-lengths: true
-separate labels for this input: true
+bytes: 32 32
+same key for both labels: false
+same key when derived again: true

@@ -1,2 +1,3 @@
-full read: true
-in range: true
+key bytes: 32
+token has 26 or more characters: true
+number is below 17: true

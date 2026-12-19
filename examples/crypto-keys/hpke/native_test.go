@@ -9,13 +9,11 @@ import (
 	"testing"
 )
 
-// tag::single[]
 func seal(pub hpke.PublicKey, msg []byte) ([]byte, error) {
 	return hpke.Seal(pub, hpke.HKDFSHA256(), hpke.AES128GCM(),
 		[]byte("fixture-purpose"), msg)
 }
 
-// end::single[]
 func TestSingleUse(t *testing.T) {
 	for _, kem := range []hpke.KEM{hpke.DHKEM(ecdh.P256()), hpke.MLKEM768X25519()} {
 		k, e := kem.GenerateKey()

@@ -10,13 +10,11 @@ import (
 	"testing"
 )
 
-// tag::verify[]
 func verify(pub *mldsa.PublicKey, msg, sig []byte) error {
 	opts := &mldsa.Options{Context: "fixture-purpose"}
 	return mldsa.Verify(pub, msg, sig, opts)
 }
 
-// end::verify[]
 func TestParameterSets(t *testing.T) {
 	for _, params := range []mldsa.Parameters{mldsa.MLDSA44(), mldsa.MLDSA65(), mldsa.MLDSA87()} {
 		t.Run(params.String(), func(t *testing.T) {

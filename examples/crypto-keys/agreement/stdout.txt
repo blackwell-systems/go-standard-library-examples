@@ -1,1 +1,1 @@
-matching secret: true
+same key on both sides: true

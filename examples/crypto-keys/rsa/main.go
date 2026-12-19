@@ -6,41 +6,50 @@ import (
 	"crypto/rsa"
 	"crypto/sha256"
 	"fmt"
+	"io"
+	"os"
 )
 
 // tag::pss[]
+var pss = &rsa.PSSOptions{
+	SaltLength: rsa.PSSSaltLengthEqualsHash,
+	Hash:       crypto.SHA256,
+}
+
 func signRecord(key *rsa.PrivateKey, msg []byte) ([]byte, error) {
 	digest := sha256.Sum256(msg)
-	opts := &rsa.PSSOptions{
-		SaltLength: rsa.PSSSaltLengthEqualsHash,
-		Hash:       crypto.SHA256,
-	}
-	return rsa.SignPSS(rand.Reader, key, crypto.SHA256, digest[:], opts)
+	return rsa.SignPSS(rand.Reader, key, crypto.SHA256, digest[:], pss)
+}
+
+func verifyRecord(pub *rsa.PublicKey, msg, sig []byte) error {
+	digest := sha256.Sum256(msg)
+	return rsa.VerifyPSS(pub, crypto.SHA256, digest[:], sig, pss)
 }
 
 // end::pss[]
 
+func run(w io.Writer) error {
+	// tag::pss-use[]
+	key, err := rsa.GenerateKey(rand.Reader, 3072)
+	if err != nil {
+		return err
+	}
+	sig, err := signRecord(key, []byte("record:oak"))
+	if err != nil {
+		return err
+	}
+	fmt.Fprintln(w, "signature bytes:", len(sig))
+	fmt.Fprintln(w, "original:",
+		verifyRecord(&key.PublicKey, []byte("record:oak"), sig))
+	fmt.Fprintln(w, "changed:",
+		verifyRecord(&key.PublicKey, []byte("record:elm"), sig))
+	// end::pss-use[]
+	return nil
+}
+
 func main() {
-	k, e := rsa.GenerateKey(rand.Reader, 2048)
-	if e != nil {
-		panic(e)
+	if err := run(os.Stdout); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
 	}
-	msg := []byte("record")
-	sig, e := signRecord(k, msg)
-	if e != nil {
-		panic(e)
-	}
-	h := sha256.Sum256(msg)
-	opts := &rsa.PSSOptions{SaltLength: rsa.PSSSaltLengthEqualsHash, Hash: crypto.SHA256}
-	fmt.Println("PSS verified:", rsa.VerifyPSS(&k.PublicKey, crypto.SHA256, h[:], sig, opts) == nil)
-	label := []byte("fixture")
-	ct, e := rsa.EncryptOAEP(sha256.New(), rand.Reader, &k.PublicKey, msg, label)
-	if e != nil {
-		panic(e)
-	}
-	p, e := rsa.DecryptOAEP(sha256.New(), nil, k, ct, label)
-	if e != nil {
-		panic(e)
-	}
-	fmt.Println("OAEP opened:", string(p) == string(msg))
 }

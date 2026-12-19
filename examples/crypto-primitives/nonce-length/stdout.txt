@@ -1,0 +1,2 @@
+12 bytes: "oak" <nil>
+8 bytes: "" wrong nonce length

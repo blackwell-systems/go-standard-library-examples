@@ -8,33 +8,17 @@ import (
 	"crypto/rand"
 	"errors"
 	"fmt"
+	"io"
+	"os"
 )
 
 const limit = 4096
 
-// tag::admit[]
-func admit(a cipher.AEAD, packet, metadata []byte) ([]byte, error) {
-	if a.NonceSize() != 0 || a.Overhead() != 28 {
-		return nil, errors.New("unexpected format")
-	}
-	if len(packet) < a.Overhead() ||
-		len(packet) > limit+a.Overhead() || len(metadata) > limit {
-		return nil, errors.New("size")
-	}
-	plain, err := a.Open(nil, nil, packet, metadata)
-	if err != nil {
-		return nil, err
-	}
-	return plain, nil
-}
-
-// end::admit[]
-
+// tag::new[]
+// newAEAD returns AES-256-GCM with a new random key.
 func newAEAD() (cipher.AEAD, error) {
 	key := make([]byte, 32)
-	if _, err := rand.Read(key); err != nil {
-		return nil, err
-	}
+	rand.Read(key)
 	block, err := aes.NewCipher(key)
 	if err != nil {
 		return nil, err
@@ -42,17 +26,45 @@ func newAEAD() (cipher.AEAD, error) {
 	return cipher.NewGCMWithRandomNonce(block)
 }
 
-func main() {
+// end::new[]
+
+// tag::admit[]
+// admit opens a packet of at most limit plaintext bytes.
+func admit(a cipher.AEAD, packet, metadata []byte) ([]byte, error) {
+	if len(packet) < a.Overhead() ||
+		len(packet) > limit+a.Overhead() || len(metadata) > limit {
+		return nil, errors.New("unacceptable size")
+	}
+	return a.Open(nil, nil, packet, metadata)
+}
+
+// end::admit[]
+
+func run(w io.Writer) error {
+	// tag::use[]
 	a, err := newAEAD()
 	if err != nil {
-		panic(err)
+		return err
 	}
 	metadata := []byte("record:v1")
 	packet := a.Seal(nil, nil, []byte("oak"), metadata)
+	fmt.Fprintln(w, "packet bytes:", len(packet))
+
 	plain, err := admit(a, packet, metadata)
-	fmt.Println("accepted:", err == nil && string(plain) == "oak")
-	_, err = admit(a, packet, []byte("record:v2"))
-	fmt.Println("wrong metadata rejected:", err != nil)
-	_, err = admit(a, packet, metadata)
-	fmt.Println("replay also authenticates:", err == nil)
+	fmt.Fprintf(w, "original: %q %v\n", plain, err)
+
+	plain, err = admit(a, packet, []byte("record:v2"))
+	fmt.Fprintf(w, "other metadata: %q %v\n", plain, err)
+
+	plain, err = admit(a, packet, metadata)
+	fmt.Fprintf(w, "second time: %q %v\n", plain, err)
+	// end::use[]
+	return nil
+}
+
+func main() {
+	if err := run(os.Stdout); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
 }

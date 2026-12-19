@@ -1,0 +1,4 @@
+accepted: 2 error: short write
+lengths match: true
+first two bytes: "ab"
+rest intact: false

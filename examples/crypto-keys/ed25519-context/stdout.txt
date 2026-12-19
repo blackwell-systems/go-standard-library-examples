@@ -1,0 +1,5 @@
+same context: <nil>
+other context: ed25519: invalid signature
+plain Verify: false
+prehash: <nil>
+not a digest: ed25519: bad Ed25519ph message hash length: 10

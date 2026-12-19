@@ -1,0 +1,5 @@
+module: latest
+enabled: true
+enforced: true
+NewGCM available: false
+NewGCMWithRandomNonce available: true

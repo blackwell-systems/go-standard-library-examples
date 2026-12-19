@@ -4,19 +4,28 @@ import (
 	"crypto/ed25519"
 	"crypto/rand"
 	"fmt"
+	"io"
+	"os"
 )
 
-// tag::sign[]
-func main() {
+func run(w io.Writer) error {
+	// tag::sign[]
 	pub, priv, err := ed25519.GenerateKey(rand.Reader)
 	if err != nil {
-		panic(err)
+		return err
 	}
 	message := []byte("record:oak")
 	sig := ed25519.Sign(priv, message)
-	fmt.Println("valid:", ed25519.Verify(pub, message, sig))
+	fmt.Fprintln(w, "original:", ed25519.Verify(pub, message, sig))
 	changed := []byte("record:elm")
-	fmt.Println("changed:", ed25519.Verify(pub, changed, sig))
+	fmt.Fprintln(w, "changed:", ed25519.Verify(pub, changed, sig))
+	// end::sign[]
+	return nil
 }
 
-// end::sign[]
+func main() {
+	if err := run(os.Stdout); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
+}

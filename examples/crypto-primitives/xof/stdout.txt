@@ -1,2 +1,5 @@
-same output: true
-reset restores output: true
+read  5881092dd818bf5cf8a3ddb793fbcba7
+read  4097d5c526a6d35f97b83351940f2cc8
+whole 5881092dd818bf5cf8a3ddb793fbcba74097d5c526a6d35f97b83351940f2cc8
+reset 5881092dd818bf5cf8a3ddb793fbcba7
+label 10ef17479e8fd0f4c78cf91c2a12d5c8

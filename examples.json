@@ -2869,6 +2869,133 @@
     ]
   },
   {
+    "id": "crypto-primitives-ctr-repeat",
+    "action": "run",
+    "args": [
+      "./examples/crypto-primitives/ctr-repeat"
+    ],
+    "stdout": "examples/crypto-primitives/ctr-repeat/stdout.txt"
+  },
+  {
+    "id": "crypto-primitives-fips-mode",
+    "action": "run",
+    "args": [
+      "./examples/crypto-primitives/fips-mode"
+    ],
+    "stdout": "examples/crypto-primitives/fips-mode/stdout.txt"
+  },
+  {
+    "id": "crypto-primitives-fips-mode-startup",
+    "action": "test",
+    "args": [
+      "./examples/crypto-primitives/fips-mode"
+    ]
+  },
+  {
+    "id": "crypto-primitives-nonce-length",
+    "action": "run",
+    "args": [
+      "./examples/crypto-primitives/nonce-length"
+    ],
+    "stdout": "examples/crypto-primitives/nonce-length/stdout.txt"
+  },
+  {
+    "id": "crypto-primitives-opaque-signer",
+    "action": "run",
+    "args": [
+      "./examples/crypto-primitives/opaque-signer"
+    ],
+    "stdout": "examples/crypto-primitives/opaque-signer/stdout.txt"
+  },
+  {
+    "id": "crypto-primitives-stream-short-write",
+    "action": "run",
+    "args": [
+      "./examples/crypto-primitives/stream-short-write"
+    ],
+    "stdout": "examples/crypto-primitives/stream-short-write/stdout.txt"
+  },
+  {
+    "id": "crypto-keys-agreement-errors",
+    "action": "run",
+    "args": [
+      "./examples/crypto-keys/agreement-errors"
+    ],
+    "stdout": "examples/crypto-keys/agreement-errors/stdout.txt"
+  },
+  {
+    "id": "crypto-keys-ecdsa-message",
+    "action": "run",
+    "args": [
+      "./examples/crypto-keys/ecdsa-message"
+    ],
+    "stdout": "examples/crypto-keys/ecdsa-message/stdout.txt"
+  },
+  {
+    "id": "crypto-keys-ed25519-context",
+    "action": "run",
+    "args": [
+      "./examples/crypto-keys/ed25519-context"
+    ],
+    "stdout": "examples/crypto-keys/ed25519-context/stdout.txt"
+  },
+  {
+    "id": "crypto-keys-hpke-context",
+    "action": "run",
+    "args": [
+      "./examples/crypto-keys/hpke-context"
+    ],
+    "stdout": "examples/crypto-keys/hpke-context/stdout.txt"
+  },
+  {
+    "id": "crypto-keys-hpke-message",
+    "action": "run",
+    "args": [
+      "./examples/crypto-keys/hpke-message"
+    ],
+    "stdout": "examples/crypto-keys/hpke-message/stdout.txt"
+  },
+  {
+    "id": "crypto-keys-hpke-mismatch",
+    "action": "run",
+    "args": [
+      "./examples/crypto-keys/hpke-mismatch"
+    ],
+    "stdout": "examples/crypto-keys/hpke-mismatch/stdout.txt"
+  },
+  {
+    "id": "crypto-keys-mldsa-context",
+    "action": "run",
+    "args": [
+      "./examples/crypto-keys/mldsa-context"
+    ],
+    "stdout": "examples/crypto-keys/mldsa-context/stdout.txt"
+  },
+  {
+    "id": "crypto-keys-mlkem-exchange",
+    "action": "run",
+    "args": [
+      "./examples/crypto-keys/mlkem-exchange"
+    ],
+    "stdout": "examples/crypto-keys/mlkem-exchange/stdout.txt"
+  },
+  {
+    "id": "crypto-keys-password-key",
+    "action": "run",
+    "args": [
+      "./examples/crypto-keys/password-key"
+    ],
+    "stdout": "examples/crypto-keys/password-key/stdout.txt"
+  },
+  {
+    "id": "crypto-keys-rsa-oaep",
+    "action": "run",
+    "args": [
+      "./examples/crypto-keys/rsa-oaep"
+    ],
+    "stdout": "examples/crypto-keys/rsa-oaep/stdout.txt"
+  },
+  {
     "id": "certificates-mtls",
     "action": "test",
     "args": [

@@ -1,3 +1,5 @@
-complete accepted: true
-oversize rejected: true
-wrong tag rejected: true
+complete: "record" <nil>
+again: "record" <nil>
+changed: "" authentication failed
+too long: "" message too large
+broken: "" connection lost

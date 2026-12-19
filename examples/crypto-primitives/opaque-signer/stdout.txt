@@ -1,0 +1,5 @@
+Sign received 32 bytes
+valid: true
+SignMessage received 10 bytes
+valid: true
+crypto: requested hash function unavailable: BLAKE2b-256
