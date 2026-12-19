@@ -8,9 +8,10 @@ import (
 	"os"
 )
 
-// sparseArchive constructs a tiny old-GNU sparse fixture. It is not a
-// general sparse writer: archive/tar has no public sparse-map writer API.
-func sparseArchive() ([]byte, error) {
+// sparseArchive returns an archive in the old GNU sparse format whose first
+// entry has the given logical size. The package cannot write sparse entries,
+// so the function changes the header of an ordinary entry.
+func sparseArchive(size int64) ([]byte, error) {
 	var b bytes.Buffer
 	w := tar.NewWriter(&b)
 	for _, e := range []struct{ name, body string }{{"sparse", "ABC"}, {"next", "end"}} {
@@ -30,7 +31,7 @@ func sparseArchive() ([]byte, error) {
 	for i, n := range []int{2, 2, 7, 1} {
 		copy(p[386+12*i:], fmt.Sprintf("%011o\x00", n))
 	}
-	copy(p[483:], "00000000011\x00") // logical size: octal 11
+	copy(p[483:], fmt.Sprintf("%011o\x00", size))
 	checksum(p[:512])
 	return p, nil
 }
@@ -45,30 +46,36 @@ func checksum(h []byte) {
 }
 
 // tag::logical[]
-func inspect(out io.Writer, archive []byte) error {
+func inspect(out io.Writer, archive []byte, limit int64) error {
 	r := tar.NewReader(bytes.NewReader(archive))
 	h, err := r.Next()
 	if err != nil {
 		return err
 	}
-	// This is a known tiny fixture, not an untrusted size policy.
-	p, err := io.ReadAll(r)
+	p, err := io.ReadAll(io.LimitReader(r, limit))
 	if err != nil {
 		return err
 	}
-	_, err = fmt.Fprintf(out, "%s logical=%d bytes=%x\n",
-		h.Name, h.Size, p)
+	_, err = fmt.Fprintf(out, "archive=%d size=%d body=%x\n",
+		len(archive), h.Size, p)
 	return err
 }
 
 // end::logical[]
 
 func run(out io.Writer) error {
-	p, err := sparseArchive()
-	if err != nil {
-		return err
+	// tag::logical-use[]
+	for _, size := range []int64{9, 8589934591} {
+		p, err := sparseArchive(size)
+		if err != nil {
+			return err
+		}
+		if err := inspect(out, p, 12); err != nil {
+			return err
+		}
 	}
-	return inspect(out, p)
+	// end::logical-use[]
+	return nil
 }
 
 func main() {

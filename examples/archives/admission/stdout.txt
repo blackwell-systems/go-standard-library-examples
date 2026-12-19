@@ -1,1 +1,7 @@
-admitted=2 dir/oak=oak
+directory and file: 2 nodes, err=<nil>
+no parent entry: 0 nodes, err=entry conflict
+parent path: 0 nodes, err=name outside policy
+link: 0 nodes, err=entry kind outside policy
+same name twice: 0 nodes, err=entry conflict
+nine bytes: 0 nodes, err=archive budget exceeded
+ZIP with a damaged second entry: 0 nodes, err=zip: checksum error

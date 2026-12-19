@@ -43,43 +43,40 @@ func source() fstest.MapFS {
 	return fstest.MapFS{"dir": {Mode: fs.ModeDir | 0700}, "dir/report": {Data: []byte("oak"), Mode: 0600}}
 }
 
-func run(out io.Writer) error {
-	var b bytes.Buffer
-	if err := writeTAR(&b, source()); err != nil {
-		return err
-	}
-	r := tar.NewReader(&b)
+func listTAR(out io.Writer, r *tar.Reader) error {
 	for {
 		h, err := r.Next()
 		if err == io.EOF {
-			break
+			return nil
 		}
 		if err != nil {
 			return err
 		}
-		if h.Typeflag == tar.TypeDir {
-			continue
-		}
-		if _, err := fmt.Fprintln(out, "tar", h.Name); err != nil {
-			return err
+		fmt.Fprintln(out, h.FileInfo().Mode(), h.Name)
+		if h.Typeflag == tar.TypeSymlink {
+			fmt.Fprintln(out, "  target:", h.Linkname)
 		}
 	}
-	b.Reset()
-	if err := writeZIP(&b, source()); err != nil {
+}
+
+func run(out io.Writer) error {
+	// tag::acquire-use[]
+	tree := fstest.MapFS{
+		"dir/report": {Data: []byte("oak"), Mode: 0600},
+		"empty":      {Mode: fs.ModeDir | 0700},
+		"latest": {
+			Data: []byte("dir/report"), Mode: fs.ModeSymlink | 0777,
+		},
+	}
+	var b bytes.Buffer
+	if err := writeTAR(&b, tree); err != nil {
 		return err
 	}
-	z, err := zip.NewReader(bytes.NewReader(b.Bytes()), int64(b.Len()))
-	if err != nil {
+	if err := listTAR(out, tar.NewReader(&b)); err != nil {
 		return err
 	}
-	for _, f := range z.File {
-		if f.Mode().IsDir() {
-			continue
-		}
-		if _, err := fmt.Fprintln(out, "zip", f.Name); err != nil {
-			return err
-		}
-	}
+	fmt.Fprintln(out, "ZIP:", writeZIP(io.Discard, tree))
+	// end::acquire-use[]
 	return nil
 }
 

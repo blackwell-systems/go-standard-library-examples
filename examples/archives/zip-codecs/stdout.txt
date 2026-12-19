@@ -1,1 +1,2 @@
-report method=65000 mode=0600 body=oak
+method 65000: zip: unsupported compression algorithm
+after registration: oak err=<nil>

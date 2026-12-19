@@ -1,2 +1,4 @@
-record bytes=13 runes=12
-name=a/β format=PAX
+<unknown>: stored as USTAR, seconds 06.000, access time false
+PAX: stored as PAX, seconds 05.700, access time true
+GNU: stored as GNU, seconds 05.000, access time true
+"13 path=a/β\n": 13 bytes, 12 runes, name a/β

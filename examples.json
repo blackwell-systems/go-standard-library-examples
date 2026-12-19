@@ -2536,6 +2536,46 @@
     "stdout": "examples/archives/rooted/stdout.txt"
   },
   {
+    "id": "archives-tar-endings",
+    "action": "run",
+    "args": [
+      "./examples/archives/tar-endings"
+    ],
+    "stdout": "examples/archives/tar-endings/stdout.txt"
+  },
+  {
+    "id": "archives-tar-bodies",
+    "action": "run",
+    "args": [
+      "./examples/archives/tar-bodies"
+    ],
+    "stdout": "examples/archives/tar-bodies/stdout.txt"
+  },
+  {
+    "id": "archives-zip-integrity",
+    "action": "run",
+    "args": [
+      "./examples/archives/zip-integrity"
+    ],
+    "stdout": "examples/archives/zip-integrity/stdout.txt"
+  },
+  {
+    "id": "archives-zip-view",
+    "action": "run",
+    "args": [
+      "./examples/archives/zip-view"
+    ],
+    "stdout": "examples/archives/zip-view/stdout.txt"
+  },
+  {
+    "id": "archives-zip64",
+    "action": "run",
+    "args": [
+      "./examples/archives/zip64"
+    ],
+    "stdout": "examples/archives/zip64/stdout.txt"
+  },
+  {
     "id": "cli-process-flag-parse",
     "action": "run",
     "args": [

@@ -1,0 +1,10 @@
+File[0]: ../../key
+File[1]: docs/plan
+File[2]: docs/plan
+File[3]: readme
+./
+docs/
+docs: docs/plan: duplicate entries in zip file
+key: "0" err=<nil>
+readme: "3" err=<nil>
+ReadFile docs/plan: "1" err=<nil>

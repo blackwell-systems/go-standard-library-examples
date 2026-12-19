@@ -1,0 +1,4 @@
+close without reading: <nil>
+read to the end: "yak" err=zip: checksum error
+raw copy: <nil>
+read the copy: "yak" err=zip: checksum error

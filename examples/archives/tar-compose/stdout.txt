@@ -1,2 +1,5 @@
-report=oak
-TAR EOF; gzip completion checked
+as written: "oak" err=<nil>
+zero blocks added: "oak" err=<nil>
+text added: "oak" err=data after the end of the archive
+damaged checksum: "oak" err=gzip: invalid checksum
+a megabyte of zeros added: "oak" err=stream exceeds its limit

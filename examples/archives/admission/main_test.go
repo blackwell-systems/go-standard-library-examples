@@ -76,7 +76,7 @@ func TestAdmission(t *testing.T) {
 }
 
 func TestNames(t *testing.T) {
-	for _, name := range []string{"", ".", "../oak", "/oak", "dir//oak", "dir/./oak", "dir/../oak", `dir\oak`, "Oak", "oak.", "oak/", "café"} {
+	for _, name := range []string{"", ".", "../oak", "/oak", "dir//oak", "dir/./oak", "dir/../oak", `dir\oak`, "Oak", "oak.", ".oak", "dir/..", "oak/", "café"} {
 		if _, err := logicalName(name, false); !errors.Is(err, errName) {
 			t.Fatal(name, err)
 		}

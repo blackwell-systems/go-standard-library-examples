@@ -10,7 +10,7 @@ import (
 
 func fixture(t *testing.T) []byte {
 	t.Helper()
-	p, err := sparseArchive()
+	p, err := sparseArchive(9)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -89,5 +89,54 @@ func TestGlobalPAX(t *testing.T) {
 	h, err = r.Next()
 	if err != nil || h.Name != "next" || h.PAXRecords["comment"] != "" {
 		t.Fatal(h, err)
+	}
+}
+
+// A sparse entry in the PAX format keeps the type of a regular file.
+func TestPAXSparseType(t *testing.T) {
+	var b bytes.Buffer
+	w := tar.NewWriter(&b)
+	if err := w.WriteHeader(&tar.Header{Name: "a", Typeflag: tar.TypeReg, Size: 3, PAXRecords: map[string]string{
+		"XNU.sparse.numblocks": "2", "XNU.sparse.map": "2,2,7,1", "XNU.sparse.size": "9",
+	}}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := io.WriteString(w, "ABC"); err != nil {
+		t.Fatal(err)
+	}
+	if err := w.Close(); err != nil {
+		t.Fatal(err)
+	}
+	p := bytes.ReplaceAll(b.Bytes(), []byte("XNU.sparse"), []byte("GNU.sparse"))
+	r := tar.NewReader(bytes.NewReader(p))
+	h, err := r.Next()
+	if err != nil || h.Typeflag != tar.TypeReg || h.Size != 9 {
+		t.Fatal(h, err)
+	}
+	body, err := io.ReadAll(r)
+	if err != nil || !bytes.Equal(body, []byte{0, 0, 'A', 'B', 0, 0, 0, 'C', 0}) {
+		t.Fatal(body, err)
+	}
+}
+
+// The writer accepts the sparse type but has no sparse map to write.
+func TestSparseTypeWritten(t *testing.T) {
+	var b bytes.Buffer
+	w := tar.NewWriter(&b)
+	if err := w.WriteHeader(&tar.Header{Name: "a", Typeflag: tar.TypeGNUSparse, Size: 3}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := io.WriteString(w, "ABC"); err != nil {
+		t.Fatal(err)
+	}
+	if err := w.Close(); err != nil {
+		t.Fatal(err)
+	}
+	r := tar.NewReader(&b)
+	if _, err := r.Next(); err == nil {
+		_, err = io.ReadAll(r)
+		if err == nil {
+			t.Fatal("entry is readable")
+		}
 	}
 }

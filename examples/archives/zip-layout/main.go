@@ -31,7 +31,6 @@ func stored(dst io.Writer, body []byte) error {
 
 // end::stored[]
 
-// tag::read[]
 func readEntry(f *zip.File) ([]byte, error) {
 	r, err := f.Open()
 	if err != nil {
@@ -40,8 +39,6 @@ func readEntry(f *zip.File) ([]byte, error) {
 	p, readErr := io.ReadAll(r)
 	return p, errors.Join(readErr, r.Close())
 }
-
-// end::read[]
 
 func run(out io.Writer) error {
 	var b bytes.Buffer

@@ -10,7 +10,7 @@ import (
 	"os"
 )
 
-// Private fixture convention, not a standardized ZIP method.
+// privateMethod has no standardized meaning.
 const privateMethod uint16 = 65000
 
 // tag::codec[]
@@ -40,18 +40,14 @@ func encode(dst io.Writer, method uint16) error {
 	return errors.Join(err, w.Close())
 }
 
-// tag::entry[]
 func readEntry(f *zip.File) ([]byte, error) {
 	r, err := f.Open()
 	if err != nil {
 		return nil, err
 	}
-	// Only for this known tiny fixture.
 	body, err := io.ReadAll(r)
 	return body, errors.Join(err, r.Close())
 }
-
-// end::entry[]
 
 func run(out io.Writer) error {
 	var b bytes.Buffer
@@ -62,14 +58,13 @@ func run(out io.Writer) error {
 	if err != nil {
 		return err
 	}
-	registerReader(r)
 	f := r.File[0]
+	_, err = f.Open()
+	fmt.Fprintf(out, "method %d: %v\n", f.Method, err)
+	registerReader(r)
 	body, err := readEntry(f)
-	if err != nil {
-		return err
-	}
-	_, err = fmt.Fprintf(out, "%s method=%d mode=%04o body=%s\n", f.Name, f.Method, f.Mode().Perm(), body)
-	return err
+	fmt.Fprintf(out, "after registration: %s err=%v\n", body, err)
+	return nil
 }
 
 func main() {

@@ -6,95 +6,82 @@ import (
 	"compress/gzip"
 	"errors"
 	"io"
+	"strings"
 	"testing"
 )
 
-func member(t *testing.T, tail string) []byte {
+func pack(t *testing.T, extra string) []byte {
 	t.Helper()
-	var b bytes.Buffer
-	g := gzip.NewWriter(&b)
-	w := tar.NewWriter(g)
-	if err := w.WriteHeader(&tar.Header{Name: "report", Size: 3, Mode: 0600}); err != nil {
-		t.Fatal(err)
-	}
-	if _, err := io.WriteString(w, "oak"); err != nil {
-		t.Fatal(err)
-	}
-	if err := w.Close(); err != nil {
-		t.Fatal(err)
-	}
-	if _, err := io.WriteString(g, tail); err != nil {
-		t.Fatal(err)
-	}
-	if err := g.Close(); err != nil {
-		t.Fatal(err)
-	}
-	return b.Bytes()
-}
-
-func atTarEOF(t *testing.T, p []byte) *gzip.Reader {
-	t.Helper()
-	g, err := gzip.NewReader(bytes.NewReader(p))
-	if err != nil {
-		t.Fatal(err)
-	}
-	t.Cleanup(func() { _ = g.Close() })
-	r := tar.NewReader(g)
-	h, err := r.Next()
-	if err != nil || h.Name != "report" {
-		t.Fatal(h, err)
-	}
-	body, err := io.ReadAll(r)
-	if err != nil || string(body) != "oak" {
-		t.Fatal(string(body), err)
-	}
-	if _, err := r.Next(); err != io.EOF {
-		t.Fatal(err)
-	}
-	return g
-}
-
-func TestComplete(t *testing.T) {
 	var b bytes.Buffer
 	if err := compose(&b, "oak"); err != nil {
 		t.Fatal(err)
 	}
-	if err := finish(atTarEOF(t, b.Bytes()), 0); err != nil {
+	g, err := gzip.NewReader(&b)
+	if err != nil {
 		t.Fatal(err)
 	}
-}
-
-func TestIndependentCompletion(t *testing.T) {
-	for _, corrupt := range []bool{false, true} {
-		p := member(t, "tail")
-		if corrupt {
-			p[len(p)-8] ^= 1
-		}
-		g := atTarEOF(t, p)
-		body, err := io.ReadAll(g)
-		if string(body) != "tail" || errors.Is(err, gzip.ErrChecksum) != corrupt || (!corrupt && err != nil) {
-			t.Fatal(string(body), err)
-		}
-		if err := g.Close(); err != nil {
-			t.Fatal(err)
-		}
+	p, err := io.ReadAll(g)
+	if err != nil {
+		t.Fatal(err)
 	}
+	if len(p) != 2048 {
+		t.Fatal(len(p))
+	}
+	p, err = repack(p, []byte(extra))
+	if err != nil {
+		t.Fatal(err)
+	}
+	return p
 }
 
-func TestTrailingPolicy(t *testing.T) {
+func TestLimitBoundary(t *testing.T) {
+	zeros := strings.Repeat("\x00", 10)
 	for _, tc := range []struct {
-		cap  int64
-		want error
-	}{{3, errTrailingLimit}, {4, errTrailingData}, {5, errTrailingData}} {
-		err := finish(atTarEOF(t, member(t, "tail")), tc.cap)
+		extra string
+		limit int64
+		want  error
+	}{
+		{"", 2048, nil}, {"", 2047, errTooLong}, {"", 600, errTooLong}, {"", 0, errTooLong},
+		{zeros, 2058, nil}, {zeros, 2057, errTooLong},
+		{"\x00\x00x", 4096, errTrailing},
+	} {
+		_, err := report(bytes.NewReader(pack(t, tc.extra)), tc.limit)
 		if !errors.Is(err, tc.want) {
-			t.Fatal(tc.cap, err)
+			t.Fatalf("%q %d: %v", tc.extra, tc.limit, err)
 		}
 	}
-	p := member(t, "tail")
+}
+
+// TAR traversal alone does not reach the checksum of the gzip member.
+func TestIndependentCompletion(t *testing.T) {
+	p := pack(t, "tail")
 	p[len(p)-8] ^= 1
-	if err := finish(atTarEOF(t, p), 4); !errors.Is(err, gzip.ErrChecksum) || !errors.Is(err, errTrailingData) {
+	g, err := gzip.NewReader(bytes.NewReader(p))
+	if err != nil {
 		t.Fatal(err)
+	}
+	r := tar.NewReader(g)
+	if _, err := r.Next(); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := r.Next(); err != io.EOF {
+		t.Fatal(err)
+	}
+	body, err := io.ReadAll(g)
+	if string(body) != "tail" || !errors.Is(err, gzip.ErrChecksum) {
+		t.Fatal(string(body), err)
+	}
+	if err := g.Close(); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestTruncatedMember(t *testing.T) {
+	p := pack(t, "")
+	for n := range p {
+		if _, err := report(bytes.NewReader(p[:n]), 4096); err == nil {
+			t.Fatal("accepted prefix", n)
+		}
 	}
 }
 
@@ -108,15 +95,22 @@ func TestSinkError(t *testing.T) {
 	}
 }
 
-func TestInvalidAllowance(t *testing.T) {
-	for _, cap := range []int64{-1, int64(^uint64(0) >> 1)} {
-		g := atTarEOF(t, member(t, "tail"))
-		if err := finish(g, cap); !errors.Is(err, errAllowance) {
+// The gzip reader joins the members of a stream.
+func TestSecondMember(t *testing.T) {
+	for content, want := range map[string]error{"": nil, "\x00\x00": nil, "more": errTrailing} {
+		var b bytes.Buffer
+		if err := compose(&b, "oak"); err != nil {
 			t.Fatal(err)
 		}
-		p, err := io.ReadAll(g)
-		if err != nil || string(p) != "tail" {
-			t.Fatal(string(p), err)
+		g := gzip.NewWriter(&b)
+		if _, err := io.WriteString(g, content); err != nil {
+			t.Fatal(err)
+		}
+		if err := g.Close(); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := report(&b, 4096); !errors.Is(err, want) {
+			t.Fatalf("%q: %v", content, err)
 		}
 	}
 }

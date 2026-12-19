@@ -1,1 +1,2 @@
-prefix=prefix data-offset=39
+SetOffset(6): record at 6, data at 39
+SetOffset(0): record at 0, data at 39

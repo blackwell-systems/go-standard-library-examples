@@ -1,1 +1,18 @@
-staged dir/oak=oak
+TAR file: err=<nil>
+  drwx------ docs/
+  -rw------- docs/Plan.txt 5 bytes
+ZIP setuid: err=<nil>
+  drwx------ bin/
+  -rw------- bin/tool 5 bytes
+parent path: err="../key": name not allowed
+absolute path: err="/etc/hosts": name not allowed
+symbolic link: err="docs": kind of entry not allowed
+hard link: err="key": kind of entry not allowed
+named pipe: err="pipe": kind of entry not allowed
+same name: err="a": name conflicts with an earlier entry
+case only: err="docs/b": name conflicts with an earlier entry
+false size: err="big": unexpected EOF
+ZIP expansion: err="big": limit exceeded
+ZIP parent path: err="../../key": name not allowed
+ZIP link: err="docs": kind of entry not allowed
+directories left behind: 0

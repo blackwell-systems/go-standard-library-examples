@@ -1,2 +1,6 @@
-tar dir/report
-zip dir/report
+dr-xr-xr-x dir/
+-rw------- dir/report
+drwx------ empty/
+Lrwxrwxrwx latest
+  target: dir/report
+ZIP: zip: cannot add non-regular file

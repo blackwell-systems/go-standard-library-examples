@@ -1,0 +1,8 @@
+first 2560 bytes: body=513 err=<nil>
+first 2048 bytes: body=513 err=<nil>
+first 1025 bytes: body=513 err=<nil>
+first 1024 bytes: body=512 err=unexpected EOF
+first 100 bytes: body=0 err=unexpected EOF
+first 0 bytes: body=0 err=<nil>
+archive twice: body=513 err=<nil>
+damaged end: body=513 err=archive/tar: invalid tar header

@@ -1,0 +1,8 @@
+four bytes: archive/tar: write too long
+one byte: <nil>
+next entry: archive/tar: missed writing 2 bytes
+two more bytes: <nil>
+one byte: <nil>
+close: archive/tar: missed writing 2 bytes
+close again: <nil>
+next entry: archive/tar: write after close
