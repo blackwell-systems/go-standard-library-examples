@@ -37,7 +37,6 @@ func TestJarScopeAndDeletion(t *testing.T) {
 		t.Fatal(err)
 	}
 	origin := fixtureURL(t, "https://api.example.test/records/create")
-	// tag::jar-scope[]
 	jar.SetCookies(origin, []*http.Cookie{
 		{Name: "host", Value: "fixture", Path: "/"},
 		{Name: "domain", Value: "fixture",
@@ -49,7 +48,6 @@ func TestJarScopeAndDeletion(t *testing.T) {
 		{Name: "public", Value: "fixture",
 			Domain: "test", Path: "/"},
 	})
-	// end::jar-scope[]
 	for _, tc := range []struct{ raw, want string }{
 		{"https://api.example.test/records/a", "secure,host,domain"},
 		{"http://api.example.test/records/a", "host,domain"},

@@ -1,3 +1,8 @@
-200 oak/leaf
-200 latest record
-405 allow=GET, HEAD
+GET  /records/oak%2Fleaf    200 "oak/leaf"
+GET  /records/latest        200 "latest record"
+GET  /records/oak/leaf      404
+POST /records/oak           405 Allow: GET, HEAD
+POST /archive/2026/oak      200 "2026/oak"
+POST /archive?dry=1         307 Location: /archive/?dry=1
+GET  /a/../records/latest   307 Location: /records/latest
+POST /records/oak           200 "front page"

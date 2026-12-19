@@ -1,0 +1,5 @@
+/               Dir: 200  public: 200
+/notes/oak.txt  Dir: 200  public: 200
+/notes/         Dir: 200  public: 404
+/.htpasswd      Dir: 200  public: 404
+/link.txt       Dir: 200  public: 404

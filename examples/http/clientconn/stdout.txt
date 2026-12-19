@@ -1,0 +1,5 @@
+new       available=1 in flight=0
+reserved  available=0 in flight=1
+second reservation: connection is unavailable
+response  available=0 in flight=1
+idle      available=1 in flight=0

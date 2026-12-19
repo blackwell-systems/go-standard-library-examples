@@ -13,12 +13,9 @@ import (
 type opaque struct{ http.ResponseWriter }
 type transparent struct{ http.ResponseWriter }
 
-// tag::unwrap[]
 func (w transparent) Unwrap() http.ResponseWriter {
 	return w.ResponseWriter
 }
-
-// end::unwrap[]
 
 func TestControllerCapabilityDelegation(t *testing.T) {
 	recorder := httptest.NewRecorder()

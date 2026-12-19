@@ -1,0 +1,6 @@
+err=<nil>
+  Form=["oak" "elm" "query"] PostForm=["oak" "elm"] unread=0
+err=<nil>
+  Form=["query"] PostForm=[] unread=14
+err=invalid URL escape "%zz"
+  Form=["oak"] PostForm=["oak"] unread=0

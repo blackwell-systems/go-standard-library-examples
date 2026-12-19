@@ -29,7 +29,6 @@ func TestReuseAndCloseIdle(t *testing.T) {
 	s := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { fmt.Fprint(w, "record") }))
 	defer s.Close()
 	c := clientFor(t, 1)
-	// tag::reuse[]
 	fetch := func() (bool, error) {
 		var reused atomic.Bool
 		req, err := http.NewRequest("GET", s.URL, nil)
@@ -53,7 +52,6 @@ func TestReuseAndCloseIdle(t *testing.T) {
 		}
 		return reused.Load(), err
 	}
-	// end::reuse[]
 	for i, want := range []bool{false, true, false} {
 		if i == 2 {
 			c.CloseIdleConnections()

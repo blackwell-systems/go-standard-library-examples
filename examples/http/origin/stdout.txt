@@ -1,0 +1,7 @@
+POST same-origin https://app.example.com   204
+POST cross-site  https://evil.example.net  403
+POST same-site   https://blog.example.com  403
+POST same-site   https://admin.example.com 204
+POST             https://evil.example.net  403
+POST                                       204
+GET  cross-site  https://evil.example.net  204

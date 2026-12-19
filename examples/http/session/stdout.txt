@@ -1,0 +1,6 @@
+__Host-session=k7Q; Path=/; Max-Age=3600; HttpOnly; Secure; SameSite=Lax
+"note=oakleaf" http: invalid byte ';' in Cookie.Value
+"" http: invalid Cookie.Name
+"k7Q" true 2 cookies, ParseCookie: <nil>
+"" false 2 cookies, ParseCookie: <nil>
+"k7Q" true 1 cookies, ParseCookie: http: invalid cookie name

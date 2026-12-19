@@ -17,9 +17,7 @@ func TestDumpBodyOwnership(t *testing.T) {
 	req.Header.Set("Authorization", "synthetic-credential")
 	copyReq := req.Clone(req.Context())
 	copyReq.Header.Del("Authorization")
-	// tag::safe-diagnostic[]
 	dump, err := httputil.DumpRequestOut(copyReq, false)
-	// end::safe-diagnostic[]
 	if err != nil || bytes.Contains(dump, []byte("synthetic-credential")) || bytes.Contains(dump, []byte("oak")) {
 		t.Fatal("metadata-only diagnostic", err)
 	}

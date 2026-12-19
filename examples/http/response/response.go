@@ -1,4 +1,4 @@
-package response
+package main
 
 import (
 	"bytes"
@@ -11,8 +11,7 @@ import (
 
 var ErrLimit = errors.New("response exceeds byte limit")
 
-// bounded reads to EOF, or detects at least one excess byte.
-// The caller supplies a small trusted limit (0 <= max < MaxInt64).
+// tag::bounded[]
 func bounded(r io.Reader, max int64) ([]byte, error) {
 	b, err := io.ReadAll(io.LimitReader(r, max+1))
 	if err != nil {
@@ -23,6 +22,8 @@ func bounded(r io.Reader, max int64) ([]byte, error) {
 	}
 	return b, nil
 }
+
+// end::bounded[]
 
 // tag::admit-response[]
 func Admit(resp *http.Response, wire, plain int64) ([]byte, error) {

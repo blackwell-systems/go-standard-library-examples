@@ -1,0 +1,13 @@
+POST /records?tag=tree HTTP/1.1
+Host: example.com
+User-Agent: catalog/1.0
+Transfer-Encoding: chunked
+
+3
+oak
+0
+
+POST http://example.com/records?tag=tree HTTP/1.1
+
+HEAD: length=3 read=0 err=<nil>
+GET: length=3 read=0 err=unexpected EOF

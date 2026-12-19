@@ -1,0 +1,7 @@
+after Clone: original
+after WithContext: shallow
+clone read "o", original read "ak"
+GetBody read "oak"
+*strings.Reader: length=3 GetBody=true NoBody=false
+*io.multiReader: length=0 GetBody=false NoBody=false
+*strings.Reader: length=0 GetBody=true NoBody=true

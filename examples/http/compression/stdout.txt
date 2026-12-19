@@ -1,0 +1,3 @@
+uncompressed=true encoding="" text=true
+uncompressed=false encoding="gzip" text=false
+uncompressed=false encoding="" text=true

@@ -1,0 +1,2 @@
+logPanics: 200 "oak", error unexpected EOF
+swallowPanics: 200 "oak", error <nil>

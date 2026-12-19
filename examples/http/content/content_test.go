@@ -31,11 +31,9 @@ func TestConditionalAndRange(t *testing.T) {
 				req.Header.Set(tc.key, tc.value)
 			}
 			w := httptest.NewRecorder()
-			// tag::conditional-content[]
 			w.Header().Set("ETag", `"v1"`)
 			content := strings.NewReader(body)
 			http.ServeContent(w, req, "record.txt", stamp, content)
-			// end::conditional-content[]
 			if w.Code != tc.status || w.Header().Get("Content-Range") != tc.contentRange {
 				t.Fatalf("status=%d range=%q", w.Code, w.Header().Get("Content-Range"))
 			}

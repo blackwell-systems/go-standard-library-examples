@@ -30,13 +30,11 @@ func TestRewriteHeaderProvenance(t *testing.T) {
 	tr := &http.Transport{}
 	defer tr.CloseIdleConnections()
 	p := &httputil.ReverseProxy{Transport: tr,
-		// tag::rewrite[]
 		Rewrite: func(r *httputil.ProxyRequest) {
 			r.SetURL(target)
 			r.SetXForwarded()
 			r.Out.Header.Set("X-Trusted", "edge")
 		},
-		// end::rewrite[]
 	}
 	req := httptest.NewRequest("GET", "http://synthetic.invalid/record", nil)
 	req.RemoteAddr = "192.0.2.10:1234"

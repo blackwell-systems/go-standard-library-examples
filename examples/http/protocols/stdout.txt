@@ -1,0 +1,3 @@
+HTTP/1.1, ALPN ""
+HTTP/2.0, ALPN "h2"
+during the slow response: fast

@@ -1,0 +1,6 @@
+en
+[en de]
+exclude "authorization": leaked=true
+exclude "Authorization": leaked=false
+Fri, 02 Jan 2026 12:00:00 GMT
+Fri, 02 Jan 2026 10:00:00 GMT

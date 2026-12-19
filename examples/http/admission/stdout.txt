@@ -1,3 +1,4 @@
-201 oak
-400 record
-413 size
+201 {"name":"oak"}
+400 invalid record
+413 record too large
+400 invalid record

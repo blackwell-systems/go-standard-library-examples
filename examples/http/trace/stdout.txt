@@ -1,0 +1,16 @@
+/record
+  get connection
+  connected, error <nil>
+  got connection, reused=false
+  status 103
+  returned to pool, error <nil>
+  final status 200
+/old
+  get connection
+  got connection, reused=true
+  returned to pool, error <nil>
+  get connection
+  got connection, reused=true
+  status 103
+  returned to pool, error <nil>
+  final status 200

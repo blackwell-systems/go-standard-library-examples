@@ -1,0 +1,3 @@
+GET /?id=7: 200 "oak\n"
+GET /?id=8: 404 "no such record\n"
+DELETE /?id=7: 405 "read only\n"

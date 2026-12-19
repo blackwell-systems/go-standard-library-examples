@@ -1,0 +1,10 @@
+DELETE /found: 200, 33 bytes
+  GET body="" auth=true key=true
+POST /found: 200, 33 bytes
+  GET body="" auth=true key=true
+POST /moved: 200, 37 bytes
+  POST body="oak" auth=true key=true
+POST /moved: 308, 0 bytes
+GET /away: 200, 34 bytes
+  GET body="" auth=false key=true
+GET /away: Get "http://files.example.com/end": redirect to other origin

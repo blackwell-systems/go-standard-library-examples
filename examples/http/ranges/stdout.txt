@@ -1,0 +1,14 @@
+Accept: */*
+  200, body 0123456789
+If-None-Match: "v1"
+  304
+If-Match: "v0"
+  412
+Range: bytes=2-4
+  206, Content-Range: bytes 2-4/10, body 234
+Range: bytes=20-
+  416, Content-Range: bytes */10
+Range: bytes=2-4, If-Range: "v1"
+  206, Content-Range: bytes 2-4/10, body 234
+Range: bytes=2-4, If-Range: "v0"
+  200, body 0123456789

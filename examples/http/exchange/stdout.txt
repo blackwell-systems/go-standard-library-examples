@@ -1,3 +1,11 @@
-original=original copy=copy body-shared=true
-status=201 header=before body=record
-trailer=yes
+status=201 phase=before trailer=""
+body=record trailer="yes"
+GET /empty
+ write: http: request method or response status code does not allow body
+ client: 204 "" <nil>
+GET /short
+ write: http: wrote more than the declared Content-Length
+ client: 200 "" unexpected EOF
+HEAD /record
+ write: <nil>
+ client: 200 "" <nil>

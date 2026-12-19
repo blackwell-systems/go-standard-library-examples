@@ -1,0 +1,10 @@
+POST /records HTTP/1.1
+Host: example.com
+User-Agent: Go-http-client/1.1
+Content-Length: 14
+Content-Type: application/json
+Accept-Encoding: gzip
+
+"3\r\noak\r\n4\r\nleaf\r\n0\r\n"
+"oakleaf" <nil>
+"oak" unexpected EOF

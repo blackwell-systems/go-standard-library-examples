@@ -1,0 +1,13 @@
+200 path /public/records
+  X-Forwarded-For: ["192.0.2.10"]
+  X-Forwarded-Host: ["www.example.com"]
+  X-Real-Ip: []
+  X-Edge: ["edge-1"]
+200 path /public/../private
+  X-Forwarded-For: ["192.0.2.10"]
+  X-Forwarded-Host: ["www.example.com"]
+  X-Real-Ip: []
+  X-Edge: ["edge-1"]
+400 invalid path
+503 busy
+502 upstream unavailable

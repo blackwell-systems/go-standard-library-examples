@@ -1,0 +1,9 @@
+https://api.shop.example/records/7 [secure host domain]
+http://api.shop.example/records/7 [host domain]
+https://api.shop.example/recordset [host domain]
+https://www.shop.example/records/7 [domain]
+https://other.example/records/7 []
+after deletion for /
+  https://api.shop.example/records/7 [secure host domain]
+after deletion for /records
+  https://api.shop.example/records/7 [host domain]

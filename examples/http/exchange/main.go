@@ -1,23 +1,13 @@
 package main
 
 import (
-	"context"
 	"fmt"
 	"io"
 	"net/http"
 	"net/http/httptest"
-	"strings"
+	"os"
+	"time"
 )
-
-// tag::clone[]
-func inspect(r *http.Request) (string, string, bool) {
-	c := r.Clone(r.Context())
-	c.Header.Set("X-Record", "copy")
-	return r.Header.Get("X-Record"), c.Header.Get("X-Record"),
-		r.Body == c.Body
-}
-
-// end::clone[]
 
 // tag::commit[]
 func reply(w http.ResponseWriter, r *http.Request) {
@@ -31,24 +21,78 @@ func reply(w http.ResponseWriter, r *http.Request) {
 
 // end::commit[]
 
+// tag::inspect[]
+func inspect(w io.Writer, resp *http.Response) error {
+	fmt.Fprintf(w, "status=%d phase=%s trailer=%q\n",
+		resp.StatusCode, resp.Header.Get("X-Phase"),
+		resp.Trailer.Get("X-Complete"))
+	b, err := io.ReadAll(io.LimitReader(resp.Body, 32))
+	if err != nil {
+		return err
+	}
+	fmt.Fprintf(w, "body=%s trailer=%q\n", b,
+		resp.Trailer.Get("X-Complete"))
+	return nil
+}
+
+// end::inspect[]
+
+// tag::write-rules[]
+func writeRecord(w http.ResponseWriter, r *http.Request) error {
+	switch r.URL.Path {
+	case "/empty":
+		w.WriteHeader(http.StatusNoContent)
+	case "/short":
+		w.Header().Set("Content-Length", "3")
+	}
+	_, err := io.WriteString(w, "record")
+	return err
+}
+
+// end::write-rules[]
+
+func run(w io.Writer) error {
+	writeErr := make(chan error, 1)
+	mux := http.NewServeMux()
+	mux.HandleFunc("/reply", reply)
+	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+		writeErr <- writeRecord(w, r)
+	})
+	srv := httptest.NewServer(mux)
+	defer srv.Close()
+	client := srv.Client()
+	client.Timeout = 5 * time.Second
+
+	resp, err := client.Get(srv.URL + "/reply")
+	if err != nil {
+		return err
+	}
+	defer resp.Body.Close()
+	if err := inspect(w, resp); err != nil {
+		return err
+	}
+	for _, x := range [][2]string{
+		{"GET", "/empty"}, {"GET", "/short"}, {"HEAD", "/record"},
+	} {
+		req, err := http.NewRequest(x[0], srv.URL+x[1], nil)
+		if err != nil {
+			return err
+		}
+		resp, err := client.Do(req)
+		if err != nil {
+			return err
+		}
+		b, err := io.ReadAll(io.LimitReader(resp.Body, 32))
+		resp.Body.Close()
+		fmt.Fprintf(w, "%s %s\n write: %v\n client: %d %q %v\n",
+			x[0], x[1], <-writeErr, resp.StatusCode, b, err)
+	}
+	return nil
+}
+
 func main() {
-	r, e := http.NewRequestWithContext(context.Background(), http.MethodPost,
-		"https://fixture.test/record", strings.NewReader("oak"))
-	if e != nil {
-		panic(e)
+	if err := run(os.Stdout); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
 	}
-	defer r.Body.Close()
-	r.Header.Set("X-Record", "original")
-	a, b, shared := inspect(r)
-	fmt.Printf("original=%s copy=%s body-shared=%t\n", a, b, shared)
-	w := httptest.NewRecorder()
-	reply(w, httptest.NewRequest(http.MethodGet, "/", nil))
-	res := w.Result()
-	defer res.Body.Close()
-	p, e := io.ReadAll(res.Body)
-	if e != nil {
-		panic(e)
-	}
-	fmt.Printf("status=%d header=%s body=%s\n", res.StatusCode, res.Header.Get("X-Phase"), p)
-	fmt.Printf("trailer=%s\n", res.Trailer.Get("X-Complete"))
 }

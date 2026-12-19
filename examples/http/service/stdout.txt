@@ -1,0 +1,5 @@
+a1 oak: {ID:a1 Name:oak}, <nil>, stored: 1
+a1 oak: {ID:a1 Name:oak}, <nil>, stored: 1
+a1 elm: {ID: Name:}, HTTP status 409, stored: 1
+b2 ash: {ID: Name:}, connection lost, stored: 2
+b2 ash: {ID:b2 Name:ash}, <nil>, stored: 2

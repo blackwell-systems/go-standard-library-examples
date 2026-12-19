@@ -3231,10 +3231,11 @@
   },
   {
     "id": "http-response",
-    "action": "test",
+    "action": "run",
     "args": [
       "./examples/http/response"
-    ]
+    ],
+    "stdout": "examples/http/response/stdout.txt"
   },
   {
     "id": "http-transport",
@@ -3301,10 +3302,11 @@
   },
   {
     "id": "http-service",
-    "action": "test",
+    "action": "run",
     "args": [
       "./examples/http/service"
-    ]
+    ],
+    "stdout": "examples/http/service/stdout.txt"
   },
   {
     "id": "http-message",
@@ -3326,6 +3328,190 @@
     "args": [
       "./examples/http/retry"
     ]
+  },
+  {
+    "id": "http-abort",
+    "action": "run",
+    "args": [
+      "./examples/http/abort"
+    ],
+    "stdout": "examples/http/abort/stdout.txt"
+  },
+  {
+    "id": "http-clientconn",
+    "action": "run",
+    "args": [
+      "./examples/http/clientconn"
+    ],
+    "stdout": "examples/http/clientconn/stdout.txt"
+  },
+  {
+    "id": "http-compression",
+    "action": "run",
+    "args": [
+      "./examples/http/compression"
+    ],
+    "stdout": "examples/http/compression/stdout.txt"
+  },
+  {
+    "id": "http-dump",
+    "action": "run",
+    "args": [
+      "./examples/http/dump"
+    ],
+    "stdout": "examples/http/dump/stdout.txt"
+  },
+  {
+    "id": "http-duplex",
+    "action": "run",
+    "args": [
+      "./examples/http/duplex"
+    ],
+    "stdout": "examples/http/duplex/stdout.txt"
+  },
+  {
+    "id": "http-files",
+    "action": "run",
+    "args": [
+      "./examples/http/files"
+    ],
+    "stdout": "examples/http/files/stdout.txt"
+  },
+  {
+    "id": "http-forms",
+    "action": "run",
+    "args": [
+      "./examples/http/forms"
+    ],
+    "stdout": "examples/http/forms/stdout.txt"
+  },
+  {
+    "id": "http-forward",
+    "action": "run",
+    "args": [
+      "./examples/http/forward"
+    ],
+    "stdout": "examples/http/forward/stdout.txt"
+  },
+  {
+    "id": "http-handler",
+    "action": "run",
+    "args": [
+      "./examples/http/handler"
+    ],
+    "stdout": "examples/http/handler/stdout.txt"
+  },
+  {
+    "id": "http-headers",
+    "action": "run",
+    "args": [
+      "./examples/http/headers"
+    ],
+    "stdout": "examples/http/headers/stdout.txt"
+  },
+  {
+    "id": "http-jar",
+    "action": "run",
+    "args": [
+      "./examples/http/jar"
+    ],
+    "stdout": "examples/http/jar/stdout.txt"
+  },
+  {
+    "id": "http-origin",
+    "action": "run",
+    "args": [
+      "./examples/http/origin"
+    ],
+    "stdout": "examples/http/origin/stdout.txt"
+  },
+  {
+    "id": "http-protocols",
+    "action": "run",
+    "args": [
+      "./examples/http/protocols"
+    ],
+    "stdout": "examples/http/protocols/stdout.txt"
+  },
+  {
+    "id": "http-ranges",
+    "action": "run",
+    "args": [
+      "./examples/http/ranges"
+    ],
+    "stdout": "examples/http/ranges/stdout.txt"
+  },
+  {
+    "id": "http-redirect",
+    "action": "run",
+    "args": [
+      "./examples/http/redirect"
+    ],
+    "stdout": "examples/http/redirect/stdout.txt"
+  },
+  {
+    "id": "http-request",
+    "action": "run",
+    "args": [
+      "./examples/http/request"
+    ],
+    "stdout": "examples/http/request/stdout.txt"
+  },
+  {
+    "id": "http-reuse",
+    "action": "run",
+    "args": [
+      "./examples/http/reuse"
+    ],
+    "stdout": "examples/http/reuse/stdout.txt"
+  },
+  {
+    "id": "http-session",
+    "action": "run",
+    "args": [
+      "./examples/http/session"
+    ],
+    "stdout": "examples/http/session/stdout.txt"
+  },
+  {
+    "id": "http-shutdown",
+    "action": "run",
+    "args": [
+      "./examples/http/shutdown"
+    ],
+    "stdout": "examples/http/shutdown/stdout.txt"
+  },
+  {
+    "id": "http-statuslog",
+    "action": "run",
+    "args": [
+      "./examples/http/statuslog"
+    ],
+    "stdout": "examples/http/statuslog/stdout.txt"
+  },
+  {
+    "id": "http-trace",
+    "action": "run",
+    "args": [
+      "./examples/http/trace"
+    ],
+    "stdout": "examples/http/trace/stdout.txt"
+  },
+  {
+    "id": "http-upload",
+    "action": "run",
+    "args": [
+      "./examples/http/upload"
+    ],
+    "stdout": "examples/http/upload/stdout.txt"
+  },
+  {
+    "id": "http-wire",
+    "action": "run",
+    "args": [
+      "./examples/http/wire"
+    ],
+    "stdout": "examples/http/wire/stdout.txt"
   },
   {
     "id": "mail-mime-representation",

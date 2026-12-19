@@ -28,13 +28,11 @@ func TestConsumerCancellationJoinsProducer(t *testing.T) {
 	done := make(chan error, 1)
 	stop := context.AfterFunc(ctx, func() { pr.CloseWithError(ctx.Err()) })
 	defer stop()
-	// tag::pipe-producer[]
 	go func() {
 		_, err := io.WriteString(pw, "oakleaf")
 		pw.CloseWithError(err)
 		done <- err
 	}()
-	// end::pipe-producer[]
 	p := make([]byte, 3)
 	if _, err := io.ReadFull(pr, p); err != nil || string(p) != "oak" {
 		t.Fatal(string(p), err)
