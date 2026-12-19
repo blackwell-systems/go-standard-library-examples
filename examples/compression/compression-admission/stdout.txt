@@ -1,2 +1,4 @@
-accepted count=7
-rejected checksum; count=7
+good: <nil>; count is 7
+damaged: expanded input: gzip: invalid checksum; count is 7
+out of range: count outside 1..100; count is 7
+4 MiB of zeros: expanded input: byte budget exceeded; count is 7

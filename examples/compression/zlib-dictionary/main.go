@@ -3,7 +3,6 @@ package main
 import (
 	"bytes"
 	"compress/zlib"
-	"errors"
 	"fmt"
 	"io"
 	"os"
@@ -11,13 +10,14 @@ import (
 
 // tag::zlib-dictionary[]
 func pack(dst io.Writer, input, dict []byte) error {
-	w, err := zlib.NewWriterLevelDict(dst,
-		zlib.BestCompression, dict)
+	w, err := zlib.NewWriterLevelDict(dst, zlib.BestCompression, dict)
 	if err != nil {
 		return err
 	}
-	_, err = w.Write(input)
-	return errors.Join(err, w.Close())
+	if _, err := w.Write(input); err != nil {
+		return err
+	}
+	return w.Close()
 }
 
 func unpack(src io.Reader, dict []byte) ([]byte, error) {
@@ -25,16 +25,15 @@ func unpack(src io.Reader, dict []byte) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	out, err := io.ReadAll(r)
-	return out, errors.Join(err, r.Close())
+	defer r.Close()
+	return io.ReadAll(r)
 }
 
 // end::zlib-dictionary[]
 
 func inputs() (dict, wrong, input []byte) {
-	return bytes.Repeat([]byte("cedar:count="), 30),
-		bytes.Repeat([]byte("maple:count="), 30),
-		bytes.Repeat([]byte("cedar:count="), 5)
+	return []byte("cedar:count="), []byte("maple:count="),
+		[]byte("cedar:count=7\ncedar:count=8\n")
 }
 
 func run(out io.Writer) error {
@@ -43,19 +42,11 @@ func run(out io.Writer) error {
 	if err := pack(&b, input, dict); err != nil {
 		return err
 	}
-	good, err := unpack(bytes.NewReader(b.Bytes()), dict)
-	if err != nil {
-		return err
+	for _, d := range [][]byte{dict, wrong, nil} {
+		data, err := unpack(bytes.NewReader(b.Bytes()), d)
+		fmt.Fprintf(out, "%q:\n  %q, %v\n", d, data, err)
 	}
-	if !bytes.Equal(good, input) {
-		return errors.New("reconstruction mismatch")
-	}
-	_, err = unpack(bytes.NewReader(b.Bytes()), wrong)
-	if !errors.Is(err, zlib.ErrDictionary) {
-		return fmt.Errorf("unexpected dictionary result: %v", err)
-	}
-	_, err = fmt.Fprintln(out, "matched=true\nwrong dictionary rejected=true")
-	return err
+	return nil
 }
 
 func main() {

@@ -1,2 +1,6 @@
-before outer flush: empty=true
-after outer flush: restored="cedar"
+write cedar  "", EOF
+flush gzip   "", EOF
+flush outer  "cedar", unexpected EOF
+write maple  "cedar", unexpected EOF
+close gzip   "cedar", unexpected EOF
+flush outer  "cedar maple", <nil>

@@ -1,1 +1,5 @@
-restored="station=cedar\ncount=7\n"
+one file: 59 to 22 bytes, <nil>
+two files: 118 to 44 bytes, <nil>
+extra newline: 60 to 22 bytes, unexpected EOF
+damaged: 59 to 22 bytes, bzip2 data invalid: block checksum mismatch
+zeros: 48 to 4194304 bytes, <nil>

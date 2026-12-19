@@ -1,2 +1,6 @@
-decoded=7 ok=true
-checksum failure=true
+intact: count=7, <nil>
+  rest: <nil>; close: <nil>
+cut short: count=7, <nil>
+  rest: unexpected EOF; close: <nil>
+changed CRC32: count=7, <nil>
+  rest: gzip: invalid checksum; close: <nil>

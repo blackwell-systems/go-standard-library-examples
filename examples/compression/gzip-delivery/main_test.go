@@ -13,6 +13,19 @@ import (
 	"testing"
 )
 
+func deliver(dst io.Writer, input []byte) error {
+	outer := bufio.NewWriter(dst)
+	w := gzip.NewWriter(outer)
+	_, err := w.Write(input)
+	if err == nil {
+		err = w.Flush()
+	}
+	if err := errors.Join(err, w.Close()); err != nil {
+		return err
+	}
+	return outer.Flush()
+}
+
 var sinkErr = errors.New("sink failed")
 
 type switchSink struct {
@@ -214,6 +227,20 @@ func TestWriterLifecycle(t *testing.T) {
 			s.fail = true
 			if err := w.Close(); !errors.Is(err, sinkErr) {
 				t.Fatal(err)
+			}
+			// A repeated Close after success reports no error in any package,
+			// but zlib appends another trailer in Go 1.27.4.
+			ok := &switchSink{}
+			again := newCodec(t, name, ok)
+			if err := again.Close(); err != nil {
+				t.Fatal(err)
+			}
+			size := ok.Len()
+			if err := again.Close(); err != nil {
+				t.Fatal(err)
+			}
+			if extra := ok.Len() - size; name == "zlib" && extra != 4 || name != "zlib" && extra != 0 {
+				t.Fatal(name, extra)
 			}
 			// Package-specific repeat-Close behavior, not a shared contract.
 			err := w.Close()

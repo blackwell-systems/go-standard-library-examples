@@ -1,1 +1,6 @@
-raw restored="cedar"
+from encode  "cedar", <nil>
+by hand      "cedar", <nil>
+other letter "Cedar", <nil>
+wrong length "", flate: corrupt input before offset 5
+cut short    "ceda", unexpected EOF
+type 11      "", flate: corrupt input before offset 1

@@ -1,2 +1,9 @@
-verified="station=cedar\n"
-checksum rejected=true
+intact, limit 14:
+  cutOff: "station=cedar\n", <nil>
+  expand: "station=cedar\n", <nil>
+damaged, limit 14:
+  cutOff: "station=cedar\n", zlib: invalid checksum
+  expand: "", zlib: invalid checksum
+damaged, limit 13:
+  cutOff: "station=cedar", <nil>
+  expand: "", zlib: invalid checksum

@@ -1,2 +1,8 @@
-LSB restored=[2]
-MSB restored=[2]
+54 01    LSB 2: [2], <nil>
+8a 80    MSB 2: [2], <nil>
+08 a1 9a LSB 3: [0 1 0 1 0 1], <nil>
+80 1a a9 MSB 3: [0 1 0 1 0 1], <nil>
+54 01    MSB 2: [2], <nil>
+08 a1 9a MSB 3: [0], lzw: invalid code
+08 a1 9a LSB 2: [0 1 0 2], <nil>
+54       LSB 2: [2], unexpected EOF

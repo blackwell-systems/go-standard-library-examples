@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"strings"
 )
 
 const maxBudget = 1 << 20
@@ -47,9 +48,10 @@ func expandOne(frame []byte, limit int64) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
+	defer r.Close()
 	r.Multistream(false)
 	data, err := boundedRead(r, limit)
-	if err := errors.Join(err, r.Close()); err != nil {
+	if err != nil {
 		return nil, err
 	}
 	if src.Len() != 0 {
@@ -90,32 +92,39 @@ func admit(src io.Reader, compressed, expanded int64,
 func pack(input string) ([]byte, error) {
 	var b bytes.Buffer
 	w := gzip.NewWriter(&b)
-	_, err := io.WriteString(w, input)
-	if err := errors.Join(err, w.Close()); err != nil {
+	if _, err := io.WriteString(w, input); err != nil {
+		return nil, err
+	}
+	if err := w.Close(); err != nil {
 		return nil, err
 	}
 	return b.Bytes(), nil
 }
 
+// tag::admit-use[]
 func run(out io.Writer) error {
-	b, err := pack(`{"count":7}`)
-	if err != nil {
-		return err
-	}
 	current := record{Count: 3}
-	if err := admit(bytes.NewReader(b), int64(len(b)), 11, &current); err != nil {
-		return err
+	for _, c := range []struct{ name, json string }{
+		{"good", `{"count":7}`},
+		{"damaged", `{"count":8}`},
+		{"out of range", `{"count":101}`},
+		{"4 MiB of zeros", strings.Repeat("\x00", 4<<20)},
+	} {
+		b, err := pack(c.json)
+		if err != nil {
+			return err
+		}
+		if c.name == "damaged" {
+			b[len(b)-8] ^= 1 // the first byte of the CRC32
+		}
+		err = admit(bytes.NewReader(b), 64<<10, 1<<10, &current)
+		fmt.Fprintf(out, "%s: %v; count is %d\n",
+			c.name, err, current.Count)
 	}
-	if _, err := fmt.Fprintf(out, "accepted count=%d\n", current.Count); err != nil {
-		return err
-	}
-	b[len(b)-8] ^= 1
-	if err := admit(bytes.NewReader(b), int64(len(b)), 11, &current); !errors.Is(err, gzip.ErrChecksum) {
-		return fmt.Errorf("expected checksum error: %v", err)
-	}
-	_, err = fmt.Fprintf(out, "rejected checksum; count=%d\n", current.Count)
-	return err
+	return nil
 }
+
+// end::admit-use[]
 
 func main() {
 	if err := run(os.Stdout); err != nil {

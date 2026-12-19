@@ -1,2 +1,5 @@
-name=café.txt comment=station extra=0102
-mtime=1700000000 os=3
+café.txt: station 0102 255
+  unset=false 2026-05-01 09:30:00 +0000 UTC
+old.txt: station 0102 255
+  unset=true 0001-01-01 00:00:00 +0000 UTC
+łódź.txt: gzip.Write: non-Latin-1 header string

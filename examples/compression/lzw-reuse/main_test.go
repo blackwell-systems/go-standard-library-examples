@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bufio"
 	"bytes"
 	"compress/lzw"
 	"errors"
@@ -67,6 +68,17 @@ func TestFailedCloseThenReset(t *testing.T) {
 	got, err := transfer(w, &r, []byte("maple"), lzw.LSB, 8)
 	if err != nil || string(got) != "maple" {
 		t.Fatal(got, err)
+	}
+}
+
+func TestCloseFlushesBufferedDestination(t *testing.T) {
+	var b bytes.Buffer
+	w := lzw.NewWriter(bufio.NewWriter(&b), lzw.LSB, 8)
+	if _, err := w.Write([]byte("cedar")); err != nil || b.Len() != 0 {
+		t.Fatal(err, b.Len())
+	}
+	if err := w.Close(); err != nil || b.Len() == 0 {
+		t.Fatal(err, b.Len())
 	}
 }
 

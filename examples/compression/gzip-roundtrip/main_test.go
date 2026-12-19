@@ -58,29 +58,37 @@ func TestSplitWrites(t *testing.T) {
 	}
 }
 
-func TestOperationAndFinalizationErrors(t *testing.T) {
-	inputErr := errors.New("input failed")
-	outputErr := errors.New("output failed")
-	err := compress(faultWriter{outputErr}, faultReader{inputErr})
-	if !errors.Is(err, inputErr) || !errors.Is(err, outputErr) {
-		t.Fatal(err)
-	}
-}
-
-func TestPartialInputCanProduceValidMember(t *testing.T) {
+func TestInputErrorLeavesMemberUnfinished(t *testing.T) {
 	inputErr := errors.New("source failed")
 	src := io.MultiReader(strings.NewReader("station"), faultReader{inputErr})
 	var encoded, decoded bytes.Buffer
 	if err := compress(&encoded, src); !errors.Is(err, inputErr) {
 		t.Fatal(err)
 	}
-	// A complete member can represent an incomplete application input.
-	// The caller must discard or stage the output when compress fails.
-	if err := decompress(&decoded, &encoded); err != nil {
+	if err := decompress(&decoded, &encoded); !errors.Is(err, io.ErrUnexpectedEOF) {
+		t.Fatal(decoded.String(), err)
+	}
+}
+
+func TestClosingAfterInputErrorHidesIt(t *testing.T) {
+	var encoded, decoded bytes.Buffer
+	w := gzip.NewWriter(&encoded)
+	src := io.MultiReader(strings.NewReader("station"), faultReader{errors.New("source failed")})
+	if _, err := io.Copy(w, src); err == nil {
+		t.Fatal("expected source error")
+	}
+	if err := w.Close(); err != nil {
 		t.Fatal(err)
 	}
-	if decoded.String() != "station" {
-		t.Fatal(decoded.String())
+	if err := decompress(&decoded, &encoded); err != nil || decoded.String() != "station" {
+		t.Fatal(decoded.String(), err)
+	}
+}
+
+func TestOutputError(t *testing.T) {
+	outputErr := errors.New("output failed")
+	if err := compress(faultWriter{outputErr}, strings.NewReader("x")); !errors.Is(err, outputErr) {
+		t.Fatal(err)
 	}
 }
 

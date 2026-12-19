@@ -3,10 +3,10 @@ package main
 import (
 	"bytes"
 	"compress/flate"
-	"errors"
 	"fmt"
 	"io"
 	"os"
+	"strings"
 )
 
 // tag::raw-stream[]
@@ -15,29 +15,45 @@ func encode(dst io.Writer, src io.Reader, level int) error {
 	if err != nil {
 		return err
 	}
-	_, err = io.Copy(w, src)
-	return errors.Join(err, w.Close())
+	if _, err := io.Copy(w, src); err != nil {
+		return err
+	}
+	return w.Close()
 }
 
 func decode(dst io.Writer, src io.Reader) error {
 	r := flate.NewReader(src)
+	defer r.Close()
 	_, err := io.Copy(dst, r)
-	return errors.Join(err, r.Close())
+	return err
 }
 
 // end::raw-stream[]
 
+// tag::blocks[]
 func run(out io.Writer) error {
-	var compressed, restored bytes.Buffer
-	if err := encode(&compressed, bytes.NewBufferString("cedar"), flate.NoCompression); err != nil {
+	var encoded bytes.Buffer
+	src := strings.NewReader("cedar")
+	err := encode(&encoded, src, flate.NoCompression)
+	if err != nil {
 		return err
 	}
-	if err := decode(&restored, &compressed); err != nil {
-		return err
+	for _, c := range []struct{ name, data string }{
+		{"from encode", encoded.String()},
+		{"by hand", "\x01\x05\x00\xfa\xffcedar"},
+		{"other letter", "\x01\x05\x00\xfa\xffCedar"},
+		{"wrong length", "\x01\x04\x00\xfa\xffceda"},
+		{"cut short", "\x01\x05\x00\xfa\xffceda"},
+		{"type 11", "\x07"},
+	} {
+		var data strings.Builder
+		err := decode(&data, strings.NewReader(c.data))
+		fmt.Fprintf(out, "%-12s %q, %v\n", c.name, data.String(), err)
 	}
-	_, err := fmt.Fprintf(out, "raw restored=%q\n", restored.String())
-	return err
+	return nil
 }
+
+// end::blocks[]
 
 func main() {
 	if err := run(os.Stdout); err != nil {

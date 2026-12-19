@@ -1,3 +1,5 @@
-one="first"
-two="second"
-suffix="TAIL"
+one: "firstsecond", <nil>
+one: "firstsecond", unexpected EOF
+one: "first"
+two: "second"
+left over: "TAIL"

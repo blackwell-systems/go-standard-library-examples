@@ -82,6 +82,17 @@ type ownedSink struct {
 
 func (s *ownedSink) Close() error { s.closed = true; return nil }
 
+func TestZeros(t *testing.T) {
+	b, err := hex.DecodeString(zerosHex)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var out bytes.Buffer
+	if err := expand(bytes.NewReader(b), &out); err != nil || !bytes.Equal(out.Bytes(), make([]byte, 4<<20)) {
+		t.Fatal(out.Len(), err)
+	}
+}
+
 func TestOwnership(t *testing.T) {
 	src := &ownedSource{Reader: bytes.NewReader(sample(t))}
 	var dst ownedSink

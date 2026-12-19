@@ -3,7 +3,6 @@ package main
 import (
 	"bytes"
 	"compress/gzip"
-	"errors"
 	"fmt"
 	"io"
 	"os"
@@ -11,15 +10,16 @@ import (
 )
 
 // tag::header[]
-func encode(dst io.Writer) error {
+func encode(dst io.Writer, name string, mod time.Time) error {
 	w := gzip.NewWriter(dst)
-	w.Header.Name = "caf\u00e9.txt"
+	w.Header.Name = name
 	w.Comment = "station"
 	w.Extra = []byte{1, 2}
-	w.ModTime = time.Unix(1700000000, 0)
-	w.OS = 3
-	_, err := io.WriteString(w, "cedar")
-	return errors.Join(err, w.Close())
+	w.ModTime = mod
+	if _, err := io.WriteString(w, "cedar"); err != nil {
+		return err
+	}
+	return w.Close()
 }
 
 func readHeader(src io.Reader) (gzip.Header, error) {
@@ -27,26 +27,43 @@ func readHeader(src io.Reader) (gzip.Header, error) {
 	if err != nil {
 		return gzip.Header{}, err
 	}
-	h := r.Header
-	_, err = io.Copy(io.Discard, r)
-	return h, errors.Join(err, r.Close())
+	defer r.Close()
+	if _, err := io.Copy(io.Discard, r); err != nil {
+		return gzip.Header{}, err
+	}
+	return r.Header, nil
 }
 
 // end::header[]
 
-func run(w io.Writer) error {
-	var b bytes.Buffer
-	if err := encode(&b); err != nil {
-		return err
+// tag::header-use[]
+func run(out io.Writer) error {
+	mod := time.Date(2026, 5, 1, 9, 30, 0, 250e6, time.UTC)
+	for _, c := range []struct {
+		name string
+		mod  time.Time
+	}{
+		{"café.txt", mod},
+		{"old.txt", time.Unix(0, 0)},
+		{"łódź.txt", mod},
+	} {
+		var b bytes.Buffer
+		if err := encode(&b, c.name, c.mod); err != nil {
+			fmt.Fprintf(out, "%s: %v\n", c.name, err)
+			continue
+		}
+		h, err := readHeader(&b)
+		if err != nil {
+			return err
+		}
+		fmt.Fprintf(out, "%s: %s %x %d\n  unset=%t %v\n",
+			h.Name, h.Comment, h.Extra, h.OS,
+			h.ModTime.IsZero(), h.ModTime.UTC())
 	}
-	h, err := readHeader(&b)
-	if err != nil {
-		return err
-	}
-	_, err = fmt.Fprintf(w, "name=%s comment=%s extra=%x\nmtime=%d os=%d\n",
-		h.Name, h.Comment, h.Extra, h.ModTime.Unix(), h.OS)
-	return err
+	return nil
 }
+
+// end::header-use[]
 
 func main() {
 	if err := run(os.Stdout); err != nil {

@@ -1,2 +1,3 @@
-restored="cedar"
-restored="maple"
+LSB 8: "cedar", <nil>
+MSB 2: [], lzw: input byte too large for the litWidth
+MSB 2: [0 1 3], <nil>

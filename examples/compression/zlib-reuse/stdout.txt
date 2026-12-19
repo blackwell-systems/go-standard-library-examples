@@ -1,0 +1,3 @@
+flate, cedar: "cedar:count=7\n", <nil>
+zlib, cedar: zlib: invalid dictionary
+zlib, maple: "maple:count=7\n", zlib: invalid checksum

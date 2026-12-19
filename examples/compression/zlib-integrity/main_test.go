@@ -69,19 +69,19 @@ func TestBadHeaderAndTruncation(t *testing.T) {
 func TestLimitAndIntegrity(t *testing.T) {
 	b := sample(t)
 	for _, cap := range []int64{int64(len(payload)), int64(len(payload) + 1)} {
-		got, err := verified(bytes.NewReader(b), cap)
+		got, err := expand(bytes.NewReader(b), cap)
 		if err != nil || string(got) != payload {
 			t.Fatal(cap, got, err)
 		}
 	}
 	for _, cap := range []int64{-1, int64(len(payload) - 1), 1<<20 + 1} {
-		got, err := verified(bytes.NewReader(b), cap)
+		got, err := expand(bytes.NewReader(b), cap)
 		if got != nil || err == nil {
 			t.Fatal(cap, got, err)
 		}
 	}
 	b[len(b)-1] ^= 1
-	got, err := verified(bytes.NewReader(b), int64(len(payload)))
+	got, err := expand(bytes.NewReader(b), int64(len(payload)))
 	if got != nil || !errors.Is(err, zlib.ErrChecksum) {
 		t.Fatal(got, err)
 	}
@@ -127,7 +127,7 @@ func TestFlushAndClose(t *testing.T) {
 	if err := w.Close(); err != nil {
 		t.Fatal(err)
 	}
-	got, err = verified(&b, 64)
+	got, err = expand(&b, 64)
 	if err != nil || string(got) != payload {
 		t.Fatal(got, err)
 	}

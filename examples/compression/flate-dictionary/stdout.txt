@@ -1,2 +1,8 @@
-matched=true
-wrong dictionary equal=false
+level 6: smaller with dictionary: false
+level 9: smaller with dictionary: true
+"cedar:count=":
+  "cedar:count=7\ncedar:count=8\n", error type <nil>
+"maple:count=":
+  "maple:count=7\nmaple:count=8\n", error type <nil>
+"":
+  "", error type flate.CorruptInputError

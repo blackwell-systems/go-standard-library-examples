@@ -4,7 +4,6 @@ import (
 	"bytes"
 	"compress/gzip"
 	"encoding/json"
-	"errors"
 	"fmt"
 	"io"
 	"os"
@@ -19,9 +18,8 @@ type record struct {
 func member() ([]byte, error) {
 	var b bytes.Buffer
 	w := gzip.NewWriter(&b)
-	w.Name = "cedar"
 	if _, err := io.WriteString(w, payload); err != nil {
-		return nil, errors.Join(err, w.Close())
+		return nil, err
 	}
 	if err := w.Close(); err != nil {
 		return nil, err
@@ -30,39 +28,38 @@ func member() ([]byte, error) {
 }
 
 // tag::tentative-json[]
-func inspect(w io.Writer, compressed []byte) error {
+func inspect(out io.Writer, name string, compressed []byte) error {
 	r, err := gzip.NewReader(bytes.NewReader(compressed))
 	if err != nil {
 		return err
 	}
 	var value record
-	decodeErr := json.NewDecoder(r).Decode(&value)
-	_, readErr := io.Copy(io.Discard, r)
-	closeErr := r.Close()
-	if _, err := fmt.Fprintf(w, "decoded=%d ok=%t\n",
-		value.Count, decodeErr == nil); err != nil {
-		return errors.Join(err, decodeErr, readErr, closeErr)
-	}
-	if decodeErr != nil || closeErr != nil {
-		return errors.Join(decodeErr, readErr, closeErr)
-	}
-	if !errors.Is(readErr, gzip.ErrChecksum) {
-		return fmt.Errorf("expected checksum failure: %v", readErr)
-	}
-	_, err = fmt.Fprintln(w, "checksum failure=true")
-	return err
+	decode := json.NewDecoder(r).Decode(&value)
+	_, rest := io.Copy(io.Discard, r)
+	fmt.Fprintf(out, "%s: count=%d, %v\n", name, value.Count, decode)
+	fmt.Fprintf(out, "  rest: %v; close: %v\n", rest, r.Close())
+	return nil
 }
 
 // end::tentative-json[]
 
-func run(w io.Writer) error {
+// tag::tentative-use[]
+func run(out io.Writer) error {
 	b, err := member()
 	if err != nil {
 		return err
 	}
-	b[len(b)-8] ^= 1
-	return inspect(w, b)
+	if err := inspect(out, "intact", b); err != nil {
+		return err
+	}
+	if err := inspect(out, "cut short", b[:len(b)-4]); err != nil {
+		return err
+	}
+	b[len(b)-8] ^= 1 // the first byte of the CRC32
+	return inspect(out, "changed CRC32", b)
 }
+
+// end::tentative-use[]
 
 func main() {
 	if err := run(os.Stdout); err != nil {

@@ -9,6 +9,19 @@ import (
 	"testing"
 )
 
+func roundTrip(input []byte, level int) ([]byte, error) {
+	encoded, err := pack(input, level)
+	if err != nil {
+		return nil, err
+	}
+	r, err := gzip.NewReader(bytes.NewReader(encoded))
+	if err != nil {
+		return nil, err
+	}
+	defer r.Close()
+	return io.ReadAll(r)
+}
+
 func TestAllLevels(t *testing.T) {
 	noise := make([]byte, 257)
 	rand.New(rand.NewSource(19)).Read(noise)

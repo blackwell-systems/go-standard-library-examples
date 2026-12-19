@@ -3,53 +3,56 @@ package main
 import (
 	"bytes"
 	"compress/gzip"
-	"errors"
 	"fmt"
 	"io"
+	"math/rand/v2"
 	"os"
 	"strings"
 )
 
 // tag::level-roundtrip[]
-func roundTrip(input []byte, level int) ([]byte, error) {
+func pack(input []byte, level int) ([]byte, error) {
 	var encoded bytes.Buffer
 	w, err := gzip.NewWriterLevel(&encoded, level)
 	if err != nil {
 		return nil, err
 	}
-	_, err = w.Write(input)
-	if err := errors.Join(err, w.Close()); err != nil {
+	if _, err := w.Write(input); err != nil {
 		return nil, err
 	}
-	r, err := gzip.NewReader(&encoded)
-	if err != nil {
+	if err := w.Close(); err != nil {
 		return nil, err
 	}
-	out, err := io.ReadAll(r)
-	return out, errors.Join(err, r.Close())
+	return encoded.Bytes(), nil
 }
 
 // end::level-roundtrip[]
 
-func run(w io.Writer) error {
-	input := []byte(strings.Repeat("cedar,7\n", 8))
-	for _, level := range []int{
-		gzip.NoCompression, gzip.BestSpeed, gzip.DefaultCompression,
-		gzip.BestCompression, gzip.HuffmanOnly,
-	} {
-		out, err := roundTrip(input, level)
+// tag::level-use[]
+func run(out io.Writer) error {
+	text := []byte(strings.Repeat("cedar,7\n", 128))
+	random := make([]byte, len(text))
+	rand.NewChaCha8([32]byte{}).Read(random)
+
+	for _, level := range []int{0, 1, 9, -1, -2, 10} {
+		packedText, err := pack(text, level)
+		if err != nil {
+			fmt.Fprintln(out, err)
+			continue
+		}
+		packedRandom, err := pack(random, level)
 		if err != nil {
 			return err
 		}
-		if !bytes.Equal(out, input) {
-			return fmt.Errorf("level %d: reconstruction mismatch", level)
-		}
-		if _, err := fmt.Fprintf(w, "level=%2d restored=%d bytes\n", level, len(out)); err != nil {
-			return err
-		}
+		fmt.Fprintf(out,
+			"level %2d: text smaller=%t, random smaller=%t\n",
+			level, len(packedText) < len(text),
+			len(packedRandom) < len(random))
 	}
 	return nil
 }
+
+// end::level-use[]
 
 func main() {
 	if err := run(os.Stdout); err != nil {

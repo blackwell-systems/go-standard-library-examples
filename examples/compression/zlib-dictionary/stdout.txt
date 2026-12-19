@@ -1,2 +1,6 @@
-matched=true
-wrong dictionary rejected=true
+"cedar:count=":
+  "cedar:count=7\ncedar:count=8\n", <nil>
+"maple:count=":
+  "", zlib: invalid dictionary
+"":
+  "", zlib: invalid dictionary

@@ -1,1 +1,3 @@
-restored="station=cedar\n"
+sent: <nil>; received: "station=cedar\n", <nil>
+sent: <nil>; received: "", <nil>
+sent: connection lost; received: "", unexpected EOF

@@ -59,7 +59,7 @@ func TestResetRestoresDefault(t *testing.T) {
 func TestExplicitMembersAndEOF(t *testing.T) {
 	src := bufio.NewReader(bytes.NewReader(sample(t)))
 	var out bytes.Buffer
-	if err := readTwo(&out, src); err != nil || out.String() != "one=\"first\"\ntwo=\"second\"\n" {
+	if err := readTwo(&out, src); err != nil || out.String() != "one: \"first\"\ntwo: \"second\"\n" {
 		t.Fatal(out.String(), err)
 	}
 	if _, err := gzip.NewReader(src); err != io.EOF {
@@ -90,7 +90,7 @@ func (r readerOnly) Read(p []byte) (int, error) { return r.r.Read(p) }
 
 func TestReadAhead(t *testing.T) {
 	var b bytes.Buffer
-	if err := appendMember(&b, "one", "first"); err != nil {
+	if err := writeMembers(&b, member{"one", "first"}); err != nil {
 		t.Fatal(err)
 	}
 	memberSize := b.Len()

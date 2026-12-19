@@ -2144,6 +2144,14 @@
     "stdout": "examples/compression/flate-dictionary/stdout.txt"
   },
   {
+    "id": "compression-flate-suffix",
+    "action": "run",
+    "args": [
+      "./examples/compression/flate-suffix"
+    ],
+    "stdout": "examples/compression/flate-suffix/stdout.txt"
+  },
+  {
     "id": "compression-zlib-dictionary",
     "action": "run",
     "args": [
@@ -2158,6 +2166,14 @@
       "./examples/compression/zlib-integrity"
     ],
     "stdout": "examples/compression/zlib-integrity/stdout.txt"
+  },
+  {
+    "id": "compression-zlib-reuse",
+    "action": "run",
+    "args": [
+      "./examples/compression/zlib-reuse"
+    ],
+    "stdout": "examples/compression/zlib-reuse/stdout.txt"
   },
   {
     "id": "compression-bzip2-read",

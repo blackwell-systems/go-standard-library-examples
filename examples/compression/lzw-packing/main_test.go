@@ -9,6 +9,12 @@ import (
 	"testing"
 )
 
+func pack(dst io.Writer, input []byte, order lzw.Order, width int) error {
+	w := lzw.NewWriter(dst, order, width)
+	_, err := w.Write(input)
+	return errors.Join(err, w.Close())
+}
+
 func TestIndependentPacking(t *testing.T) {
 	// width 2: clear=4, literal=2, EOF=5; three bits per code.
 	// LSB: 4 | 2<<3 | 5<<6 = 0x154; MSB: 100 010 101.
