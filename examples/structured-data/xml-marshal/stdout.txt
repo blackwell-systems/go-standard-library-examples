@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<shipment id="7">
+  <pallets>0</pallets>
+  <tags>
+    <tag>fragile</tag>
+    <tag>north &amp; east</tag>
+  </tags>
+</shipment>

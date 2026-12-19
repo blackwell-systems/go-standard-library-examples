@@ -1,0 +1,5 @@
+one decoder: {1} <nil>
+one decoder: {0} gob: duplicate type received
+new decoder: {1} <nil>
+new decoder: {2} <nil>
+new decoder: {0} EOF

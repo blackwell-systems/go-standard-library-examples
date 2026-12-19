@@ -1,1 +1,2 @@
-exclusive collision=true data=AC
+already exists: true
+contents: AC

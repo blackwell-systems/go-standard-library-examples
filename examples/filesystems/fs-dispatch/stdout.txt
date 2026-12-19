@@ -1,2 +1,2 @@
-optimized=false data=A open=1 close=1 readfile=0
-optimized=true data=A open=0 close=0 readfile=1
+*main.minimum: A open=1 close=1 readfile=0
+main.optimized: A open=0 close=0 readfile=1

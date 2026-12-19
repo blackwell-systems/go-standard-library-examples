@@ -13,7 +13,7 @@ func TestPathContracts(t *testing.T) {
 	if path.Clean("a//b/../c") != "a/c" || path.Ext("a.tar.gz") != ".gz" {
 		t.Fatal("logical path")
 	}
-	host, err := localAsset("a/b")
+	host, err := filepath.Localize("a/b")
 	if err != nil || host != filepath.Join("a", "b") {
 		t.Fatal(host, err)
 	}

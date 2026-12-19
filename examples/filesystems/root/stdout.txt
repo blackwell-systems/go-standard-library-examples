@@ -1,1 +1,9 @@
-asset: hello
+a: "A" <nil>
+../key: "" openat ../key: path escapes from parent
+link: "" openat link: path escapes from parent
+DirFS:
+a: "A" <nil>
+link: "K" <nil>
+Root.FS:
+a: "A" <nil>
+link: "" openat link: path escapes from parent

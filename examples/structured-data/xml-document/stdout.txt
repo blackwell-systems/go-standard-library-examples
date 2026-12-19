@@ -1,0 +1,18 @@
+<record id="7"/>
+  Unmarshal:  id=7 err=<nil>
+  readRecord: id=7 err=<nil>
+<record id="7" id="8"/>
+  Unmarshal:  id=8 err=<nil>
+  readRecord: id=0 err=repeated attribute
+<record id="7"/><record id="8"/>
+  Unmarshal:  id=7 err=<nil>
+  readRecord: id=0 err=want one root element
+note <record id="7"/>
+  Unmarshal:  id=7 err=<nil>
+  readRecord: id=0 err=text outside the root
+<record id="7"/><
+  Unmarshal:  id=7 err=<nil>
+  readRecord: id=0 err=XML syntax error on line 1: unexpected EOF
+<!-- empty -->
+  Unmarshal:  id=0 err=EOF
+  readRecord: id=0 err=want one root element

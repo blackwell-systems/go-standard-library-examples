@@ -1,0 +1,4 @@
+before Close: ""
+first Close: unclosed tag <note>
+destination: "<note>open"
+second Close: <nil>

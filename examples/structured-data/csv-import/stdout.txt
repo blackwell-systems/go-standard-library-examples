@@ -1,0 +1,4 @@
+[{ID:7 Label:north, upper} {ID:8 Label:south}] <nil>
+[] record on line 3: wrong number of fields
+[] line 3: id: strconv.Atoi: parsing "x": invalid syntax
+[] unexpected header ["\ufeffid" "label"]

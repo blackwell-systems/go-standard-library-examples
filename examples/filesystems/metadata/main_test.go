@@ -9,6 +9,14 @@ import (
 	"testing/fstest"
 )
 
+type staleEntry struct {
+	fs.DirEntry
+}
+
+func (d staleEntry) Info() (fs.FileInfo, error) {
+	return nil, &fs.PathError{Op: "stat", Path: d.Name(), Err: fs.ErrNotExist}
+}
+
 func TestMetadata(t *testing.T) {
 	mode := fs.ModeDir | fs.ModeSetgid | 0o750
 	if mode.Perm() != 0o750 || mode.Type() != fs.ModeDir || mode&fs.ModeSetgid == 0 ||

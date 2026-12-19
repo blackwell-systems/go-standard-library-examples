@@ -20,34 +20,25 @@ func missingPath(err error) (string, bool) {
 
 // end::classify-path-error[]
 
-type staleEntry struct {
-	fs.DirEntry
-}
-
-func (d staleEntry) Info() (fs.FileInfo, error) {
-	return nil, &fs.PathError{Op: "stat", Path: d.Name(), Err: fs.ErrNotExist}
-}
-
 func run(w io.Writer) error {
+	// tag::metadata-use[]
 	mode := fs.ModeDir | 0o750
-	if _, err := fmt.Fprintf(w, "directory=%t regular=%t permissions=%03o\n",
-		mode.IsDir(), mode.IsRegular(), mode.Perm()); err != nil {
-		return err
-	}
+	fmt.Fprintf(w, "%v directory=%t regular=%t permissions=%03o\n",
+		mode, mode.IsDir(), mode.IsRegular(), mode.Perm())
+
 	source := fstest.MapFS{"a": {Data: []byte("abc"), Mode: 0o640}}
 	info, err := fs.Stat(source, "a")
 	if err != nil {
 		return err
 	}
-	entry := fs.FileInfoToDirEntry(info)
-	if _, err := fmt.Fprintf(w, "%s type=%s size=%d\n",
-		entry.Name(), entry.Type(), info.Size()); err != nil {
-		return err
-	}
-	_, err = fs.Stat(source, "missing")
+	fmt.Fprintf(w, "%s mode=%v size=%d\n",
+		info.Name(), info.Mode(), info.Size())
+
+	_, err = fs.Stat(source, "b")
 	name, missing := missingPath(err)
-	_, err = fmt.Fprintf(w, "missing=%t name=%s\n", missing, name)
-	return err
+	fmt.Fprintf(w, "missing=%t name=%s\n", missing, name)
+	// end::metadata-use[]
+	return nil
 }
 
 func main() {

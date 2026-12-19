@@ -6,36 +6,15 @@ import (
 	"io/fs"
 	"os"
 	"path"
-	"path/filepath"
 )
 
-// tag::logical-names[]
-func logicalName(name string) (bool, string) {
-	return fs.ValidPath(name), path.Clean(name)
-}
-
-// end::logical-names[]
-
-// tag::localize[]
-func hostName(name string) (string, error) {
-	return filepath.Localize(name)
-}
-
-// end::localize[]
-
 func run(w io.Writer) error {
-	for _, name := range []string{".", "a/b", "a/../b", "/a"} {
-		valid, cleaned := logicalName(name)
-		if _, err := fmt.Fprintf(w, "%q valid=%t clean=%q\n",
-			name, valid, cleaned); err != nil {
-			return err
-		}
+	// tag::logical-names[]
+	for _, name := range []string{".", "a/b", `a\b`, "a/../b", "/a"} {
+		fmt.Fprintf(w, "%q valid=%t cleaned=%q\n",
+			name, fs.ValidPath(name), path.Clean(name))
 	}
-	_, err := hostName("a/../b")
-	if _, writeErr := fmt.Fprintf(w, "invalid localization: %t\n",
-		err != nil); writeErr != nil {
-		return writeErr
-	}
+	// end::logical-names[]
 	return nil
 }
 

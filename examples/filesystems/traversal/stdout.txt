@@ -2,3 +2,10 @@
 a
 a/x
 z
+answer <nil>:
+  a error=<nil>
+  a error=read interrupted
+  a/x error=<nil>
+answer skip this directory:
+  a error=<nil>
+  a error=read interrupted

@@ -1,0 +1,8 @@
+<item></item>
+  9 "old" ["a"] range=false
+<item><count/><note/></item>
+  0 "" ["a"] range=false
+<item><note>x</note><tag>b</tag><note>y</note></item>
+  9 "y" ["a" "b"] range=false
+<item><note>new</note><count>128</count></item>
+  9 "new" ["a"] range=true

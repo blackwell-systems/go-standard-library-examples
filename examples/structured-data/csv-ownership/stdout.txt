@@ -1,2 +1,2 @@
-physical=8 logical=4
-first=["b" "2"] saved=["a" "1"] next=["b" "2"]
+offset=4 unread=0
+first=["b" "2"] saved=["a" "1"] second=["b" "2"]

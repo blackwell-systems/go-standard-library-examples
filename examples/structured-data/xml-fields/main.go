@@ -20,8 +20,10 @@ type record struct {
 
 func decode(data []byte) (record, error) {
 	var r record
-	err := xml.Unmarshal(data, &r)
-	return r, err
+	if err := xml.Unmarshal(data, &r); err != nil {
+		return record{}, err
+	}
+	return r, nil
 }
 
 // end::fields[]

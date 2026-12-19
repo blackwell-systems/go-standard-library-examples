@@ -71,10 +71,13 @@ func TestFirstElement(t *testing.T) {
 	}
 }
 
+// tag::conflict[]
 type conflictingPaths struct {
 	A string `xml:"a"`
 	B string `xml:"a>b"`
 }
+
+// end::conflict[]
 
 func TestMappingErrors(t *testing.T) {
 	var conflict conflictingPaths

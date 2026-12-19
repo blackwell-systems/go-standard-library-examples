@@ -1,2 +1,4 @@
-7 "north" "local"
-8 "north" "local"
+reuse=false {Label:north ID:7 State:}
+reuse=false {Label: ID:8 State:}
+reuse=true {Label:north ID:7 State:local}
+reuse=true {Label:north ID:8 State:local}

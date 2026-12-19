@@ -40,6 +40,13 @@ func TestRoot(t *testing.T) {
 			t.Fatal(name, got, err)
 		}
 	}
+	big := make([]byte, maxAsset+1)
+	if err := root.WriteFile("assets/big", big, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if got, err := readAsset(dir, "assets/big"); err == nil || got != nil {
+		t.Fatal("limit", len(got), err)
+	}
 	for _, name := range []string{"../outside",
 		filepath.Join(base, "outside")} {
 		var pe *fs.PathError
@@ -56,7 +63,7 @@ func TestRoot(t *testing.T) {
 			t.Error(err)
 		}
 	}()
-	got, err := rootAsset(child, "a")
+	got, err := fs.ReadFile(child.FS(), "a")
 	if err != nil || string(got) != "ok" {
 		t.Fatal(got, err)
 	}

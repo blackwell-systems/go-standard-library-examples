@@ -48,11 +48,13 @@ func run(w io.Writer) (err error) {
 	defer func() {
 		err = errors.Join(err, os.RemoveAll(dir))
 	}()
+	// tag::open-use[]
 	name := filepath.Join(dir, "data")
 	if err := createNew(name, []byte("A")); err != nil {
 		return err
 	}
-	exists := errors.Is(createNew(name, []byte("B")), fs.ErrExist)
+	err = createNew(name, []byte("B"))
+	fmt.Fprintf(w, "already exists: %t\n", errors.Is(err, fs.ErrExist))
 	if err := appendData(name, []byte("C")); err != nil {
 		return err
 	}
@@ -60,8 +62,9 @@ func run(w io.Writer) (err error) {
 	if err != nil {
 		return err
 	}
-	_, err = fmt.Fprintf(w, "exclusive collision=%t data=%s\n", exists, data)
-	return err
+	fmt.Fprintf(w, "contents: %s\n", data)
+	// end::open-use[]
+	return nil
 }
 
 func main() {

@@ -10,44 +10,46 @@ import (
 )
 
 // tag::record-result[]
-func readRecord(r *csv.Reader, w io.Writer) error {
-	row, err := r.Read()
-	if err == nil {
-		_, err = fmt.Fprintf(w, "record=%q\n", row)
-		return err
+func readEach(w io.Writer, input string, fields int) {
+	r := csv.NewReader(strings.NewReader(input))
+	r.FieldsPerRecord = fields
+	for {
+		row, err := r.Read()
+		var pe *csv.ParseError
+		if errors.As(err, &pe) {
+			fmt.Fprintf(w, "%q from line %d, at %d:%d: %v\n",
+				row, pe.StartLine, pe.Line, pe.Column, pe.Err)
+			continue
+		}
+		fmt.Fprintf(w, "%q %v\n", row, err)
+		if err != nil {
+			return
+		}
 	}
-	var pe *csv.ParseError
-	if !errors.As(err, &pe) {
-		return err
-	}
-	_, writeErr := fmt.Fprintf(w, "fields=%q count=%t quote=%t\n",
-		row, errors.Is(err, csv.ErrFieldCount),
-		errors.Is(err, csv.ErrQuote))
-	return writeErr
 }
 
 // end::record-result[]
 
 func run(w io.Writer) error {
+	// tag::record-inputs[]
+	readEach(w, "a,b\nc,d,e\n", 3)
+	readEach(w, "a,\"bad\"x\nc,d\n", 2)
+	readEach(w, "7,\"says \"no\"\n8,paid\n\"\n9,open\n", 2)
+	// end::record-inputs[]
+	fmt.Fprintln(w)
+	// tag::positions[]
 	r := csv.NewReader(strings.NewReader("é,\"x\ny\",z\r\n"))
 	row, err := r.Read()
 	if err != nil {
 		return err
 	}
-	line, col := r.FieldPos(1)
-	lastLine, lastCol := r.FieldPos(2)
-	if _, err := fmt.Fprintf(w,
-		"row=%q\nsecond=%d:%d third=%d:%d offset=%d\n",
-		row, line, col, lastLine, lastCol, r.InputOffset()); err != nil {
-		return err
+	for i, field := range row {
+		line, col := r.FieldPos(i)
+		fmt.Fprintf(w, "%q at %d:%d\n", field, line, col)
 	}
-	r = csv.NewReader(strings.NewReader("a,b\n"))
-	r.FieldsPerRecord = 3
-	if err := readRecord(r, w); err != nil {
-		return err
-	}
-	r = csv.NewReader(strings.NewReader("a,\"bad\"x\n"))
-	return readRecord(r, w)
+	fmt.Fprintf(w, "offset %d\n", r.InputOffset())
+	// end::positions[]
+	return nil
 }
 
 func main() {

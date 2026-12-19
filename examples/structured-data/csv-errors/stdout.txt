@@ -1,4 +1,15 @@
-row=["é" "x\ny" "z"]
-second=1:4 third=2:4 offset=12
-fields=["a" "b"] count=true quote=false
-fields=["a"] count=false quote=true
+["a" "b"] from line 1, at 1:1: wrong number of fields
+["c" "d" "e"] <nil>
+[] EOF
+["a"] from line 1, at 1:7: extraneous or missing " in quoted-field
+["c" "d"] <nil>
+[] EOF
+["7"] from line 1, at 1:9: extraneous or missing " in quoted-field
+["8" "paid"] <nil>
+[] from line 3, at 4:8: extraneous or missing " in quoted-field
+[] EOF
+
+"é" at 1:1
+"x\ny" at 1:4
+"z" at 2:4
+offset 12

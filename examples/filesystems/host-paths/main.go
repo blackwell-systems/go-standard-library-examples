@@ -4,35 +4,28 @@ import (
 	"fmt"
 	"io"
 	"os"
-	"path"
 	"path/filepath"
 )
 
-// tag::logical-to-host[]
-func localAsset(name string) (string, error) {
-	return filepath.Localize(name)
-}
-
-// end::logical-to-host[]
-
 func run(w io.Writer) error {
-	logical := path.Join("assets", "icons", "logo.svg")
-	host, err := localAsset(logical)
-	if err != nil {
-		return err
+	// tag::logical-to-host[]
+	for _, name := range []string{
+		"assets/icons/logo.svg", "assets/../secret", "/etc/passwd",
+	} {
+		host, err := filepath.Localize(name)
+		if err != nil {
+			fmt.Fprintf(w, "%s: %v\n", name, err)
+			continue
+		}
+		rel, err := filepath.Rel("assets", host)
+		if err != nil {
+			return err
+		}
+		fmt.Fprintf(w, "%s: %s below assets, local=%t\n",
+			name, filepath.ToSlash(rel), filepath.IsLocal(host))
 	}
-	rel, err := filepath.Rel(filepath.FromSlash("assets"), host)
-	if err != nil {
-		return err
-	}
-	_, err = fmt.Fprintf(w, "logical=%s base=%s extension=%s\n",
-		logical, path.Base(logical), path.Ext(logical))
-	if err != nil {
-		return err
-	}
-	_, err = fmt.Fprintf(w, "relative=%s local=%t\n",
-		filepath.ToSlash(rel), filepath.IsLocal(host))
-	return err
+	// end::logical-to-host[]
+	return nil
 }
 
 func main() {

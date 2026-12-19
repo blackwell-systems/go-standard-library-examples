@@ -29,6 +29,7 @@ func (v *reading) GobDecode(b []byte) error {
 
 // end::representation[]
 
+// tag::envelope[]
 type envelope struct {
 	Value any
 }
@@ -37,7 +38,10 @@ func init() {
 	gob.RegisterName("catalog/reading/v1", reading(0))
 }
 
+// end::envelope[]
+
 func run(w io.Writer) error {
+	// tag::envelope-use[]
 	var b bytes.Buffer
 	e := gob.NewEncoder(&b)
 	if err := e.Encode(envelope{Value: reading(42)}); err != nil {
@@ -51,8 +55,9 @@ func run(w io.Writer) error {
 	if !ok {
 		return errors.New("unexpected dynamic type")
 	}
-	_, err := fmt.Fprintf(w, "reading: %d\n", v)
-	return err
+	fmt.Fprintf(w, "reading: %d\n", v)
+	// end::envelope-use[]
+	return nil
 }
 
 func main() {

@@ -8,10 +8,14 @@ import (
 	"strings"
 )
 
-const input = "<catalog xmlns=\"urn:catalog\" xmlns:p=\"urn:price\">" +
-	"<p:item id=\"7\" p:unit=\"kg\">north</p:item></catalog>"
+const input = "<r xmlns=\"urn:a\" xmlns:p=\"urn:b\" id=\"7\" p:id=\"8\">" +
+	"<p:x xmlns:p=\"urn:c\"/><p:y/></r>"
 
 // tag::tokens[]
+func expanded(n xml.Name) string {
+	return "{" + n.Space + "}" + n.Local
+}
+
 func visit(d *xml.Decoder, w io.Writer) error {
 	for {
 		t, err := d.Token()
@@ -21,12 +25,16 @@ func visit(d *xml.Decoder, w io.Writer) error {
 		if err != nil {
 			return err
 		}
-		if start, ok := t.(xml.StartElement); ok {
-			_, err := fmt.Fprintf(w, "{%s}%s\n",
-				start.Name.Space, start.Name.Local)
-			if err != nil {
-				return err
-			}
+		start, ok := t.(xml.StartElement)
+		if !ok {
+			continue
+		}
+		line := expanded(start.Name)
+		for _, a := range start.Attr {
+			line += " " + expanded(a.Name)
+		}
+		if _, err := fmt.Fprintln(w, line); err != nil {
+			return err
 		}
 	}
 }

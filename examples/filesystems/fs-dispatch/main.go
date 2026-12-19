@@ -17,24 +17,27 @@ type minimum struct {
 	log  counters
 }
 
-type observedFile struct {
+// tag::counted-file[]
+type countedFile struct {
 	fs.File
 	log *counters
 }
 
-func (f *observedFile) Close() error {
+func (f *countedFile) Close() error {
 	f.log.closes++
 	return f.File.Close()
 }
 
-type observedDirectory struct {
-	*observedFile
+type countedDirectory struct {
+	*countedFile
 	dir fs.ReadDirFile
 }
 
-func (f *observedDirectory) ReadDir(n int) ([]fs.DirEntry, error) {
+func (f *countedDirectory) ReadDir(n int) ([]fs.DirEntry, error) {
 	return f.dir.ReadDir(n)
 }
+
+// end::counted-file[]
 
 // tag::minimum-fs[]
 func (m *minimum) Open(name string) (fs.File, error) {
@@ -43,9 +46,9 @@ func (m *minimum) Open(name string) (fs.File, error) {
 	if err != nil {
 		return nil, err
 	}
-	wrapped := &observedFile{File: f, log: &m.log}
+	wrapped := &countedFile{File: f, log: &m.log}
 	if dir, ok := f.(fs.ReadDirFile); ok {
-		return &observedDirectory{observedFile: wrapped, dir: dir}, nil
+		return &countedDirectory{countedFile: wrapped, dir: dir}, nil
 	}
 	return wrapped, nil
 }
@@ -97,22 +100,21 @@ func newMinimum() *minimum {
 }
 
 func run(w io.Writer) error {
-	for _, fast := range []bool{false, true} {
+	// tag::dispatch-use[]
+	for _, direct := range []bool{false, true} {
 		m := newMinimum()
 		var source fs.FS = m
-		if fast {
+		if direct {
 			source = optimized{m}
 		}
 		data, err := fs.ReadFile(source, "dir/a")
 		if err != nil {
 			return err
 		}
-		if _, err := fmt.Fprintf(w,
-			"optimized=%t data=%s open=%d close=%d readfile=%d\n",
-			fast, data, m.log.opens, m.log.closes, m.log.reads); err != nil {
-			return err
-		}
+		fmt.Fprintf(w, "%T: %s open=%d close=%d readfile=%d\n",
+			source, data, m.log.opens, m.log.closes, m.log.reads)
 	}
+	// end::dispatch-use[]
 	return nil
 }
 

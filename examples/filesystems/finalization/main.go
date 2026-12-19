@@ -5,16 +5,17 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"io/fs"
 	"os"
 	"path/filepath"
 )
 
+// tag::finish-file[]
 type durableFile interface {
 	Sync() error
 	Close() error
 }
 
-// tag::finish-file[]
 func finish(buffer *bufio.Writer, file durableFile) error {
 	if err := buffer.Flush(); err != nil {
 		return errors.Join(err, file.Close())
@@ -26,7 +27,8 @@ func finish(buffer *bufio.Writer, file durableFile) error {
 // end::finish-file[]
 
 // tag::publish-sibling[]
-func publishSibling(name string, data []byte) (err error) {
+func publishSibling(name string, data []byte,
+	perm fs.FileMode) (err error) {
 	f, err := os.CreateTemp(filepath.Dir(name), ".book-stage-")
 	if err != nil {
 		return err
@@ -37,7 +39,8 @@ func publishSibling(name string, data []byte) (err error) {
 		}
 	}()
 	buffer := bufio.NewWriter(f)
-	if _, err := buffer.Write(data); err != nil {
+	_, writeErr := buffer.Write(data)
+	if err := errors.Join(writeErr, f.Chmod(perm)); err != nil {
 		return errors.Join(err, f.Close())
 	}
 	if err := finish(buffer, f); err != nil {
@@ -48,6 +51,17 @@ func publishSibling(name string, data []byte) (err error) {
 
 // end::publish-sibling[]
 
+// tag::sync-directory[]
+func syncDirectory(name string) error {
+	dir, err := os.Open(name)
+	if err != nil {
+		return err
+	}
+	return errors.Join(dir.Sync(), dir.Close())
+}
+
+// end::sync-directory[]
+
 func run(w io.Writer) (err error) {
 	dir, err := os.MkdirTemp("", "book-finish-")
 	if err != nil {
@@ -56,16 +70,28 @@ func run(w io.Writer) (err error) {
 	defer func() {
 		err = errors.Join(err, os.RemoveAll(dir))
 	}()
+	// tag::publish-use[]
 	name := filepath.Join(dir, "published")
-	if err := publishSibling(name, []byte("ready")); err != nil {
+	if err := os.WriteFile(name, []byte("old"), 0o600); err != nil {
+		return err
+	}
+	if err := publishSibling(name, []byte("new"), 0o640); err != nil {
+		return err
+	}
+	if err := syncDirectory(dir); err != nil {
 		return err
 	}
 	data, err := os.ReadFile(name)
 	if err != nil {
 		return err
 	}
-	_, err = fmt.Fprintf(w, "published=%s\n", data)
-	return err
+	info, err := os.Stat(name)
+	if err != nil {
+		return err
+	}
+	fmt.Fprintf(w, "%s %v\n", data, info.Mode())
+	// end::publish-use[]
+	return nil
 }
 
 func main() {

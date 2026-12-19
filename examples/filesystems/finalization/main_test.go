@@ -73,7 +73,7 @@ func TestPublishFailureCleanup(t *testing.T) {
 	if err := os.Mkdir(target, 0o700); err != nil {
 		t.Fatal(err)
 	}
-	if err := publishSibling(target, []byte("data")); err == nil {
+	if err := publishSibling(target, []byte("data"), 0o600); err == nil {
 		t.Fatal("rename file over directory must fail")
 	}
 	entries, err := os.ReadDir(dir)

@@ -1,0 +1,6 @@
+data: size=2 same as data=true link=false
+hard: size=2 same as data=true link=false
+soft: size=2 same as data=true link=true
+after renaming another file to soft:
+data: size=2 same as data=true link=false
+soft: size=1 same as data=false link=false

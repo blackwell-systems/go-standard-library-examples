@@ -1,5 +1,5 @@
-"." valid=true clean="."
-"a/b" valid=true clean="a/b"
-"a/../b" valid=false clean="b"
-"/a" valid=false clean="/a"
-invalid localization: true
+"." valid=true cleaned="."
+"a/b" valid=true cleaned="a/b"
+"a\\b" valid=true cleaned="a\\b"
+"a/../b" valid=false cleaned="b"
+"/a" valid=false cleaned="/a"

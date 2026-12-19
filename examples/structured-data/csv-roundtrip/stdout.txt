@@ -1,0 +1,8 @@
+["a;b" "x\ny" "a\"b"] writes "\"a;b\";\"x\ny\";\"a\"\"b\"\n"
+  reads ["a;b" "x\ny" "a\"b"] <nil>
+["#8" "hash"] writes "#8;hash\n"
+  reads [] EOF
+[""] writes "\n"
+  reads [] EOF
+["c\r\nd"] writes "\"c\r\nd\"\n"
+  reads ["c\nd"] <nil>

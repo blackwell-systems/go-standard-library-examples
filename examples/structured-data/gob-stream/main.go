@@ -20,13 +20,10 @@ type received struct {
 	State string
 }
 
-func transfer(d *gob.Decoder, dst *received) error {
-	return d.Decode(dst)
-}
-
 // end::evolution[]
 
 func run(w io.Writer) error {
+	// tag::evolution-use[]
 	var b bytes.Buffer
 	e := gob.NewEncoder(&b)
 	for _, v := range []sent{{ID: 7, Label: "north"}, {ID: 8}} {
@@ -34,17 +31,20 @@ func run(w io.Writer) error {
 			return err
 		}
 	}
-	d := gob.NewDecoder(&b)
-	dst := received{State: "local"}
-	for range 2 {
-		if err := transfer(d, &dst); err != nil {
-			return err
-		}
-		if _, err := fmt.Fprintf(w, "%d %q %q\n",
-			dst.ID, dst.Label, dst.State); err != nil {
-			return err
+	for _, reuse := range []bool{false, true} {
+		d := gob.NewDecoder(bytes.NewReader(b.Bytes()))
+		dst := received{State: "local"}
+		for range 2 {
+			if !reuse {
+				dst = received{}
+			}
+			if err := d.Decode(&dst); err != nil {
+				return err
+			}
+			fmt.Fprintf(w, "reuse=%t %+v\n", reuse, dst)
 		}
 	}
+	// end::evolution-use[]
 	return nil
 }
 

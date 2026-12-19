@@ -1,0 +1,2 @@
+<a xmlns="urn:a" xmlns="urn:a"><b xmlns=""></b></a>
+<a xmlns="urn:a"><b xmlns=""></b></a>

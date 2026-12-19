@@ -1,2 +1,3 @@
-{urn:catalog}catalog
-{urn:price}item
+{urn:a}r {}xmlns {xmlns}p {}id {urn:b}id
+{urn:c}x {xmlns}p
+{urn:b}y

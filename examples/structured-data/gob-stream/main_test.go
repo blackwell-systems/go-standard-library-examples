@@ -27,7 +27,7 @@ func TestEvolution(t *testing.T) {
 	for _, initial := range []received{{}, {Label: "old", State: "local"}} {
 		got := initial
 		d := gob.NewDecoder(bytes.NewReader(data))
-		if err := transfer(d, &got); err != nil {
+		if err := d.Decode(&got); err != nil {
 			t.Fatal(err)
 		}
 		initial.ID = 7

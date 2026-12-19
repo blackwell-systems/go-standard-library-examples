@@ -26,6 +26,7 @@ func temporary(dir string, data []byte) (name string, err error) {
 // end::temporary-resource[]
 
 func run(w io.Writer) (err error) {
+	// tag::temporary-use[]
 	dir, err := os.MkdirTemp("", "book-links-")
 	if err != nil {
 		return err
@@ -37,18 +38,19 @@ func run(w io.Writer) (err error) {
 	if err != nil {
 		return err
 	}
-	renamed := filepath.Join(dir, "saved")
-	if err := os.Rename(name, renamed); err != nil {
+	saved := filepath.Join(dir, "saved")
+	if err := os.Rename(name, saved); err != nil {
 		return err
 	}
-	info, err := os.Stat(renamed)
+	info, err := os.Stat(saved)
 	if err != nil {
 		return err
 	}
-	_, oldErr := os.Stat(name)
-	_, err = fmt.Fprintf(w, "regular=%t size=%d old missing=%t\n",
-		info.Mode().IsRegular(), info.Size(), errors.Is(oldErr, fs.ErrNotExist))
-	return err
+	_, err = os.Stat(name)
+	fmt.Fprintf(w, "saved size=%d old name missing=%t\n",
+		info.Size(), errors.Is(err, fs.ErrNotExist))
+	// end::temporary-use[]
+	return nil
 }
 
 func main() {

@@ -12,7 +12,7 @@ import (
 
 func TestCopyAssets(t *testing.T) {
 	dir := t.TempDir()
-	if err := copyAssets(dir, assets()); err != nil {
+	if err := os.CopyFS(dir, assets()); err != nil {
 		t.Fatal(err)
 	}
 	view := os.DirFS(dir)
@@ -24,7 +24,7 @@ func TestCopyAssets(t *testing.T) {
 	if err != nil || string(got) != "B" {
 		t.Fatal(got, err)
 	}
-	if err := copyAssets(dir, assets()); !errors.Is(err, fs.ErrExist) {
+	if err := os.CopyFS(dir, assets()); !errors.Is(err, fs.ErrExist) {
 		t.Fatal(err)
 	}
 }
@@ -40,7 +40,7 @@ func TestCopyPartialEffects(t *testing.T) {
 		"b": {Data: []byte("replace")},
 		"c": {Data: []byte("later")},
 	}
-	if err := copyAssets(dir, src); !errors.Is(err, fs.ErrExist) {
+	if err := os.CopyFS(dir, src); !errors.Is(err, fs.ErrExist) {
 		t.Fatal(err)
 	}
 	view := os.DirFS(dir)
@@ -67,7 +67,7 @@ func TestCopySymlink(t *testing.T) {
 	if err := os.Remove(filepath.Join(dir, "probe")); err != nil {
 		t.Fatal(err)
 	}
-	if err := copyAssets(dir, src); err != nil {
+	if err := os.CopyFS(dir, src); err != nil {
 		t.Fatal(err)
 	}
 	target, err := os.Readlink(filepath.Join(dir, "link"))

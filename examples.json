@@ -1344,6 +1344,14 @@
     "stdout": "examples/filesystems/links-and-temp/stdout.txt"
   },
   {
+    "id": "filesystems-links",
+    "action": "run",
+    "args": [
+      "./examples/filesystems/links"
+    ],
+    "stdout": "examples/filesystems/links/stdout.txt"
+  },
+  {
     "id": "filesystems-embedded",
     "action": "run",
     "args": [
@@ -1944,6 +1952,22 @@
     "stdout": "examples/structured-data/csv-writer/stdout.txt"
   },
   {
+    "id": "structured-data-csv-import",
+    "action": "run",
+    "args": [
+      "./examples/structured-data/csv-import"
+    ],
+    "stdout": "examples/structured-data/csv-import/stdout.txt"
+  },
+  {
+    "id": "structured-data-csv-roundtrip",
+    "action": "run",
+    "args": [
+      "./examples/structured-data/csv-roundtrip"
+    ],
+    "stdout": "examples/structured-data/csv-roundtrip/stdout.txt"
+  },
+  {
     "id": "structured-data-xml-fields",
     "action": "run",
     "args": [
@@ -1976,6 +2000,62 @@
     "stdout": "examples/structured-data/xml-output/stdout.txt"
   },
   {
+    "id": "structured-data-xml-marshal",
+    "action": "run",
+    "args": [
+      "./examples/structured-data/xml-marshal"
+    ],
+    "stdout": "examples/structured-data/xml-marshal/stdout.txt"
+  },
+  {
+    "id": "structured-data-xml-reuse",
+    "action": "run",
+    "args": [
+      "./examples/structured-data/xml-reuse"
+    ],
+    "stdout": "examples/structured-data/xml-reuse/stdout.txt"
+  },
+  {
+    "id": "structured-data-xml-select",
+    "action": "run",
+    "args": [
+      "./examples/structured-data/xml-select"
+    ],
+    "stdout": "examples/structured-data/xml-select/stdout.txt"
+  },
+  {
+    "id": "structured-data-xml-document",
+    "action": "run",
+    "args": [
+      "./examples/structured-data/xml-document"
+    ],
+    "stdout": "examples/structured-data/xml-document/stdout.txt"
+  },
+  {
+    "id": "structured-data-xml-receiver",
+    "action": "run",
+    "args": [
+      "./examples/structured-data/xml-receiver"
+    ],
+    "stdout": "examples/structured-data/xml-receiver/stdout.txt"
+  },
+  {
+    "id": "structured-data-xml-rewrite",
+    "action": "run",
+    "args": [
+      "./examples/structured-data/xml-rewrite"
+    ],
+    "stdout": "examples/structured-data/xml-rewrite/stdout.txt"
+  },
+  {
+    "id": "structured-data-xml-close",
+    "action": "run",
+    "args": [
+      "./examples/structured-data/xml-close"
+    ],
+    "stdout": "examples/structured-data/xml-close/stdout.txt"
+  },
+  {
     "id": "structured-data-gob-stream",
     "action": "run",
     "args": [
@@ -1990,6 +2070,14 @@
       "./examples/structured-data/gob-custom"
     ],
     "stdout": "examples/structured-data/gob-custom/stdout.txt"
+  },
+  {
+    "id": "structured-data-gob-append",
+    "action": "run",
+    "args": [
+      "./examples/structured-data/gob-append"
+    ],
+    "stdout": "examples/structured-data/gob-append/stdout.txt"
   },
   {
     "id": "compression-gzip-roundtrip",

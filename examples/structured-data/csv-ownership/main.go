@@ -9,18 +9,8 @@ import (
 	"strings"
 )
 
-// tag::retain-record[]
-func retainRecord(r *csv.Reader) ([]string, error) {
-	row, err := r.Read()
-	if err != nil {
-		return nil, err
-	}
-	return slices.Clone(row), nil
-}
-
-// end::retain-record[]
-
 func run(w io.Writer) error {
+	// tag::retain-record[]
 	source := strings.NewReader("a,1\nb,2\n")
 	r := csv.NewReader(source)
 	r.ReuseRecord = true
@@ -29,16 +19,16 @@ func run(w io.Writer) error {
 		return err
 	}
 	saved := slices.Clone(first)
-	physical := source.Size() - int64(source.Len())
-	logical := r.InputOffset()
+	fmt.Fprintf(w, "offset=%d unread=%d\n",
+		r.InputOffset(), source.Len())
 	second, err := r.Read()
 	if err != nil {
 		return err
 	}
-	_, err = fmt.Fprintf(w,
-		"physical=%d logical=%d\nfirst=%q saved=%q next=%q\n",
-		physical, logical, first, saved, second)
-	return err
+	fmt.Fprintf(w, "first=%q saved=%q second=%q\n",
+		first, saved, second)
+	// end::retain-record[]
+	return nil
 }
 
 func main() {

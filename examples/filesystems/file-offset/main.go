@@ -41,6 +41,7 @@ func run(w io.Writer) (err error) {
 	defer func() {
 		err = errors.Join(err, f.Close())
 	}()
+	// tag::positional-use[]
 	if _, err := f.WriteString("abcdef"); err != nil {
 		return err
 	}
@@ -55,21 +56,17 @@ func run(w io.Writer) (err error) {
 	if err != nil {
 		return err
 	}
+	fmt.Fprintf(w, "ReadAt=%s next=%s cursor=%d\n", at, next, pos)
 	if _, err := f.Seek(0, io.SeekStart); err != nil {
 		return err
 	}
-	if _, err := fmt.Fprintf(w, "ReadAt=%s next=%s cursor=%d\n",
-		at, next, pos); err != nil {
+	data, err := io.ReadAll(f)
+	if err != nil {
 		return err
 	}
-	if _, err := fmt.Fprint(w, "after WriteAt: "); err != nil {
-		return err
-	}
-	if _, err := io.Copy(w, f); err != nil {
-		return err
-	}
-	_, err = fmt.Fprintln(w)
-	return err
+	fmt.Fprintf(w, "after WriteAt: %s\n", data)
+	// end::positional-use[]
+	return nil
 }
 
 func main() {

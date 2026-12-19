@@ -1,2 +1,3 @@
-logical=assets/icons/logo.svg base=logo.svg extension=.svg
-relative=icons/logo.svg local=true
+assets/icons/logo.svg: icons/logo.svg below assets, local=true
+assets/../secret: invalid path
+/etc/passwd: invalid path

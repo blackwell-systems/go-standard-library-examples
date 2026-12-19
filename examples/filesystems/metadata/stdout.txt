@@ -1,3 +1,3 @@
-directory=true regular=false permissions=750
-a type=---------- size=3
-missing=true name=missing
+drwxr-x--- directory=true regular=false permissions=750
+a mode=-rw-r----- size=3
+missing=true name=b

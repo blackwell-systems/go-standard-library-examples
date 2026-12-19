@@ -1,1 +1,3 @@
-text="hello" bytes="hello" fs="hello" entries=1
+string="hello\n" bytes="hello\n" file="hello\n"
+[assets/message.txt]
+[assets/.hidden assets/_private assets/message.txt]

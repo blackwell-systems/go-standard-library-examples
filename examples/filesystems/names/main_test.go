@@ -20,7 +20,7 @@ func TestLogicalNames(t *testing.T) {
 		{"a/", false}, {"a\\b", true}, {"a:b", true},
 		{string([]byte{0xff}), false},
 	} {
-		got, _ := logicalName(tc.name)
+		got := fs.ValidPath(tc.name)
 		if got != tc.valid {
 			t.Fatal(tc.name, got)
 		}
@@ -28,18 +28,18 @@ func TestLogicalNames(t *testing.T) {
 }
 
 func TestLocalize(t *testing.T) {
-	got, err := hostName("a/b")
+	got, err := filepath.Localize("a/b")
 	if err != nil || got != filepath.Join("a", "b") ||
 		!filepath.IsLocal(got) {
 		t.Fatal(got, err)
 	}
-	if _, err := hostName("a/../b"); err == nil {
+	if _, err := filepath.Localize("a/../b"); err == nil {
 		t.Fatal("cleaning must not precede validation")
 	}
 	if !fs.ValidPath("a\\b") {
 		t.Fatal("backslash is literal in FS grammar")
 	}
-	_, err = hostName("a\\b")
+	_, err = filepath.Localize("a\\b")
 	if runtime.GOOS == "windows" && err == nil {
 		t.Fatal("backslash cannot represent one Windows component")
 	}

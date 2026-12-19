@@ -38,21 +38,6 @@ func TestRecordOwnership(t *testing.T) {
 	}
 }
 
-func TestRetain(t *testing.T) {
-	r := csv.NewReader(strings.NewReader("a,1\nb,2\n"))
-	r.ReuseRecord = true
-	saved, err := retainRecord(r)
-	if err != nil {
-		t.Fatal(err)
-	}
-	if _, err := r.Read(); err != nil {
-		t.Fatal(err)
-	}
-	if !reflect.DeepEqual(saved, []string{"a", "1"}) {
-		t.Fatal(saved)
-	}
-}
-
 func TestReadAhead(t *testing.T) {
 	source := strings.NewReader("a,1\nb,2\n")
 	r := csv.NewReader(source)
