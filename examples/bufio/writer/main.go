@@ -29,17 +29,17 @@ func delivery() error {
 
 // end::delivery[]
 
+// tag::failure[]
 type partialWriter struct{ bytes.Buffer }
 
 func (w *partialWriter) Write(p []byte) (int, error) {
 	return w.Buffer.Write(p[:min(2, len(p))])
 }
 
-// tag::failure[]
 func failure() error {
 	var dst partialWriter
 	w := bufio.NewWriterSize(&dst, 8)
-	if _, err := w.Write([]byte("record")); err != nil {
+	if _, err := w.WriteString("record"); err != nil {
 		return err
 	}
 	err := w.Flush()

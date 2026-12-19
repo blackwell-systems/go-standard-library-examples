@@ -12,7 +12,6 @@ import (
 )
 
 // tag::adapters[]
-type readerOnly struct{ io.Reader }
 type writerOnly struct{ io.Writer }
 
 type source struct {

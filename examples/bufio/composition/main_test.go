@@ -10,6 +10,8 @@ import (
 	"testing"
 )
 
+type readerOnly struct{ io.Reader }
+
 func TestReaderDispatch(t *testing.T) {
 	for _, sourceFast := range []bool{true, false} {
 		src := &source{Reader: strings.NewReader("header:payload:tail")}

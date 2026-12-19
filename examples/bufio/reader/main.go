@@ -41,8 +41,6 @@ func partial() {
 	fmt.Printf("full: %q %v\n", p[:n], err)
 }
 
-// end::partial[]
-
 type chunkReader struct{ data string }
 
 func (r *chunkReader) Read(p []byte) (int, error) {
@@ -53,6 +51,8 @@ func (r *chunkReader) Read(p []byte) (int, error) {
 	r.data = r.data[n:]
 	return n, nil
 }
+
+// end::partial[]
 
 func main() {
 	if err := readAhead(); err != nil {
