@@ -3169,6 +3169,134 @@
     ]
   },
   {
+    "id": "sql-column-types",
+    "action": "run",
+    "args": [
+      "./examples/sql/column-types"
+    ],
+    "stdout": "examples/sql/column-types/stdout.txt"
+  },
+  {
+    "id": "sql-custom-scan",
+    "action": "run",
+    "args": [
+      "./examples/sql/custom-scan"
+    ],
+    "stdout": "examples/sql/custom-scan/stdout.txt"
+  },
+  {
+    "id": "sql-direct-scan",
+    "action": "run",
+    "args": [
+      "./examples/sql/direct-scan"
+    ],
+    "stdout": "examples/sql/direct-scan/stdout.txt"
+  },
+  {
+    "id": "sql-exec-result",
+    "action": "run",
+    "args": [
+      "./examples/sql/exec-result"
+    ],
+    "stdout": "examples/sql/exec-result/stdout.txt"
+  },
+  {
+    "id": "sql-nullable",
+    "action": "run",
+    "args": [
+      "./examples/sql/nullable"
+    ],
+    "stdout": "examples/sql/nullable/stdout.txt"
+  },
+  {
+    "id": "sql-open-ping",
+    "action": "run",
+    "args": [
+      "./examples/sql/open-ping"
+    ],
+    "stdout": "examples/sql/open-ping/stdout.txt"
+  },
+  {
+    "id": "sql-partial-scan",
+    "action": "run",
+    "args": [
+      "./examples/sql/partial-scan"
+    ],
+    "stdout": "examples/sql/partial-scan/stdout.txt"
+  },
+  {
+    "id": "sql-pool-wait",
+    "action": "run",
+    "args": [
+      "./examples/sql/pool-wait"
+    ],
+    "stdout": "examples/sql/pool-wait/stdout.txt"
+  },
+  {
+    "id": "sql-raw-conn",
+    "action": "run",
+    "args": [
+      "./examples/sql/raw-conn"
+    ],
+    "stdout": "examples/sql/raw-conn/stdout.txt"
+  },
+  {
+    "id": "sql-result-sets",
+    "action": "run",
+    "args": [
+      "./examples/sql/result-sets"
+    ],
+    "stdout": "examples/sql/result-sets/stdout.txt"
+  },
+  {
+    "id": "sql-retry",
+    "action": "run",
+    "args": [
+      "./examples/sql/retry"
+    ],
+    "stdout": "examples/sql/retry/stdout.txt"
+  },
+  {
+    "id": "sql-rows",
+    "action": "run",
+    "args": [
+      "./examples/sql/rows"
+    ],
+    "stdout": "examples/sql/rows/stdout.txt"
+  },
+  {
+    "id": "sql-session-reset",
+    "action": "run",
+    "args": [
+      "./examples/sql/session-reset"
+    ],
+    "stdout": "examples/sql/session-reset/stdout.txt"
+  },
+  {
+    "id": "sql-statements",
+    "action": "run",
+    "args": [
+      "./examples/sql/statements"
+    ],
+    "stdout": "examples/sql/statements/stdout.txt"
+  },
+  {
+    "id": "sql-transactions",
+    "action": "run",
+    "args": [
+      "./examples/sql/transactions"
+    ],
+    "stdout": "examples/sql/transactions/stdout.txt"
+  },
+  {
+    "id": "sql-tx-cancel",
+    "action": "run",
+    "args": [
+      "./examples/sql/tx-cancel"
+    ],
+    "stdout": "examples/sql/tx-cancel/stdout.txt"
+  },
+  {
     "id": "logging-line",
     "action": "test",
     "args": [
@@ -3195,6 +3323,134 @@
     "args": [
       "./examples/logging/policy"
     ]
+  },
+  {
+    "id": "logging-context-handler",
+    "action": "run",
+    "args": [
+      "./examples/logging/context-handler"
+    ],
+    "stdout": "examples/logging/context-handler/stdout.txt"
+  },
+  {
+    "id": "logging-default-bridge",
+    "action": "run",
+    "args": [
+      "./examples/logging/default-bridge"
+    ],
+    "stdout": "examples/logging/default-bridge/stdout.txt"
+  },
+  {
+    "id": "logging-field-policy",
+    "action": "run",
+    "args": [
+      "./examples/logging/field-policy"
+    ],
+    "stdout": "examples/logging/field-policy/stdout.txt"
+  },
+  {
+    "id": "logging-filtering",
+    "action": "run",
+    "args": [
+      "./examples/logging/filtering"
+    ],
+    "stdout": "examples/logging/filtering/stdout.txt"
+  },
+  {
+    "id": "logging-formats",
+    "action": "run",
+    "args": [
+      "./examples/logging/formats"
+    ],
+    "stdout": "examples/logging/formats/stdout.txt"
+  },
+  {
+    "id": "logging-handler-error",
+    "action": "run",
+    "args": [
+      "./examples/logging/handler-error"
+    ],
+    "stdout": "examples/logging/handler-error/stdout.txt"
+  },
+  {
+    "id": "logging-levels",
+    "action": "run",
+    "args": [
+      "./examples/logging/levels"
+    ],
+    "stdout": "examples/logging/levels/stdout.txt"
+  },
+  {
+    "id": "logging-line-bridge",
+    "action": "run",
+    "args": [
+      "./examples/logging/line-bridge"
+    ],
+    "stdout": "examples/logging/line-bridge/stdout.txt"
+  },
+  {
+    "id": "logging-lines",
+    "action": "run",
+    "args": [
+      "./examples/logging/lines"
+    ],
+    "stdout": "examples/logging/lines/stdout.txt"
+  },
+  {
+    "id": "logging-multi",
+    "action": "run",
+    "args": [
+      "./examples/logging/multi"
+    ],
+    "stdout": "examples/logging/multi/stdout.txt"
+  },
+  {
+    "id": "logging-record-clone",
+    "action": "run",
+    "args": [
+      "./examples/logging/record-clone"
+    ],
+    "stdout": "examples/logging/record-clone/stdout.txt"
+  },
+  {
+    "id": "logging-record-source",
+    "action": "run",
+    "args": [
+      "./examples/logging/record-source"
+    ],
+    "stdout": "examples/logging/record-source/stdout.txt"
+  },
+  {
+    "id": "logging-typed-record",
+    "action": "run",
+    "args": [
+      "./examples/logging/typed-record"
+    ],
+    "stdout": "examples/logging/typed-record/stdout.txt"
+  },
+  {
+    "id": "logging-value-kinds",
+    "action": "run",
+    "args": [
+      "./examples/logging/value-kinds"
+    ],
+    "stdout": "examples/logging/value-kinds/stdout.txt"
+  },
+  {
+    "id": "logging-value-resolve",
+    "action": "run",
+    "args": [
+      "./examples/logging/value-resolve"
+    ],
+    "stdout": "examples/logging/value-resolve/stdout.txt"
+  },
+  {
+    "id": "logging-write-error",
+    "action": "run",
+    "args": [
+      "./examples/logging/write-error"
+    ],
+    "stdout": "examples/logging/write-error/stdout.txt"
   },
   {
     "id": "streaming-records",
@@ -3419,5 +3675,69 @@
     "args": [
       "./examples/observability/flight"
     ]
+  },
+  {
+    "id": "observability-counters",
+    "action": "run",
+    "args": [
+      "./examples/observability/counters"
+    ],
+    "stdout": "examples/observability/counters/stdout.txt"
+  },
+  {
+    "id": "observability-cpu-profile",
+    "action": "run",
+    "args": [
+      "./examples/observability/cpu-profile"
+    ],
+    "stdout": "examples/observability/cpu-profile/stdout.txt"
+  },
+  {
+    "id": "observability-endpoints",
+    "action": "run",
+    "args": [
+      "./examples/observability/endpoints"
+    ],
+    "stdout": "examples/observability/endpoints/stdout.txt"
+  },
+  {
+    "id": "observability-flight-recorder",
+    "action": "run",
+    "args": [
+      "./examples/observability/flight-recorder"
+    ],
+    "stdout": "examples/observability/flight-recorder/stdout.txt"
+  },
+  {
+    "id": "observability-labels",
+    "action": "run",
+    "args": [
+      "./examples/observability/labels"
+    ],
+    "stdout": "examples/observability/labels/stdout.txt"
+  },
+  {
+    "id": "observability-metric-read",
+    "action": "run",
+    "args": [
+      "./examples/observability/metric-read"
+    ],
+    "stdout": "examples/observability/metric-read/stdout.txt"
+  },
+  {
+    "id": "observability-resource-profile",
+    "action": "run",
+    "args": [
+      "./examples/observability/resource-profile"
+    ],
+    "stdout": "examples/observability/resource-profile/stdout.txt"
+  },
+  {
+    "id": "observability-trace-capture",
+    "action": "run",
+    "args": [
+      "./examples/observability/trace-capture"
+    ],
+    "stdout": "examples/observability/trace-capture/stdout.txt"
   }
 ]

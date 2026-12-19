@@ -1,0 +1,11 @@
+  conn 1: open
+Raw: setting rejected
+  conn 1: ping
+ping: <nil>
+  conn 1: close
+Raw: driver: bad connection
+ping: sql: connection is already closed
+  conn 2: open
+  conn 2: ping
+pool ping: <nil>
+  conn 2: close

@@ -148,7 +148,6 @@ func open(t *testing.T, s *state) *sql.DB {
 func TestBadConnBeforeEffect(t *testing.T) {
 	s := &state{failBefore: true}
 	db := open(t, s)
-	// tag::retry-before-effect[]
 	result, err := db.ExecContext(context.Background(), "apply", 7)
 	if err != nil {
 		t.Fatal(err)
@@ -162,7 +161,6 @@ func TestBadConnBeforeEffect(t *testing.T) {
 		got.opens != 2 || got.closes != 1 {
 		t.Fatalf("%+v", got)
 	}
-	// end::retry-before-effect[]
 }
 func TestUnknownResultIsNotRetrySignal(t *testing.T) {
 	s := new(state)
@@ -237,7 +235,6 @@ func TestTransactionCancellation(t *testing.T) {
 	if _, err = tx.ExecContext(ctx, "stage", 7); err != nil {
 		t.Fatal(err)
 	}
-	// tag::cancel-transaction[]
 	cancel()
 	select {
 	case <-s.rollbackDone:
@@ -254,7 +251,6 @@ func TestTransactionCancellation(t *testing.T) {
 	if got := s.observe(); got.effects != 0 || got.rollbacks != 1 {
 		t.Fatalf("%+v", got)
 	}
-	// end::cancel-transaction[]
 }
 func TestUnsupportedTransactionOptions(t *testing.T) {
 	s := new(state)

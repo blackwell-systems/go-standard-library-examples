@@ -1,0 +1,5 @@
+error-8 is INFO
+level 2 is "INFO+2"
+slog: level string "loud": unknown name
+minimum=WARN
+LevelVar(WARN)

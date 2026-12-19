@@ -84,7 +84,6 @@ func TestSessionResetAndValidation(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer c.Close()
-	// tag::session-state[]
 	err = c.Raw(func(raw any) error {
 		raw.(*conn).value = "private"
 		return nil
@@ -109,7 +108,6 @@ func TestSessionResetAndValidation(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	// end::session-state[]
 	if s.opens.Load() != 1 || s.resets.Load() < 1 || s.validations.Load() < 1 {
 		t.Fatal("expected reused reset session")
 	}
@@ -143,7 +141,6 @@ func TestRawErrorClassification(t *testing.T) {
 	if err := c.PingContext(ctx); err != nil {
 		t.Fatal(err)
 	}
-	// tag::raw-error[]
 	if err := c.Raw(func(any) error {
 		return driver.ErrBadConn
 	}); !errors.Is(err, driver.ErrBadConn) {
@@ -152,7 +149,6 @@ func TestRawErrorClassification(t *testing.T) {
 	if err := c.PingContext(ctx); !errors.Is(err, sql.ErrConnDone) {
 		t.Fatal(err)
 	}
-	// end::raw-error[]
 	if err := db.PingContext(ctx); err != nil {
 		t.Fatal(err)
 	}
@@ -244,7 +240,6 @@ func TestConversionAndScanner(t *testing.T) {
 	if _, err := convert(uint64(1) << 63); err == nil {
 		t.Fatal("out-of-range value accepted")
 	}
-	// tag::custom-scan[]
 	buf := []byte("id:oak")
 	var dst scanned
 	if err := dst.Scan(buf); err != nil {
@@ -257,7 +252,6 @@ func TestConversionAndScanner(t *testing.T) {
 	if err := dst.Scan("invalid"); !errors.Is(err, errReport) {
 		t.Fatal(err)
 	}
-	// end::custom-scan[]
 	if dst.value != "id:oak" {
 		t.Fatal("custom scanner changed on rejection")
 	}

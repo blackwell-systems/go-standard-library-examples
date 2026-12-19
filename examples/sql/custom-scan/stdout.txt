@@ -1,0 +1,4 @@
+7 invalid tree ID "shrub:9"
+main.treeID becomes string tree:7, <nil>
+*main.treeID becomes <nil> <nil>, <nil>
+int16 becomes int64 7, <nil>

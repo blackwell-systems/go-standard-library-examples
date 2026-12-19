@@ -1,0 +1,2 @@
+level=INFO msg="oak elm" job.n=2 ok=true took=1.5ms
+{"level":"INFO","msg":"oak elm","job":{"n":2},"ok":true,"took":1500000}

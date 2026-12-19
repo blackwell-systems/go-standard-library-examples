@@ -14,7 +14,6 @@ var serial atomic.Uint64
 
 var profile = pprof.NewProfile("book.synthetic.resource")
 
-// tag::profile-lifetime[]
 func TestProfileLifetime(t *testing.T) {
 	p := profile
 	key := serial.Add(1)
@@ -30,9 +29,6 @@ func TestProfileLifetime(t *testing.T) {
 	}
 }
 
-// end::profile-lifetime[]
-
-// tag::profile-artifact[]
 func TestProfileArtifact(t *testing.T) {
 	p := profile
 	key := serial.Add(1)
@@ -52,8 +48,6 @@ func TestProfileArtifact(t *testing.T) {
 		t.Fatalf("profile envelope: %v %v", err, closeErr)
 	}
 }
-
-// end::profile-artifact[]
 
 var errSink = errors.New("profile sink refused")
 

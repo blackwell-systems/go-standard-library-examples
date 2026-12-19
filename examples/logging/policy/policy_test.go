@@ -21,7 +21,6 @@ func TestGlobalBridge(t *testing.T) {
 		log.SetOutput(&before)
 		log.SetFlags(0)
 		log.SetPrefix("")
-		// tag::bridge-global[]
 		slog.Debug("hidden before")
 		old := slog.SetLogLoggerLevel(slog.LevelDebug)
 		slog.Debug("visible before")
@@ -31,7 +30,6 @@ func TestGlobalBridge(t *testing.T) {
 		slog.SetLogLoggerLevel(slog.LevelWarn)
 		log.Print("visible after")
 		slog.Error("structured after")
-		// end::bridge-global[]
 		if old != slog.LevelInfo || strings.Contains(before.String(), "hidden") || !strings.Contains(before.String(), "visible before") {
 			t.Fatalf("initial bridge: old=%v, out=%q", old, &before)
 		}
@@ -58,7 +56,6 @@ func TestGlobalBridge(t *testing.T) {
 }
 
 func TestLevelRepresentation(t *testing.T) {
-	// tag::level-representation[]
 	var level slog.Level
 	if err := level.UnmarshalText([]byte("error-8")); err != nil {
 		t.Fatal(err)
@@ -70,7 +67,6 @@ func TestLevelRepresentation(t *testing.T) {
 	if err != nil || string(data) != `"INFO+2"` {
 		t.Fatalf("data=%s err=%v", data, err)
 	}
-	// end::level-representation[]
 	if err := json.Unmarshal(data, &level); err != nil || level != slog.LevelInfo+2 {
 		t.Fatalf("roundtrip: %v %v", level, err)
 	}
@@ -105,7 +101,6 @@ func TestValueKinds(t *testing.T) {
 	if got := slog.Int64Value(7).String(); got != "7" {
 		t.Fatalf("String=%q", got)
 	}
-	// tag::kind-access[]
 	v := slog.AnyValue(int16(7))
 	if v.Kind() != slog.KindInt64 || v.Int64() != 7 {
 		t.Fatalf("converted value=%v", v)
@@ -113,7 +108,6 @@ func TestValueKinds(t *testing.T) {
 	if _, ok := v.Any().(int64); !ok {
 		t.Fatal("Any did not return int64")
 	}
-	// end::kind-access[]
 	defer func() {
 		if recover() == nil {
 			t.Error("wrong typed accessor did not panic")

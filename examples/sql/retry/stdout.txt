@@ -1,0 +1,20 @@
+  conn 1: open
+  conn 1: lost before sending
+  conn 1: close
+  conn 2: open
+  conn 2: direct execution declined
+  conn 2: prepare
+  conn 2: insert ash
+  conn 2: close statement
+first: <nil>
+  conn 2: reset
+  conn 2: direct execution declined
+  conn 2: prepare
+  conn 2: insert fir
+  conn 2: reply lost
+  conn 2: close statement
+  conn 2: close
+second: memdb: connection lost while waiting for reply
+  conn 3: open
+trees: 4 <nil>
+  conn 3: close

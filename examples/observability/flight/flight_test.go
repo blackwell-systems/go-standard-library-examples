@@ -17,7 +17,6 @@ func (refusedWriter) Write([]byte) (int, error) {
 	return 0, refusal
 }
 
-// tag::recorder-lifecycle[]
 func TestRecorderLifecycle(t *testing.T) {
 	fr := trace.NewFlightRecorder(trace.FlightRecorderConfig{
 		MinAge:   time.Second,
@@ -44,8 +43,6 @@ func TestRecorderLifecycle(t *testing.T) {
 		t.Fatal("inactive snapshot accepted")
 	}
 }
-
-// end::recorder-lifecycle[]
 
 func TestRecorderRefusal(t *testing.T) {
 	fr := trace.NewFlightRecorder(trace.FlightRecorderConfig{})

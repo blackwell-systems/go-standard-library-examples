@@ -1,0 +1,3 @@
+enabled: true
+disk: true
+collector: true

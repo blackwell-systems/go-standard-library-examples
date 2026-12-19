@@ -1,0 +1,5 @@
+record: oak
+record: count=2
+record: elm 3
+main.go:20: import: done
+prefix="import: " shortfile=true

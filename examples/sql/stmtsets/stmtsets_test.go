@@ -163,7 +163,6 @@ func open(t *testing.T) (*sql.DB, *state) {
 }
 func TestFallbackAndResult(t *testing.T) {
 	db, s := open(t)
-	// tag::fallback[]
 	res, err := db.ExecContext(context.Background(), "record",
 		option{}, sql.Named("label", "oak"))
 	if err != nil {
@@ -176,7 +175,6 @@ func TestFallbackAndResult(t *testing.T) {
 	if _, err := res.LastInsertId(); !errors.Is(err, errUnsupported) {
 		t.Fatalf("ID error=%v", err)
 	}
-	// end::fallback[]
 	if s.skips.Load() != 1 || s.prepares.Load() != 1 || s.execs.Load() != 1 || s.stmtCloses.Load() != 1 {
 		t.Fatal("unexpected fallback lifecycle")
 	}
@@ -197,7 +195,6 @@ func TestStatementAcrossConnections(t *testing.T) {
 	if s.opens.Load() != 1 {
 		t.Fatal("first connection not reused")
 	}
-	// tag::reprepare[]
 	_, err = st.ExecContext(ctx, sql.Named("label", "oak"))
 	if err != nil {
 		t.Fatal(err)
@@ -205,7 +202,6 @@ func TestStatementAcrossConnections(t *testing.T) {
 	if s.opens.Load() != 2 || s.prepares.Load() != 2 {
 		t.Fatal("expected preparation on second connection")
 	}
-	// end::reprepare[]
 	if err := st.Close(); err != nil {
 		t.Fatal(err)
 	}
@@ -257,7 +253,6 @@ func TestMultipleSets(t *testing.T) {
 	}
 	defer r.Close()
 	var counts []int
-	// tag::sets[]
 	for {
 		n := 0
 		for r.Next() {
@@ -278,7 +273,6 @@ func TestMultipleSets(t *testing.T) {
 	if err := r.Err(); err != nil {
 		t.Fatal(err)
 	}
-	// end::sets[]
 	if !reflect.DeepEqual(counts, []int{1, 0, 1}) || s.rowCloses.Load() != 1 {
 		t.Fatalf("sets=%v closes=%d", counts, s.rowCloses.Load())
 	}
@@ -313,7 +307,6 @@ func TestOptionalMetadata(t *testing.T) {
 }
 func TestNullableAndValuer(t *testing.T) {
 	var n sql.Null[int64]
-	// tag::nullable[]
 	if err := n.Scan(int64(0)); err != nil || !n.Valid || n.V != 0 {
 		t.Fatalf("valid zero=%+v err=%v", n, err)
 	}
@@ -324,7 +317,6 @@ func TestNullableAndValuer(t *testing.T) {
 	if err != nil || v != nil {
 		t.Fatalf("value=%v err=%v", v, err)
 	}
-	// end::nullable[]
 	if err := n.Scan("not an integer"); err == nil {
 		t.Fatalf("failed scan=%+v err=%v", n, err)
 	}

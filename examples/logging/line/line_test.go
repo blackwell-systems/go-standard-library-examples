@@ -27,12 +27,10 @@ func (s *sink) Write(p []byte) (int, error) {
 
 func TestLineFormatting(t *testing.T) {
 	var s sink
-	// tag::line-output[]
 	l := log.New(&s, "record: ", 0)
 	l.Print("oak")
 	l.Printf("count=%d\n", 2)
 	l.Println("elm", 3)
-	// end::line-output[]
 	want := "record: oak\nrecord: count=2\nrecord: elm 3\n"
 	if s.String() != want || s.writes != 3 {
 		t.Fatalf("got %q in %d writes", s.String(), s.writes)
@@ -91,14 +89,12 @@ func (s *partialSink) Write(p []byte) (int, error) {
 
 func TestOutputErrorAndPartialWrite(t *testing.T) {
 	var s partialSink
-	// tag::output-error[]
 	l := log.New(&s, "", 0)
 	err := l.Output(1, "oak")
 	if !errors.Is(err, errSink) {
 		t.Fatalf("Output error: %v", err)
 	}
 	l.Print("elm") // no error result
-	// end::output-error[]
 	if string(s.prefix) != "oael" || s.calls != 2 {
 		t.Fatalf("prefix=%q calls=%d", s.prefix, s.calls)
 	}

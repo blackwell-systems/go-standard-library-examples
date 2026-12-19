@@ -1,0 +1,3 @@
+level=INFO msg=child service=records job.kind=import job.request_id=oak
+level=INFO msg=parent
+failures: 0

@@ -1,0 +1,4 @@
+trees: 2 <nil> result: <nil>
+trees: 3 <nil> result: <nil>
+trees: 3 <nil> result: a tree needs a name
+trees: 4 <nil> result: memdb: connection lost while waiting for reply

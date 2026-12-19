@@ -1,0 +1,6 @@
+200 GET /diagnostic/threads
+400 GET /diagnostic/cpu
+400 GET /diagnostic/cpu?seconds=600
+400 GET /diagnostic/cpu?seconds=1&seconds=600
+405 POST /diagnostic/cpu?seconds=1
+404 GET /debug/pprof/

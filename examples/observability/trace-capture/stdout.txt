@@ -1,0 +1,2 @@
+nested collection: execution tracer already enabled
+result: 3

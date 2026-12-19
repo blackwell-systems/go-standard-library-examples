@@ -1,0 +1,11 @@
+  conn 1: open
+  conn 1: begin
+  conn 1: direct execution declined
+  conn 1: prepare
+  conn 1: insert ash
+  conn 1: close statement
+  conn 1: rollback
+  conn 1: reset
+trees: 2 <nil>
+commit: sql: transaction has already been committed or rolled back
+  conn 1: close

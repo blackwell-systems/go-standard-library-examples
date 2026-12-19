@@ -22,7 +22,6 @@ func envelope(t *testing.T, b *bytes.Buffer) {
 	}
 }
 
-// tag::cpu-collection[]
 func TestCPUCollection(t *testing.T) {
 	var staged bytes.Buffer
 	if err := pprof.StartCPUProfile(&staged); err != nil {
@@ -42,8 +41,6 @@ func TestCPUCollection(t *testing.T) {
 	}()
 	envelope(t, &staged)
 }
-
-// end::cpu-collection[]
 
 var errSink = errors.New("profile output refused")
 

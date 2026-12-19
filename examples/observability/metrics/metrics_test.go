@@ -10,7 +10,6 @@ import (
 	"testing"
 )
 
-// tag::counter-observation[]
 func TestCounters(t *testing.T) {
 	var count expvar.Int
 	var duration expvar.Float
@@ -29,9 +28,6 @@ func TestCounters(t *testing.T) {
 	}
 }
 
-// end::counter-observation[]
-
-// tag::function-observation[]
 func TestFunctionValue(t *testing.T) {
 	var calls int
 	value := expvar.Func(func() any {
@@ -47,9 +43,6 @@ func TestFunctionValue(t *testing.T) {
 	}
 }
 
-// end::function-observation[]
-
-// tag::metric-discovery[]
 func find(name string) (metrics.Description, bool) {
 	for _, d := range metrics.All() {
 		if d.Name == name {
@@ -58,8 +51,6 @@ func find(name string) (metrics.Description, bool) {
 	}
 	return metrics.Description{}, false
 }
-
-// end::metric-discovery[]
 
 func TestMetricKinds(t *testing.T) {
 	const name = "/gc/heap/allocs:bytes"
@@ -88,7 +79,7 @@ func copyHistogram(v metrics.Value) ([]float64, []uint64) {
 // end::histogram-copy[]
 
 func TestHistogramSnapshot(t *testing.T) {
-	const name = "/gc/pauses:seconds"
+	const name = "/sched/pauses/total/gc:seconds"
 	d, ok := find(name)
 	if !ok || d.Kind != metrics.KindFloat64Histogram {
 		t.Fatalf("description %v", d)

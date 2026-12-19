@@ -146,7 +146,6 @@ func TestPoolWaitCancellation(t *testing.T) {
 		}
 		runtime.Gosched()
 	}
-	// tag::wait-cancel[]
 	waiting := db.Stats()
 	cancel()
 	err = <-done
@@ -159,7 +158,6 @@ func TestPoolWaitCancellation(t *testing.T) {
 	if err := first.Close(); err != nil {
 		t.Fatal(err)
 	}
-	// end::wait-cancel[]
 	next, err := db.Conn(ctx)
 	if err != nil {
 		t.Fatal(err)
@@ -172,7 +170,6 @@ func TestPoolWaitCancellation(t *testing.T) {
 	}
 }
 func collect(ctx context.Context, db *sql.DB, query string) ([]string, error) {
-	// tag::collect[]
 	rs, err := db.QueryContext(ctx, query)
 	if err != nil {
 		return nil, err
@@ -191,7 +188,6 @@ func collect(ctx context.Context, db *sql.DB, query string) ([]string, error) {
 		return nil, err
 	}
 	return result, nil
-	// end::collect[]
 }
 func TestRowCompletion(t *testing.T) {
 	db, f := open(t)
@@ -258,12 +254,10 @@ func TestOwnedScanAndConversionFailure(t *testing.T) {
 	if !bad.Next() {
 		t.Fatal(bad.Err())
 	}
-	// tag::partial-scan[]
 	id = 0
 	var number int64 = 42
 	err = bad.Scan(&id, &number)
 	if err == nil || id != 7 || number != 42 {
 		t.Fatalf("id=%d number=%d err=%v", id, number, err)
 	}
-	// end::partial-scan[]
 }

@@ -9,7 +9,6 @@ import (
 	"testing"
 )
 
-// tag::diagnostic-admission[]
 func admit(next http.Handler) http.Handler {
 	serve := func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodGet {
@@ -30,8 +29,6 @@ func admit(next http.Handler) http.Handler {
 	}
 	return http.HandlerFunc(serve)
 }
-
-// end::diagnostic-admission[]
 
 func TestAdmission(t *testing.T) {
 	calls := 0
@@ -62,7 +59,6 @@ func TestAdmission(t *testing.T) {
 	}
 }
 
-// tag::diagnostic-mux[]
 func TestDiagnosticMux(t *testing.T) {
 	mux := http.NewServeMux()
 	missing := httppprof.Handler("book-no-such-profile")
@@ -84,5 +80,3 @@ func TestDiagnosticMux(t *testing.T) {
 		}
 	}
 }
-
-// end::diagnostic-mux[]

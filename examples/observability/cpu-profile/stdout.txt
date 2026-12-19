@@ -1,0 +1,2 @@
+nested collection: cpu profiling already in use
+profile collected: true

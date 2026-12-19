@@ -46,7 +46,6 @@ func TestMultiHandlerDispatch(t *testing.T) {
 	for i := 0; i < 12; i++ {
 		r.AddAttrs(slog.Int("n", i))
 	}
-	// tag::multi-dispatch[]
 	if !h.Enabled(ctx, r.Level) {
 		t.Fatal("record unexpectedly disabled")
 	}
@@ -54,7 +53,6 @@ func TestMultiHandlerDispatch(t *testing.T) {
 	if !errors.Is(err, a.err) || !errors.Is(err, b.err) {
 		t.Fatalf("joined errors: %v", err)
 	}
-	// end::multi-dispatch[]
 	if len(a.records) != 1 || len(b.records) != 1 || len(c.records) != 0 || r.NumAttrs() != 12 {
 		t.Fatal("dispatch count or original record")
 	}

@@ -1,0 +1,4 @@
+supported=true cumulative=true
+/gc/heap/allocs:bytes holds a uint64
+/gc/heap/no-such-metric:bytes is unknown
+at least 1 MiB more: true

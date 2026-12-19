@@ -8,7 +8,6 @@ import (
 	"testing"
 )
 
-// tag::label-scope[]
 func TestLabelScope(t *testing.T) {
 	parent := pprof.WithLabels(context.Background(),
 		pprof.Labels("stage", "outer", "kind", "synthetic"))
@@ -36,9 +35,6 @@ func TestLabelScope(t *testing.T) {
 	}
 }
 
-// end::label-scope[]
-
-// tag::traced-work[]
 func annotated() int {
 	ctx, task := trace.NewTask(context.Background(), "book-record")
 	defer task.End()
@@ -57,15 +53,12 @@ func annotated() int {
 	return n
 }
 
-// end::traced-work[]
-
 func TestTraceAnnotations(t *testing.T) {
 	if annotated() != 3 {
 		t.Fatal("unexpected work result")
 	}
 }
 
-// tag::trace-lifecycle[]
 func TestTraceCapture(t *testing.T) {
 	var b bytes.Buffer
 	if err := trace.Start(&b); err != nil {
@@ -84,8 +77,6 @@ func TestTraceCapture(t *testing.T) {
 		t.Fatal("empty trace artifact")
 	}
 }
-
-// end::trace-lifecycle[]
 
 func TestTaskEndDoesNotJoin(t *testing.T) {
 	_, task := trace.NewTask(context.Background(), "book-lifetime")

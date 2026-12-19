@@ -1,0 +1,5 @@
+  conn 1: open
+zone was ""
+  conn 1: reset
+zone was ""
+  conn 1: close

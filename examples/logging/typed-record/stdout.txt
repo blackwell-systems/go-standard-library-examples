@@ -1,0 +1,2 @@
+{"level":"INFO","msg":"stored","id":"oak","count":2,"elapsed":3000000}
+{"level":"INFO","msg":"unpaired","!BADKEY":"id"}

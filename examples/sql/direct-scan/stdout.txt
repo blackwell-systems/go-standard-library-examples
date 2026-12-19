@@ -1,0 +1,2 @@
+id=6 name=ash <nil>
+id=7 name=ash sql: Scan error on column index 1, name "name": damaged

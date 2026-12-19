@@ -58,7 +58,6 @@ func (r *directRows) Next([]driver.Value) error {
 	return errors.New("legacy path called")
 }
 
-// tag::direct-scan[]
 func (r *directRows) NextRow() error {
 	r.s.advances.Add(1)
 	if r.advanced {
@@ -83,7 +82,6 @@ func (r *directRows) ScanColumn(sc driver.ScanContext,
 	}
 }
 
-// end::direct-scan[]
 func TestNativeDirectScan(t *testing.T) {
 	for _, reject := range []bool{false, true} {
 		name := "success"

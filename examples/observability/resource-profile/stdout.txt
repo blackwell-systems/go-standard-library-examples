@@ -1,0 +1,3 @@
+open sessions: 2
+open sessions: 1
+store example.com/records.sessions: disk full

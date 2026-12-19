@@ -1,0 +1,5 @@
+open connections: 0
+  conn 1: open
+  conn 1: ping
+open connections: 1
+  conn 1: close

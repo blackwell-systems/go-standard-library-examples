@@ -15,7 +15,6 @@ import (
 
 type requestKey struct{}
 
-// tag::context-wrapper[]
 type observing struct {
 	next     slog.Handler
 	failures *atomic.Int32
@@ -41,8 +40,6 @@ func (h observing) WithAttrs(a []slog.Attr) slog.Handler {
 func (h observing) WithGroup(name string) slog.Handler {
 	return observing{h.next.WithGroup(name), h.failures}
 }
-
-// end::context-wrapper[]
 
 func TestDerivedContext(t *testing.T) {
 	var b bytes.Buffer
@@ -135,12 +132,10 @@ func TestCloneAndPayloadOwnership(t *testing.T) {
 	for i := 0; i < 12; i++ {
 		r.AddAttrs(slog.Int("n", i))
 	}
-	// tag::clone-record[]
 	copy := r.Clone()
 	copy.AddAttrs(slog.String("child", "elm"))
 	r.AddAttrs(slog.String("parent", "oak"))
 	payload["state"] = "after"
-	// end::clone-record[]
 	check := func(rec slog.Record, want, absent string) {
 		t.Helper()
 		keys := map[string]bool{}
@@ -194,12 +189,10 @@ func TestResolveBoundary(t *testing.T) {
 func TestLegacyBridge(t *testing.T) {
 	var b bytes.Buffer
 	h := slog.NewJSONHandler(&b, &slog.HandlerOptions{Level: slog.LevelWarn})
-	// tag::legacy-bridge[]
 	low := slog.NewLogLogger(h, slog.LevelInfo)
 	high := slog.NewLogLogger(h, slog.LevelWarn)
 	low.Print("filtered")
 	high.Print("legacy")
-	// end::legacy-bridge[]
 	var m map[string]any
 	if err := json.Unmarshal(b.Bytes(), &m); err != nil {
 		t.Fatal(err)

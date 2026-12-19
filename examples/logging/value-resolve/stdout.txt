@@ -1,0 +1,4 @@
+LogValuer resolves to Group
+id String
+by LogValuer
+{"level":"INFO","msg":"got","req":{"id":"oak","by":"ada"}}

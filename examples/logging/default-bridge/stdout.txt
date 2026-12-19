@@ -1,0 +1,3 @@
+DEBUG visible before
+{"level":"WARN","msg":"visible after"}
+{"level":"ERROR","msg":"structured after"}

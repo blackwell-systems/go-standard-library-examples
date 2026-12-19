@@ -1,0 +1,14 @@
+  conn 1: open
+  conn 1: prepare
+  conn 1: reset
+  conn 2: open
+  conn 2: prepare
+  conn 2: insert ash
+bound statement
+  conn 1: prepare
+sql: connection is already closed
+  conn 1: close statement
+  conn 1: close statement
+  conn 2: close statement
+  conn 2: close
+  conn 1: close

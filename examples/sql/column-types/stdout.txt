@@ -1,0 +1,2 @@
+id BIGINT int64 nullable=false known=false
+name TEXT string nullable=false known=false

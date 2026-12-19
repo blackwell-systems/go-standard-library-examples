@@ -1,0 +1,4 @@
+Int64: 7 (int64)
+String: "7"
+Any: formatted as "7"
+Bool: formatted as "true"
