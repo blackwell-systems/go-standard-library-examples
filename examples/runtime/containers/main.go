@@ -5,57 +5,53 @@ import (
 	"io"
 	"os"
 	"reflect"
-	"sort"
+	"slices"
 )
 
 // tag::entries[]
-func entries(m map[string]int) []string {
-	v := reflect.ValueOf(m)
+func entries(m reflect.Value) []string {
 	var out []string
-	for it := v.MapRange(); it.Next(); {
-		k, n := it.Key().String(), it.Value().Int()
-		out = append(out, fmt.Sprintf("%s=%d", k, n))
+	for it := m.MapRange(); it.Next(); {
+		out = append(out, fmt.Sprintf("%v=%v", it.Key(), it.Value()))
 	}
-	sort.Strings(out)
+	slices.Sort(out)
 	return out
 }
 
 // end::entries[]
-// tag::sequence[]
-func prefix(v reflect.Value) []int64 {
-	if !v.IsValid() || !v.Type().CanSeq2() {
-		return nil
+
+func run(w io.Writer) error {
+	// tag::slice[]
+	s := []int{3, 5}
+	v := reflect.ValueOf(&s).Elem()
+	longer := reflect.Append(v, reflect.ValueOf(7))
+	fmt.Fprintf(w, "append: variable=%v result=%v\n", s, longer)
+
+	v.Set(longer)
+	reflect.Swapper(s)(0, 2)
+	fmt.Fprintf(w, "set and swap: variable=%v\n", s)
+
+	v.SetLen(2)
+	v.Index(0).SetInt(9)
+	fmt.Fprintf(w, "shorten: variable=%v result=%v\n", s, longer)
+
+	v.Clear()
+	fmt.Fprintf(w, "clear: variable=%v result=%v\n", s, longer)
+	// end::slice[]
+
+	// tag::map[]
+	m := reflect.ValueOf(map[string]int{"elm": 0, "oak": 3})
+	for _, name := range []string{"elm", "ash"} {
+		x := m.MapIndex(reflect.ValueOf(name))
+		fmt.Fprintf(w, "%s present=%t\n", name, x.IsValid())
 	}
-	if v.Kind() != reflect.Slice && v.Kind() != reflect.Func {
-		return nil
-	}
-	if v.Kind() == reflect.Func && v.IsNil() {
-		return nil
-	}
-	var out []int64
-	for _, x := range v.Seq2() {
-		if !x.CanInt() {
-			break
-		}
-		out = append(out, x.Int())
-		if len(out) == 2 {
-			break
-		}
-	}
-	return out
+	m.SetMapIndex(reflect.ValueOf("ash"), reflect.ValueOf(7))
+	m.SetMapIndex(reflect.ValueOf("oak"), reflect.Value{})
+	fmt.Fprintln(w, "entries:", entries(m))
+	// end::map[]
+	return nil
 }
 
-// end::sequence[]
-func run(w io.Writer) error {
-	m := map[string]int{"oak": 3, "elm": 5}
-	v := reflect.ValueOf(m)
-	missing := !v.MapIndex(reflect.ValueOf("ash")).IsValid()
-	v.SetMapIndex(reflect.ValueOf("oak"), reflect.Value{})
-	s := reflect.MakeSlice(reflect.TypeFor[[]int](), 0, 2)
-	s = reflect.Append(s, reflect.ValueOf(3), reflect.ValueOf(5), reflect.ValueOf(7))
-	_, e := fmt.Fprintf(w, "missing=%t entries=%v\nprefix=%v\n", missing, entries(m), prefix(s))
-	return e
-}
 func main() {
 	if err := run(os.Stdout); err != nil {
 		fmt.Fprintln(os.Stderr, err)

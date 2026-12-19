@@ -1,3 +1,4 @@
-self-version-match=true
-path=example.com/report replacement=example.com/fork
-setting="two words" parsed-go-version=""
+GOOS recorded: true
+same as runtime.GOOS: true
+same Go version: true
+same main package: true

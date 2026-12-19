@@ -23,6 +23,7 @@ func TestCall(t *testing.T) {
 		t.Fatal("variadic")
 	}
 }
+
 func TestVariadic(t *testing.T) {
 	v := reflect.ValueOf(func(xs ...int) int { return len(xs) })
 	a := v.Call([]reflect.Value{reflect.ValueOf(1), reflect.ValueOf(2)})
@@ -31,17 +32,13 @@ func TestVariadic(t *testing.T) {
 		t.Fatal(a, b)
 	}
 }
-func TestConstruct(t *testing.T) {
-	x := reflect.TypeFor[int]()
-	a := reflect.ArrayOf(2, x)
-	s := reflect.SliceOf(x)
-	m := reflect.MapOf(reflect.TypeFor[string](), x)
-	c := reflect.ChanOf(reflect.BothDir, x)
-	f := reflect.FuncOf([]reflect.Type{x}, []reflect.Type{x}, false)
-	st := reflect.StructOf([]reflect.StructField{{Name: "Count", Type: x}})
-	v := reflect.New(st).Elem()
-	v.Field(0).SetInt(7)
-	if a.Len() != 2 || s.Elem() != x || m.Elem() != x || c.ChanDir() != reflect.BothDir || f != reflect.TypeFor[func(int) int]() || v.Field(0).Int() != 7 || doubling()(4) != 8 {
-		t.Fatal("construction")
+
+func TestHalving(t *testing.T) {
+	half := halving()
+	if n, err := half(8); n != 4 || err != nil {
+		t.Fatal(n, err)
+	}
+	if _, err := half(7); err == nil {
+		t.Fatal("accepted odd number")
 	}
 }

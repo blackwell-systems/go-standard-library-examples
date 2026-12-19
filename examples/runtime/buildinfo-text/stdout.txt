@@ -1,0 +1,10 @@
+go	go1.27.4
+path	example.com/report/cmd/report
+mod	example.com/report	v1.2.3	
+dep	example.com/table	v1.0.0
+=>	example.com/fork	v1.0.1	h1:fork
+
+build	-ldflags="-s -w"
+build	vcs.modified=true
+parsed version=""
+original sum="" fork sum="h1:fork"

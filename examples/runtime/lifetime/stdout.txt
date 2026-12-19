@@ -1,2 +1,4 @@
-reachable=o finalizer-before-boundary=false
-pinned=k
+read="oak" error=<nil>
+close=<nil> open resources=0
+second close=handle is closed
+filled="elm"

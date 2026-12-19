@@ -1,2 +1,12 @@
-total=12 greeting="hello oak"
-bad-body=true unknown-operation=true
+quote {"units":4}
+	{Total:12}, <nil>
+greet {"name":"oak"}
+	{Text:hello oak}, <nil>
+quote {"units":0}
+	<nil>, units must be 1 to 100
+quote {"units":4,"extra":1}
+	<nil>, invalid request body: json: unknown field "extra"
+quote {"units":2,"UNITS":4}
+	{Total:12}, <nil>
+delete {}
+	<nil>, unknown operation

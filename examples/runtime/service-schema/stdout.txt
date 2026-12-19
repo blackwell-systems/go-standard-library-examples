@@ -1,2 +1,3 @@
-tenant=oak
-action=read
+[{tenant oak} {action read}] <nil>
+[{tenant leaf} {action write}] <nil>
+other type: wrong value type

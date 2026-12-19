@@ -1,1 +1,4 @@
-frame=true caller=true stack=true
+called from parse
+called from load
+this file: main.go true
+9 of 9 bytes: "goroutine"

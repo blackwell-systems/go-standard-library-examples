@@ -1,2 +1,3 @@
-name=oak count=7
-rejected=true published=false
+<nil>, strconv.ParseInt: parsing "128": value out of range
+{Count:128 Name:oak}, <nil>
+<nil>, unsupported type

@@ -44,9 +44,10 @@ func TestGoldenChild(t *testing.T) {
 }
 
 func TestJoin(t *testing.T) {
-	a, b := join()
-	if !a || !b {
-		t.Fatal("defer or recover contract failed")
+	var b bytes.Buffer
+	join(&b)
+	if got, want := b.String(), "worker events=[\"started\" \"recover=<nil>\"]\n"; got != want {
+		t.Fatalf("got %q, want %q", got, want)
 	}
 }
 

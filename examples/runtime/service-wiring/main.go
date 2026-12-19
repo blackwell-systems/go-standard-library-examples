@@ -15,7 +15,6 @@ type provider struct {
 }
 type plan []provider
 
-// tag::inspect[]
 func inspect(fn any) (provider, error) {
 	v := reflect.ValueOf(fn)
 	if !v.IsValid() || v.Kind() != reflect.Func || v.IsNil() {
@@ -33,8 +32,6 @@ func inspect(fn any) (provider, error) {
 	}
 	return p, nil
 }
-
-// end::inspect[]
 
 // tag::visit[]
 func visit(t reflect.Type, providers map[reflect.Type]provider,
@@ -109,22 +106,34 @@ type config struct{ Region string }
 type repository struct{ Region string }
 type service struct{ Repo repository }
 
-func newConfig() (config, error)                 { return config{"west"}, nil }
-func newRepository(c config) (repository, error) { return repository{c.Region}, nil }
-func newService(r repository) (service, error)   { return service{r}, nil }
-func run(w io.Writer) error {
-	p, e := compile([]any{newService, newRepository, newConfig})
-	if e != nil {
-		return e
-	}
-	values, e := p.construct()
-	if e != nil {
-		return e
-	}
-	s := values[reflect.TypeFor[service]()].Interface().(service)
-	_, e = fmt.Fprintf(w, "providers=%d region=%s\n", len(p), s.Repo.Region)
-	return e
+func newConfig() (config, error) {
+	return config{"west"}, nil
 }
+func newRepository(c config) (repository, error) {
+	return repository{c.Region}, nil
+}
+func newService(r repository) (service, error) {
+	return service{r}, nil
+}
+
+func run(w io.Writer) error {
+	p, err := compile([]any{newService, newRepository, newConfig})
+	if err != nil {
+		return err
+	}
+	for _, step := range p {
+		fmt.Fprintln(w, "step:", step.out)
+	}
+	values, err := p.construct()
+	if err != nil {
+		return err
+	}
+	fmt.Fprintf(w, "%+v\n", values[reflect.TypeFor[service]()])
+	_, err = compile([]any{newService, newRepository})
+	fmt.Fprintln(w, "without newConfig:", err)
+	return nil
+}
+
 func main() {
 	if e := run(os.Stdout); e != nil {
 		fmt.Fprintln(os.Stderr, e)

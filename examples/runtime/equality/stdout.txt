@@ -1,0 +1,9 @@
+{3}: type comparable=true value comparable=true
+{[3]}: type comparable=true value comparable=false
+Equal: true
+slices in boxes: true
+nil and empty slice: false
+int and int64: false
+pointers: true
+map values: true
+map keys: false

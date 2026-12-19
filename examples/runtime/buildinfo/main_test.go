@@ -39,13 +39,13 @@ func TestSelfRead(t *testing.T) {
 	}
 }
 
-func TestRoundtrip(t *testing.T) {
-	x, err := roundtrip()
-	if err != nil {
-		t.Fatal(err)
+func TestSetting(t *testing.T) {
+	info := &debug.BuildInfo{Settings: []debug.BuildSetting{{Key: "CGO_CFLAGS"}}}
+	if v, ok := setting(info, "CGO_CFLAGS"); v != "" || !ok {
+		t.Fatal(v, ok)
 	}
-	if x.GoVersion != "" || x.Path != "example.com/report" || x.Main.Version != "v1.2.3" || len(x.Deps) != 1 || x.Deps[0].Replace == nil || x.Deps[0].Replace.Version != "v1.0.1" || len(x.Settings) != 1 || x.Settings[0].Value != "two words" {
-		t.Fatalf("unexpected synthetic metadata: %#v", x)
+	if v, ok := setting(info, "vcs.revision"); v != "" || ok {
+		t.Fatal(v, ok)
 	}
 }
 

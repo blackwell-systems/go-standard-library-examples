@@ -5,52 +5,38 @@ import (
 	"io"
 	"os"
 	"runtime"
-	"runtime/debug"
-	"time"
 )
 
 // tag::measure[]
+var sink []byte
+
 func measure() (before, after runtime.MemStats) {
 	runtime.ReadMemStats(&before)
+	for range 64 {
+		sink = make([]byte, 1<<20)
+	}
 	runtime.GC()
 	runtime.ReadMemStats(&after)
-	return
+	return before, after
+}
+
+func report(w io.Writer) {
+	before, after := measure()
+	fmt.Fprintf(w, "allocated: %d MiB\n",
+		(after.TotalAlloc-before.TotalAlloc)>>20)
+	fmt.Fprintf(w, "heap grew by less than 2 MiB: %t\n",
+		after.HeapAlloc < before.HeapAlloc+2<<20)
+	fmt.Fprintf(w, "forced collections: %d\n",
+		after.NumForcedGC-before.NumForcedGC)
 }
 
 // end::measure[]
 
-// tag::policy[]
-func policy() (percent, limit, unchanged bool) {
-	oldGC := debug.SetGCPercent(100)
-	defer debug.SetGCPercent(oldGC)
-	oldLimit := debug.SetMemoryLimit(-1)
-	defer debug.SetMemoryLimit(oldLimit)
-	const target = 1 << 40
-	previous := debug.SetMemoryLimit(target)
-	percent = debug.SetGCPercent(100) == 100
-	limit = previous == oldLimit
-	unchanged = debug.SetMemoryLimit(-1) == target
-	return
-}
-
-// end::policy[]
-
-// tag::history[]
-func history() debug.GCStats {
-	stats := debug.GCStats{PauseQuantiles: make([]time.Duration, 5)}
-	debug.ReadGCStats(&stats)
-	return stats
-}
-
-// end::history[]
-
 func run(w io.Writer) error {
-	a, b := measure()
-	p, l, q := policy()
-	s := history()
-	_, err := fmt.Fprintf(w, "forced-collection=%t cumulative-alloc=%t\npolicy=%t previous-limit=%t query=%t\nquantiles=%d paired-history=%t\n", b.NumForcedGC > a.NumForcedGC, b.TotalAlloc >= a.TotalAlloc, p, l, q, len(s.PauseQuantiles), len(s.Pause) == len(s.PauseEnd))
-	return err
+	report(w)
+	return nil
 }
+
 func main() {
 	if err := run(os.Stdout); err != nil {
 		fmt.Fprintln(os.Stderr, err)

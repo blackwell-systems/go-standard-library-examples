@@ -1,2 +1,3 @@
-configured=1 restored=true
-deferred=true recover-nil=true
+limit=1 additional goroutines=4
+previous number restored=true
+worker events=["started" "recover=<nil>"]

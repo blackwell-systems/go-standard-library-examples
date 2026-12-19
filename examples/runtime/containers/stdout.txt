@@ -1,2 +1,7 @@
-missing=true entries=[elm=5]
-prefix=[3 5]
+append: variable=[3 5] result=[3 5 7]
+set and swap: variable=[7 5 3]
+shorten: variable=[9 5] result=[9 5 3]
+clear: variable=[0 0] result=[0 0 3]
+elm present=true
+ash present=false
+entries: [ash=7 elm=0]

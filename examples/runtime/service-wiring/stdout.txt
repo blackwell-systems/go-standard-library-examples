@@ -1,1 +1,5 @@
-providers=3 region=west
+step: main.config
+step: main.repository
+step: main.service
+{Repo:{Region:west}}
+without newConfig: missing provider for main.config

@@ -47,7 +47,6 @@ func signature(fn any) (operation, error) {
 
 // end::signature[]
 
-// tag::register[]
 func build(regs []registration) (*router, error) {
 	ops := make(map[string]operation, len(regs))
 	for _, reg := range regs {
@@ -62,8 +61,6 @@ func build(regs []registration) (*router, error) {
 	}
 	return &router{operations: ops}, nil
 }
-
-// end::register[]
 
 // tag::decode[]
 func decode(body []byte, t reflect.Type) (reflect.Value, error) {
@@ -120,6 +117,17 @@ type quote struct {
 type price struct {
 	Total int `json:"total"`
 }
+
+func calculate(ctx context.Context, q quote) (price, error) {
+	if err := ctx.Err(); err != nil {
+		return price{}, err
+	}
+	if q.Units < 1 || q.Units > 100 {
+		return price{}, errors.New("units must be 1 to 100")
+	}
+	return price{Total: q.Units * 3}, nil
+}
+
 type greeting struct {
 	Name string `json:"name"`
 }
@@ -127,15 +135,6 @@ type message struct {
 	Text string `json:"text"`
 }
 
-func calculate(ctx context.Context, q quote) (price, error) {
-	if err := ctx.Err(); err != nil {
-		return price{}, err
-	}
-	if q.Units < 1 || q.Units > 100 {
-		return price{}, errors.New("invalid units")
-	}
-	return price{Total: q.Units * 3}, nil
-}
 func greet(ctx context.Context, g greeting) (message, error) {
 	if err := ctx.Err(); err != nil {
 		return message{}, err
@@ -143,28 +142,30 @@ func greet(ctx context.Context, g greeting) (message, error) {
 	return message{Text: "hello " + g.Name}, nil
 }
 
-func demo() (*router, error) {
-	return build([]registration{{"quote", calculate}, {"greet", greet}})
-}
 func run(w io.Writer) error {
-	r, err := demo()
+	// tag::use[]
+	r, err := build([]registration{
+		{"quote", calculate}, {"greet", greet},
+	})
 	if err != nil {
 		return err
 	}
-	ctx := context.Background()
-	a, err := r.call(ctx, "quote", []byte(`{"units":4}`))
-	if err != nil {
-		return err
+	for _, c := range []struct{ name, body string }{
+		{"quote", `{"units":4}`},
+		{"greet", `{"name":"oak"}`},
+		{"quote", `{"units":0}`},
+		{"quote", `{"units":4,"extra":1}`},
+		{"quote", `{"units":2,"UNITS":4}`},
+		{"delete", `{}`},
+	} {
+		result, err := r.call(context.Background(),
+			c.name, []byte(c.body))
+		fmt.Fprintf(w, "%s %s\n\t%+v, %v\n", c.name, c.body, result, err)
 	}
-	b, err := r.call(ctx, "greet", []byte(`{"name":"oak"}`))
-	if err != nil {
-		return err
-	}
-	_, bad := r.call(ctx, "quote", []byte(`{"units":"four"}`))
-	_, unknown := r.call(ctx, "delete", []byte(`{}`))
-	_, err = fmt.Fprintf(w, "total=%d greeting=%q\nbad-body=%t unknown-operation=%t\n", a.(price).Total, b.(message).Text, errors.Is(bad, errBody), errors.Is(unknown, errOperation))
-	return err
+	// end::use[]
+	return nil
 }
+
 func main() {
 	if err := run(os.Stdout); err != nil {
 		fmt.Fprintln(os.Stderr, err)

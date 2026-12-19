@@ -5,8 +5,6 @@ import (
 	"context"
 	"os"
 	"os/exec"
-	"runtime"
-	"runtime/debug"
 	"testing"
 	"time"
 )
@@ -46,30 +44,5 @@ func TestMeasurement(t *testing.T) {
 	}
 	if b.HeapInuse < b.HeapAlloc || b.HeapIdle < b.HeapReleased || b.HeapSys != b.HeapInuse+b.HeapIdle {
 		t.Fatal("heap accounting mismatch")
-	}
-}
-func TestHistory(t *testing.T) {
-	runtime.GC()
-	s := history()
-	if len(s.Pause) == 0 || len(s.Pause) != len(s.PauseEnd) || len(s.PauseQuantiles) != 5 {
-		t.Fatal("history shape")
-	}
-	for i := 1; i < len(s.PauseQuantiles); i++ {
-		if s.PauseQuantiles[i] < s.PauseQuantiles[i-1] {
-			t.Fatal("unordered quantiles")
-		}
-	}
-	debug.ReadGCStats(&s)
-	if len(s.Pause) != len(s.PauseEnd) {
-		t.Fatal("reuse shape")
-	}
-}
-func TestFreeOSMemory(t *testing.T) {
-	var a, b runtime.MemStats
-	runtime.ReadMemStats(&a)
-	debug.FreeOSMemory()
-	runtime.ReadMemStats(&b)
-	if b.NumForcedGC <= a.NumForcedGC {
-		t.Fatal("no forced collection")
 	}
 }

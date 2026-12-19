@@ -1,0 +1,5 @@
+copy: need a non-nil pointer
+pointer: <nil>
+entry: {Name:elm hidden:0}
+hidden: CanAddr=true CanSet=false CanInterface=false
+field of a copy: CanSet=false value="elm" true

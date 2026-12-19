@@ -1,0 +1,4 @@
+limit: 1024 MiB
+percent: 50
+an end time for each pause: true
+minimum <= median <= maximum: true

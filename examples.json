@@ -2739,6 +2739,86 @@
     "stdout": "examples/runtime/service-wiring/stdout.txt"
   },
   {
+    "id": "runtime-bridge",
+    "action": "run",
+    "args": [
+      "./examples/runtime/bridge"
+    ],
+    "stdout": "examples/runtime/bridge/stdout.txt"
+  },
+  {
+    "id": "runtime-buildinfo-text",
+    "action": "run",
+    "args": [
+      "./examples/runtime/buildinfo-text"
+    ],
+    "stdout": "examples/runtime/buildinfo-text/stdout.txt"
+  },
+  {
+    "id": "runtime-channels",
+    "action": "run",
+    "args": [
+      "./examples/runtime/channels"
+    ],
+    "stdout": "examples/runtime/channels/stdout.txt"
+  },
+  {
+    "id": "runtime-construct",
+    "action": "run",
+    "args": [
+      "./examples/runtime/construct"
+    ],
+    "stdout": "examples/runtime/construct/stdout.txt"
+  },
+  {
+    "id": "runtime-crash",
+    "action": "run",
+    "args": [
+      "./examples/runtime/crash"
+    ],
+    "stdout": "examples/runtime/crash/stdout.txt"
+  },
+  {
+    "id": "runtime-equality",
+    "action": "run",
+    "args": [
+      "./examples/runtime/equality"
+    ],
+    "stdout": "examples/runtime/equality/stdout.txt"
+  },
+  {
+    "id": "runtime-gc-policy",
+    "action": "run",
+    "args": [
+      "./examples/runtime/gc-policy"
+    ],
+    "stdout": "examples/runtime/gc-policy/stdout.txt"
+  },
+  {
+    "id": "runtime-methods",
+    "action": "run",
+    "args": [
+      "./examples/runtime/methods"
+    ],
+    "stdout": "examples/runtime/methods/stdout.txt"
+  },
+  {
+    "id": "runtime-sequences",
+    "action": "run",
+    "args": [
+      "./examples/runtime/sequences"
+    ],
+    "stdout": "examples/runtime/sequences/stdout.txt"
+  },
+  {
+    "id": "runtime-settable",
+    "action": "run",
+    "args": [
+      "./examples/runtime/settable"
+    ],
+    "stdout": "examples/runtime/settable/stdout.txt"
+  },
+  {
     "id": "hash-transfer",
     "action": "run",
     "args": [

@@ -2,17 +2,31 @@ package main
 
 import (
 	"debug/buildinfo"
+	"errors"
 	"fmt"
 	"io"
 	"os"
+	"runtime"
 	"runtime/debug"
 )
+
+// tag::setting[]
+func setting(info *debug.BuildInfo, key string) (string, bool) {
+	for _, s := range info.Settings {
+		if s.Key == key {
+			return s.Value, true
+		}
+	}
+	return "", false
+}
+
+// end::setting[]
 
 // tag::inspect[]
 func inspect() (running, file *debug.BuildInfo, err error) {
 	running, ok := debug.ReadBuildInfo()
 	if !ok {
-		return nil, nil, fmt.Errorf("no running build info")
+		return nil, nil, errors.New("no build information")
 	}
 	path, err := os.Executable()
 	if err != nil {
@@ -24,44 +38,20 @@ func inspect() (running, file *debug.BuildInfo, err error) {
 
 // end::inspect[]
 
-// tag::roundtrip[]
-func roundtrip() (*debug.BuildInfo, error) {
-	info := &debug.BuildInfo{
-		GoVersion: "go1.27.4", Path: "example.com/report",
-		Main: debug.Module{
-			Path: "example.com/report", Version: "v1.2.3",
-		},
-		Deps: []*debug.Module{{
-			Path: "example.com/dep", Version: "v1.0.0",
-			Replace: &debug.Module{
-				Path: "example.com/fork", Version: "v1.0.1",
-			}}},
-		Settings: []debug.BuildSetting{
-			{Key: "note", Value: "two words"},
-		},
-	}
-	return debug.ParseBuildInfo(info.String())
-}
-
-// end::roundtrip[]
-
 func run(w io.Writer) error {
 	running, file, err := inspect()
 	if err != nil {
 		return err
 	}
-	if running.GoVersion == "" || running.GoVersion != file.GoVersion {
-		return fmt.Errorf("self build version mismatch")
-	}
-	parsed, err := roundtrip()
-	if err != nil {
-		return err
-	}
-	if len(parsed.Deps) != 1 || parsed.Deps[0].Replace == nil || len(parsed.Settings) != 1 {
-		return fmt.Errorf("incomplete fixture metadata")
-	}
-	_, err = fmt.Fprintf(w, "self-version-match=%t\npath=%s replacement=%s\nsetting=%q parsed-go-version=%q\n", running.GoVersion == file.GoVersion, parsed.Path, parsed.Deps[0].Replace.Path, parsed.Settings[0].Value, parsed.GoVersion)
-	return err
+	// tag::show[]
+	goos, ok := setting(file, "GOOS")
+	fmt.Fprintln(w, "GOOS recorded:", ok)
+	fmt.Fprintln(w, "same as runtime.GOOS:", goos == runtime.GOOS)
+	fmt.Fprintln(w, "same Go version:",
+		running.GoVersion == file.GoVersion)
+	fmt.Fprintln(w, "same main package:", running.Path == file.Path)
+	// end::show[]
+	return nil
 }
 
 func main() {

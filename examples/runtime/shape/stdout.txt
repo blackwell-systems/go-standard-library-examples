@@ -1,3 +1,8 @@
-direct=2 visible=4 promoted=2
-name=oak tag=name nil-error=true
-value-methods=1 pointer-methods=2
+declared Header at [0] embedded=true
+declared Count at [1] embedded=false
+visible Header at [0] tag="" present=false
+visible Name at [0 0] tag="name" present=true
+visible Note at [0 1] tag="" present=true
+visible Count at [1] tag="" present=false
+with header: name="oak" error=false
+nil header: name="" error=true

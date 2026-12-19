@@ -26,42 +26,35 @@ func TestMap(t *testing.T) {
 		t.Fatal("empty map")
 	}
 }
-func TestSeq(t *testing.T) {
-	if got := prefix(reflect.ValueOf([]int{1, 2, 3})); !reflect.DeepEqual(got, []int64{1, 2}) {
-		t.Fatal(got)
+
+func TestSliceOperations(t *testing.T) {
+	s := []int{1, 2}
+	v := reflect.ValueOf(&s).Elem()
+	v.Grow(2)
+	v.SetLen(4)
+	v.Index(2).SetInt(3)
+	v.Index(3).SetInt(4)
+	if v.Len() != 4 || v.Cap() < 4 {
+		t.Fatal(s)
 	}
-	n := 0
-	seq := func(yield func(int, int) bool) {
-		for i := range 5 {
-			n++
-			if !yield(i, i+10) {
-				return
-			}
-		}
+	v.SetCap(4)
+	if v.Cap() != 4 {
+		t.Fatal(v.Cap())
 	}
-	if got := prefix(reflect.ValueOf(seq)); !reflect.DeepEqual(got, []int64{10, 11}) || n != 2 {
-		t.Fatal(got, n)
+	reflect.Swapper(s)(0, 3)
+	if s[0] != 4 || s[3] != 1 {
+		t.Fatal(s)
 	}
-	if prefix(reflect.Value{}) != nil || prefix(reflect.ValueOf((func(func(int, int) bool))(nil))) != nil || prefix(reflect.ValueOf((*[2]int)(nil))) != nil {
-		t.Fatal("invalid")
+	d := make([]int, 2)
+	if reflect.Copy(reflect.ValueOf(d), v) != 2 || !reflect.DeepEqual(d, []int{4, 2}) {
+		t.Fatal(d)
 	}
-}
-func TestChannel(t *testing.T) {
-	c := reflect.MakeChan(reflect.TypeFor[chan int](), 1)
-	if !c.TrySend(reflect.ValueOf(7)) || c.TrySend(reflect.ValueOf(8)) {
-		t.Fatal("send")
+	v.Clear()
+	if !reflect.DeepEqual(s, []int{0, 0, 0, 0}) {
+		t.Fatal(s)
 	}
-	v, ok := c.TryRecv()
-	if !ok || v.Int() != 7 {
-		t.Fatal(v, ok)
-	}
-	v, ok = c.TryRecv()
-	if ok || v.IsValid() {
-		t.Fatal("empty")
-	}
-	c.Close()
-	v, ok = c.TryRecv()
-	if ok || !v.IsValid() || v.Int() != 0 {
-		t.Fatal("closed")
+	a := reflect.AppendSlice(v, reflect.ValueOf([]int{5, 6}))
+	if a.Len() != 6 || a.Index(4).Int() != 5 {
+		t.Fatal(a)
 	}
 }

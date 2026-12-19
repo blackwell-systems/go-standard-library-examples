@@ -1,3 +1,5 @@
-invalid=true typed-nil=true zero=true
-same-kind=true same-type=false
-name=leaf
+nil interface: kind=invalid
+nil pointer: type=*main.entry kind=ptr zero=true
+zero struct: type=main.entry kind=struct zero=true
+defined string: type=main.label kind=string zero=false
+same kind=true same type=false

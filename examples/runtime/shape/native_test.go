@@ -30,26 +30,6 @@ func TestIterators(t *testing.T) {
 	if n != 2 {
 		t.Fatal(n)
 	}
-	n = 0
-	for m, x := range v.Methods() {
-		if m.Name != "Read" || x.Type().NumIn() != 0 {
-			t.Fatal(m)
-		}
-		n++
-	}
-	if n != 1 {
-		t.Fatal(n)
-	}
-	n = 0
-	for m := range v.Type().Methods() {
-		if m.Name != "Read" {
-			t.Fatal(m)
-		}
-		n++
-	}
-	if n != 1 {
-		t.Fatal(n)
-	}
 	ft := reflect.TypeFor[func(int, string) bool]()
 	n = 0
 	for x := range ft.Ins() {

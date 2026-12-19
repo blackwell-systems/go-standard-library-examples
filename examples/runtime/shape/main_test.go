@@ -18,27 +18,15 @@ func TestFields(t *testing.T) {
 		t.Fatal("nil traversal")
 	}
 }
+
 func TestTags(t *testing.T) {
 	x := reflect.TypeFor[Header]()
-	f, _ := x.FieldByName("Hidden")
+	f, _ := x.FieldByName("Note")
 	s, ok := f.Tag.Lookup("wire")
 	if !ok || s != "" {
 		t.Fatal("empty tag")
 	}
 	if _, ok := f.Tag.Lookup("absent"); ok {
 		t.Fatal("absent tag")
-	}
-}
-func TestMethods(t *testing.T) {
-	x := reflect.TypeFor[Record]()
-	if x.NumMethod() != 1 || reflect.PointerTo(x).NumMethod() != 2 {
-		t.Fatal("method sets")
-	}
-	m, ok := x.MethodByName("Read")
-	if !ok || m.Type.NumIn() != 1 || !m.IsExported() {
-		t.Fatal("method metadata")
-	}
-	if reflect.ValueOf(Record{}).MethodByName("Read").Type().NumIn() != 0 {
-		t.Fatal("bound method")
 	}
 }

@@ -1,0 +1,9 @@
+*int
+[2]int
+[]int
+map[string]int
+<-chan int
+func(string) int
+struct { Count int "json:\"count\"" }
+same slice type: true
+new record: {Count:7}

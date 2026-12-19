@@ -1,0 +1,6 @@
+main.Counter has Read: func(main.Counter) int
+*main.Counter has Add: func(*main.Counter, int)
+*main.Counter has Read: func(*main.Counter) int
+fmt.Stringer has String: func() string
+bound: func(int) and func() int
+counter=7 read=3

@@ -8,15 +8,15 @@ import (
 )
 
 func TestLayout(t *testing.T) {
-	if !layout() {
-		t.Fatal("layout")
+	var s spread
+	if unsafe.Offsetof(s.count)%unsafe.Alignof(s.count) != 0 {
+		t.Fatal("unaligned count")
+	}
+	if unsafe.Offsetof(s.tail)+unsafe.Sizeof(s.tail) > unsafe.Sizeof(s) {
+		t.Fatal("field outside struct")
 	}
 }
-func TestView(t *testing.T) {
-	if view() != [4]byte{'o', 'O', 'k', '!'} {
-		t.Fatal("alias")
-	}
-}
+
 func TestSliceData(t *testing.T) {
 	var nilSlice []byte
 	if unsafe.SliceData(nilSlice) != nil || unsafe.Slice((*byte)(nil), 0) != nil {

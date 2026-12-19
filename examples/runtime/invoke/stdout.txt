@@ -1,1 +1,5 @@
-call=8 generated=14
+sum: 8
+rejected: argument 1: have string, need int
+variadic: 2 3
+half(8) = 4, <nil>
+half(7) = 7, odd number

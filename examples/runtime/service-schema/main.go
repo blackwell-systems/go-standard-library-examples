@@ -43,7 +43,6 @@ func compile(t reflect.Type) (descriptor, error) {
 
 // end::compile[]
 
-// tag::project[]
 func (d descriptor) project(x any) ([]attribute, error) {
 	v := reflect.ValueOf(x)
 	if !v.IsValid() || d.typ == nil || v.Type() != d.typ {
@@ -57,8 +56,7 @@ func (d descriptor) project(x any) ([]attribute, error) {
 	return out, nil
 }
 
-// end::project[]
-
+// tag::request[]
 type tenant string
 type request struct {
 	Tenant   tenant `audit:"tenant"`
@@ -67,22 +65,27 @@ type request struct {
 	Password string `audit:"-"`
 }
 
+// end::request[]
+
 func run(w io.Writer) error {
-	d, e := compile(reflect.TypeFor[request]())
-	if e != nil {
-		return e
+	// tag::use[]
+	d, err := compile(reflect.TypeFor[request]())
+	if err != nil {
+		return err
 	}
-	a, e := d.project(request{Tenant: "oak", Action: "read", Token: "secret", Password: "secret"})
-	if e != nil {
-		return e
+	for _, r := range []request{
+		{Tenant: "oak", Action: "read", Token: "secret"},
+		{Tenant: "leaf", Action: "write", Password: "secret"},
+	} {
+		attributes, err := d.project(r)
+		fmt.Fprintln(w, attributes, err)
 	}
-	for _, x := range a {
-		if _, e = fmt.Fprintf(w, "%s=%s\n", x.Name, x.Value); e != nil {
-			return e
-		}
-	}
+	_, err = d.project(struct{ Tenant, Action string }{})
+	fmt.Fprintln(w, "other type:", err)
+	// end::use[]
 	return nil
 }
+
 func main() {
 	if e := run(os.Stdout); e != nil {
 		fmt.Fprintln(os.Stderr, e)

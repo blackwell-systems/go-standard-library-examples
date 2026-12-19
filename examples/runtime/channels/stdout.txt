@@ -1,0 +1,4 @@
+empty: valid=false ok=false
+holding a zero: valid=true ok=true
+closed: valid=true ok=false
+sum: 165

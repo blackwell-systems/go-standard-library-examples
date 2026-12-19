@@ -29,6 +29,10 @@ func TestRegistration(t *testing.T) {
 		}
 	}
 }
+func demo() (*router, error) {
+	return build([]registration{{"quote", calculate}, {"greet", greet}})
+}
+
 func TestTypedDispatch(t *testing.T) {
 	r, e := demo()
 	if e != nil {
