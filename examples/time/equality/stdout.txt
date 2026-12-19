@@ -1,0 +1,2 @@
+equal=true operator=false compare=0 raw-keys=2 instant-keys=1
+sorted=true ties-preserved=true

@@ -1,0 +1,5 @@
+3fefffffffffffff
+3ff0000000000000
+3ff0000000000001
+gaps: true true
+fraction=0.75 exponent=4 restored=12

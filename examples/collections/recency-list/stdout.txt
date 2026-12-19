@@ -1,0 +1,2 @@
+recent first: [A B]
+evicted: B true remaining: [A]

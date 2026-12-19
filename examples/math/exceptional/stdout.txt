@@ -1,0 +1,2 @@
+library infinity=true built-in NaN=true
+zero equal=true signs=true,false

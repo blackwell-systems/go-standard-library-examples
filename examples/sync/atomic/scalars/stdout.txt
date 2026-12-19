@@ -1,0 +1,20 @@
+load: 10
+add (new): 13
+swap (old): 13
+stale CAS: false
+current CAS: true
+final: 21
+or (old): 0
+and (old): 3
+flags: 2
+first: true
+second: false
+swap (old): true
+flag: true
+raw load: 10
+raw add (new): 13
+raw swap (old): 13
+raw CAS: true
+raw or (old): 21
+raw and (old): 23
+raw final: 7

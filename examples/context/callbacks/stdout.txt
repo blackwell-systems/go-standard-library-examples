@@ -1,0 +1,5 @@
+stopped: true
+stopped again: false
+running stop: false
+completed
+late stop: false

@@ -1,0 +1,2 @@
+right: ".....a|X\n..long|Y\n"
+tabs: "a\t\t|X\nlong\t|Y\n"

@@ -1,0 +1,3 @@
+first joined: "first\n"
+after release: "tail\n"
+EOF=true holder joined=true

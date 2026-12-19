@@ -1,0 +1,2 @@
+same output: true
+reset restores output: true

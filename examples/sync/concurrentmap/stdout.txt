@@ -1,0 +1,8 @@
+existing: starting true
+transition: true
+previous: ready true
+stale delete: false
+removed: draining true
+present: false
+keys: [alpha beta]
+empty: true

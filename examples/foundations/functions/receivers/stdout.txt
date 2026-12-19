@@ -1,0 +1,2 @@
+value receiver: 1 XB
+pointer receiver: 3 XB

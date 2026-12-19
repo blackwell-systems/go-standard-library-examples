@@ -1,0 +1,2 @@
+buffer: "Head", owned: "head"
+buffer: "next", owned: "head"

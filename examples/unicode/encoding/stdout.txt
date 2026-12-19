@@ -1,0 +1,8 @@
+U+007F valid=true len=1 bytes=7f
+U+0080 valid=true len=2 bytes=c2 80
+U+07FF valid=true len=2 bytes=df bf
+U+0800 valid=true len=3 bytes=e0 a0 80
+U+FFFF valid=true len=3 bytes=ef bf bf
+U+10000 valid=true len=4 bytes=f0 90 80 80
+U+10FFFF valid=true len=4 bytes=f4 8f bf bf
+U+D800 valid=false len=-1 bytes=ef bf bd

@@ -1,0 +1,3 @@
+original=original copy=copy body-shared=true
+status=201 header=before body=record
+trailer=yes

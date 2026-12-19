@@ -1,0 +1,3 @@
+sha256 prefix: 83ad600e2b5ac1ce
+restored: true
+compressed digest matches: true

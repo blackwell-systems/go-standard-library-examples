@@ -1,0 +1,7 @@
+[a b c] [a b c]
+0 a
+1 b
+2 c
+first a
+rest [b c]
+again []

@@ -1,0 +1,3 @@
+invalid=true typed-nil=true zero=true
+same-kind=true same-type=false
+name=leaf

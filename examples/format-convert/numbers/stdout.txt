@@ -1,0 +1,6 @@
+"443": 443 ok
+"65536": 0 range
+"-1": 0 syntax
+"0": 0 other
+base zero: 31
+port=443 secure=true

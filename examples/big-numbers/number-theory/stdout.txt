@@ -1,0 +1,4 @@
+3^4 mod 7=4
+inverse of 3 mod 11=4
+inverse of 2 mod 4=<nil>
+gcd=6 identity=true

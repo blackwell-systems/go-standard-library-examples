@@ -1,0 +1,3 @@
+self-version-match=true
+path=example.com/report replacement=example.com/fork
+setting="two words" parsed-go-version=""

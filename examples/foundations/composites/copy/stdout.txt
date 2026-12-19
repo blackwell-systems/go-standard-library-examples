@@ -1,0 +1,4 @@
+copied: 4 [10 20 30 40] [99 20 30 40]
+short count: 2 [10 20]
+removed: [10 30 40] old view: [10 30 40 0]
+cleared: [0 0 0 0] length: 3

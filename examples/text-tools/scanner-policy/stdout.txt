@@ -1,0 +1,7 @@
+Ident "user-name"
+"=" "="
+Int "12"
+"\n" "\n"
+Comment "// note"
+"\n" "\n"
+Ident "next"

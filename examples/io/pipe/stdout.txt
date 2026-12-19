@@ -1,0 +1,3 @@
+read: 2 "AB" <nil>
+read: 2 "CD" <nil>
+read: 0 "" EOF

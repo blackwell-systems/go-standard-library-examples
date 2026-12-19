@@ -1,0 +1,3 @@
+zero=true epoch-zero=false equal=false
+seconds=-1 fraction=999999999 ms=-1 us=-1
+date=2026-03-02 instant=1970-01-01T00:00:00.5Z

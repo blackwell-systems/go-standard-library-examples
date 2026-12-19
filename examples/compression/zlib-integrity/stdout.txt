@@ -1,0 +1,2 @@
+verified="station=cedar\n"
+checksum rejected=true

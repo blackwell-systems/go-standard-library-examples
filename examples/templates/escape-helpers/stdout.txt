@@ -1,0 +1,2 @@
+A&amp;B
+query=A%26B

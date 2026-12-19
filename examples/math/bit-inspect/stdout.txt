@@ -1,0 +1,6 @@
+00101100: len=6 leading=2 trailing=2 ones=3
+left=01011000 right=00010110 reverse=00110100
+byte reverse=efcdab8967452301
+bit reverse=f7b3d591e6a2c480
+first set: 2/true
+empty: 0/false

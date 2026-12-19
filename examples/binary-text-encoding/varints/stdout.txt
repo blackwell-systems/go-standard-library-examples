@@ -1,0 +1,2 @@
+fields=ac 02 03
+count=300 delta=-2

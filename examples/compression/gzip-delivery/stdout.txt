@@ -1,0 +1,2 @@
+before outer flush: empty=true
+after outer flush: restored="cedar"

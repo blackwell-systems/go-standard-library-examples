@@ -1,0 +1,4 @@
+nil: 0 false 0
+stored zero: 0 true
+shared: 2 2
+cleared: 0 false

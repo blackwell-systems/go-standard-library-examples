@@ -1,0 +1,2 @@
+success stdout="record\n"
+exit=7 stdout="record\n" stderr="diagnostic\n"

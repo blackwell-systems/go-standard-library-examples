@@ -1,0 +1,10 @@
+accepted: 6 buffered: 6
+before: ""
+after: "record"
+flush: true
+delivered: "re" pending: 4
+later: 0 true
+after reset: 0
+before commit: 0
+after commit: 3
+output: "42\n"

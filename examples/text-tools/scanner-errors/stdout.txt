@@ -1,0 +1,3 @@
+"\"\\x41\"" diagnostics=0 value-valid=true
+"\"\\uD800\"" diagnostics=0 value-valid=false
+"\"\\400\"" diagnostics=0 value-valid=false

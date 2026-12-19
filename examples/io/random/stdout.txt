@@ -1,0 +1,5 @@
+at 2: "CDE" <nil>
+at 6: "GH" EOF
+next Read: "ABC" <nil>
+WriteAt: 2 pos=8
+file: "ABXYEFGH" <nil>

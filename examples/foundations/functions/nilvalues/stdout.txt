@@ -1,0 +1,6 @@
+nil interface: true
+typed nil: false true
+nil receiver: absent
+shared: done
+different types: false
+slice versus nil: false

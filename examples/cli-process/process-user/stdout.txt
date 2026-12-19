@@ -1,0 +1,3 @@
+ok exited=true success=true code=0
+fail exited=true success=false code=7
+missing=true other=false

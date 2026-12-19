@@ -1,0 +1,4 @@
+inner: 5
+outer: 4
+assigned: 5
+same block: 6 10

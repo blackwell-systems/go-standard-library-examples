@@ -1,0 +1,3 @@
+main.Count=2 uint8=3
+index=2 draws=2
+grid: 0 0.9999999999999999

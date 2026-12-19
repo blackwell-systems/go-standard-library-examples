@@ -1,0 +1,7 @@
+wrap: signed=-128 unsigned=0
+-129: int8=0/false uint8=0/false
+-128: int8=-128/true uint8=0/false
+127: int8=127/true uint8=127/true
+128: int8=0/false uint8=128/true
+255: int8=0/false uint8=255/true
+256: int8=0/false uint8=0/false

@@ -1,0 +1,3 @@
+same input: true
+seed retained: true
+empty state: true

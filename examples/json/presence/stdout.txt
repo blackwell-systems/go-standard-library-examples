@@ -1,0 +1,4 @@
+{} present=false null=false value=false
+{"enabled":null} present=true null=true value=false
+{"enabled":false} present=true null=false value=false
+{"enabled":true} present=true null=false value=true

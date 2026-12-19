@@ -1,0 +1,3 @@
+copied value: 5
+current value: 9
+map entry: 3

@@ -1,0 +1,4 @@
+[a.txt] <nil>
+[a.txt] <nil>
+all: [a.txt b.log] <nil>
+missing: true

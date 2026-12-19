@@ -1,0 +1,6 @@
+line: "red"
+line: ""
+line: "blue"
+saved: ["red" "blue"]
+small limit: bufio.Scanner: token too long
+token: "abcdefghijkl"

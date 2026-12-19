@@ -1,0 +1,2 @@
+zero=nil: true absent=true
+same=true different=true value=17 ok=true

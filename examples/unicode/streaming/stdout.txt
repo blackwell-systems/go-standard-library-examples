@@ -1,0 +1,4 @@
+U+0041: 41
+U+20AC: e2 82 ac
+U+FFFD: e2
+U+FFFD: 82

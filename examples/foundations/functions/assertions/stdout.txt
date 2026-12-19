@@ -1,0 +1,8 @@
+concrete: ready true
+optional: true
+after reset: ""
+failed: 0 false
+nil interface
+nil record
+record: done
+scalar

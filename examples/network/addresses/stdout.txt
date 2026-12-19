@@ -1,0 +1,3 @@
+legacy-alias=192.0.2.10
+endpoint=192.0.2.9:443
+prefix=192.0.2.0/24

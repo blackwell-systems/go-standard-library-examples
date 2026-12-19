@@ -1,0 +1,4 @@
+concat: "ABCD" <nil>
+fanout: 4 "ABCD" "ABCD" <nil>
+failure: 1 "ABCD" "A" "" write failure
+tee: 2 "AB" seen="AB" remaining=2 <nil>

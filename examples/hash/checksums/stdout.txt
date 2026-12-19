@@ -1,0 +1,6 @@
+Adler-32: 091e01de
+CRC-32 IEEE: cbf43926
+CRC-32 Castagnoli: e3069283
+CRC-32 Koopman: 2d3dd0ae
+CRC-64 ISO: b90956c775a41001
+CRC-64 ECMA polynomial: 995dc9bbdf1939fa

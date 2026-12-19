@@ -1,0 +1,4 @@
+New version=4 variant=10 roundtrip=true
+NewV4 version=4 variant=10 roundtrip=true
+NewV7 version=7 variant=10 roundtrip=true
+fixed unix milliseconds=1645557742000 valid=true

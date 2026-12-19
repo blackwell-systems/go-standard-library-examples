@@ -1,0 +1,2 @@
+buffer: n=6 data="ready\n"
+discard: n=6

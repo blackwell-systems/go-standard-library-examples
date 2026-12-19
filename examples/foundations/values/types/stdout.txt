@@ -1,0 +1,3 @@
+seconds: 3 (main.Seconds)
+delay: 3000 (main.Milliseconds)
+same type: 3000

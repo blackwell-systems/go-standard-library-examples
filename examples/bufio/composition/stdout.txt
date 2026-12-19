@@ -1,0 +1,15 @@
+copy: 12 "payload:tail"
+delegations: 1 0
+delegated:
+transfer: 1 true
+pending: 0
+later: 0 true
+flush: true
+delivered: "x"
+buffered:
+transfer: 1 true
+pending: 1
+later: 1 false
+flush: false
+delivered: "xy"
+response: "ok\n"

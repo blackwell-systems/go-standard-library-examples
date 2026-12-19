@@ -1,0 +1,2 @@
+digest size: 32
+linked: false

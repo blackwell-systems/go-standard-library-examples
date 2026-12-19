@@ -1,0 +1,2 @@
+name: alpha (*main.record)
+original: [alpha beta], clone: [gamma beta] (main.Labels)

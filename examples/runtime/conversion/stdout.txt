@@ -1,0 +1,4 @@
+narrow=127 overflow=true
+pair=[3 5] short=true
+type-comparable=true value-comparable=false
+nil-empty-equal=false

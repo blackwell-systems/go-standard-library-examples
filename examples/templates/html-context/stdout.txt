@@ -1,0 +1,1 @@
+<p>A&amp;B</p><input value="A&amp;B"><a href="/search?q=A%26B">Search</a>

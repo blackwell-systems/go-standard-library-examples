@@ -1,0 +1,4 @@
+exp subtraction lost=true expm1 nonzero=true
+log rounded input lost=true log1p nonzero=true
+naive overflow=true hypot finite=true
+separate=0 fused exact=true

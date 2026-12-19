@@ -1,0 +1,4 @@
+z: (2+3i) (complex64)
+parts: 2 3 (float32)
+product: (8-1i)
+equal: true

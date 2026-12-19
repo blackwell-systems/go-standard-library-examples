@@ -1,0 +1,4 @@
+all: 8 "ABCDEFGH" <nil>
+n=4: 4 "ABCD" <nil> remaining=4
+n=10: 8 "ABCDEFGH" EOF remaining=0
+buffer: 8 "ABCDEFGH" <nil>

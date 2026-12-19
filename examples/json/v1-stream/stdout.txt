@@ -1,0 +1,1 @@
+wire="1\n2\n" values=[1 2]

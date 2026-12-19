@@ -1,0 +1,2 @@
+source=30 clone=40 clip len=2 cap=2
+zero growth nil=true positive growth nil=false len=0 enough=true

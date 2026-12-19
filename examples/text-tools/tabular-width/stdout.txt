@@ -1,0 +1,3 @@
+runes: "界  X\né Y\n"
+escaped: "a\tb  X\nlong Y\n"
+markup: "<b>x</b>&amp;  X\nabc Y\n"

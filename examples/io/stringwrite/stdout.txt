@@ -1,0 +1,5 @@
+WriteString
+wrote 2 bytes
+Write
+wrote 2 bytes
+buffer: 41c3a9c3a9

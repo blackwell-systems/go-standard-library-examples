@@ -1,0 +1,13 @@
+clause: 0
+clause: 1
+clause: 2
+condition: 4
+condition: 2
+condition: 1
+integer range: 0
+integer range: 1
+integer range: 2
+element: 0 4
+element: 1 6
+element: 2 8
+reused index: 2

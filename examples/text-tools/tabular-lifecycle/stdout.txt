@@ -1,0 +1,4 @@
+before flush: ""
+after flush: "a X\n"
+id     state
+job-12 ready

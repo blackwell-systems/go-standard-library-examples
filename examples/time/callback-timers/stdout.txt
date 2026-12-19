@@ -1,0 +1,1 @@
+channel nil=true result=42

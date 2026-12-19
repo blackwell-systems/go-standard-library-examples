@@ -1,0 +1,4 @@
+settings: ready ready
+initialize
+name: worker worker
+cached failure: true 1

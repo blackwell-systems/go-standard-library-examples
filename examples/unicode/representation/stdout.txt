@@ -1,0 +1,4 @@
+Unicode 17.0.0
+c3 a9: bytes=2 runes=1 units=1
+65 cc 81: bytes=3 runes=2 units=2
+f0 9f 98 80: bytes=4 runes=1 units=2

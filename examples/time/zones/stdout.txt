@@ -1,0 +1,3 @@
+spring=23h0m0s fall=25h0m0s
+fold=01:30 -04:00 01:30 -05:00 distinct=true
+zone=DST offset=-14400 dst=true

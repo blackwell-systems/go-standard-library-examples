@@ -1,0 +1,2 @@
+hit=first missing=true full=true
+replacement=second

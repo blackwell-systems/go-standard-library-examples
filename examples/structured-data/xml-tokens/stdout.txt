@@ -1,0 +1,2 @@
+{urn:catalog}catalog
+{urn:price}item

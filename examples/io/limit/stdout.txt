@@ -1,0 +1,4 @@
+"ABC" remaining=1
+"D" remaining=0
+limited remainder=""
+source remainder="EFGH"

@@ -1,0 +1,4 @@
+shared element: 9
+entry counts: 2 1
+a [9]
+b [2]

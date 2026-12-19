@@ -1,0 +1,8 @@
+canonical parse=true text=true
+one-digit hour parse=true text=true
+comma fraction parse=true text=true
+24-hour offset parse=true text=true
+60-minute offset parse=true text=true
+lowercase parse=false text=false
+space separator parse=false text=false
+parse-error=true layout=2006-01-02 value=not-a-date

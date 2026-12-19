@@ -1,0 +1,4 @@
+saved: "abc" rest: "def"
+first: U+00E9 2
+again: U+00E9 2
+invalid: U+FFFD 1

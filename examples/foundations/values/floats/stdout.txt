@@ -1,0 +1,10 @@
+float32: 16777216
+float64: 16777217
+constant sum: true
+runtime sum: false
+truncate: -3
+bounded: 100
+NaN equals itself: false
+NaN propagates: true
+min sign: true
+max sign: false

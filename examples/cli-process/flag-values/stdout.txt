@@ -1,0 +1,4 @@
+labels=oak,elm tags=a,b detail=true
+address=192.0.2.1 timeout=2s
+set=detail,label,tag,timeout
+all=address,detail,label,tag,timeout

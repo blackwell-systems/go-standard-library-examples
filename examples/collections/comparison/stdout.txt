@@ -1,0 +1,2 @@
+equal=false order=-1 cross=true
+NaN equal=false ordered=0

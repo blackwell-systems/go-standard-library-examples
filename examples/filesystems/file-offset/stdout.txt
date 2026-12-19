@@ -1,0 +1,2 @@
+ReadAt=de next=bc cursor=3
+after WriteAt: abcdXY

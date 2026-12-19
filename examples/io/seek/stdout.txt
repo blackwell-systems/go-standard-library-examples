@@ -1,0 +1,3 @@
+start: pos=2 read="C" err=<nil>
+current: pos=4 read="E" err=<nil>
+end: pos=6 read="G" err=<nil>

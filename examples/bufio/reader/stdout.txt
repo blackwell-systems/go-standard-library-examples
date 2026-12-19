@@ -1,0 +1,5 @@
+peek: "header:"
+buffered: 14 source: 0
+body: "payload"
+read: "ab" <nil>
+full: "cdef" <nil>

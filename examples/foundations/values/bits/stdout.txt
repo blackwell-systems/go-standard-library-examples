@@ -1,0 +1,6 @@
+initial: 0010
+set:     0110
+present: true
+toggle:  0010
+clear:   0010
+shift and divide: -4 -3

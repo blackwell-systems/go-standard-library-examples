@@ -1,0 +1,6 @@
+settings prefix
+settings label
+settings init: ready:report
+main variable: ready:report
+main init
+main: ready:report

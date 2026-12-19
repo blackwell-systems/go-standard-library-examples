@@ -1,0 +1,2 @@
+logical=assets/icons/logo.svg base=logo.svg extension=.svg
+relative=icons/logo.svg local=true

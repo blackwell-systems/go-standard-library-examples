@@ -1,0 +1,6 @@
+array: [10 21 30 40 50]
+s: [21 30] 2 4
+t: [21 30 40] 3 4
+nil: true 0 0
+empty: false 0 0
+make: [0 0] 2 4

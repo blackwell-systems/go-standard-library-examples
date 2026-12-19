@@ -1,0 +1,4 @@
+source=true destination=true: WriteTo "ABCD"
+source=false destination=true: ReadFrom "ABCD"
+source=true destination=false: WriteTo "ABCD"
+source=false destination=false: Read/Write "ABCD"

@@ -1,0 +1,3 @@
+digits: 3٣
+repair: "a?b�"
+case: I İ

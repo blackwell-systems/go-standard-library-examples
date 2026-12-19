@@ -1,0 +1,3 @@
+ordinary="f" strict rejects=true
+canonical rejects CRLF=true
+partial="!foo" offset=4

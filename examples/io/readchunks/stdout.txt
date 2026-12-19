@@ -1,0 +1,10 @@
+ordinary:
+"Go l"
+"ibra"
+"ry"
+short:
+"Go"
+" l"
+"ib"
+"ra"
+"ry"

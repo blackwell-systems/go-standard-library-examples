@@ -1,0 +1,1 @@
+frame=true caller=true stack=true

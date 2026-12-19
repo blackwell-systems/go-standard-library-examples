@@ -1,0 +1,7 @@
+first byte: c3
+byte: c3
+byte: a9
+byte: 41
+first rune: U+00E9 size=2
+rune: U+00E9 size=2
+rune: U+0041 size=1

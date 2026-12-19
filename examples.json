@@ -1,0 +1,3423 @@
+[
+  {
+    "id": "strings-cut",
+    "action": "run",
+    "args": [
+      "./examples/strings/cut"
+    ],
+    "stdout": "examples/strings/cut/stdout.txt"
+  },
+  {
+    "id": "io-readall",
+    "action": "run",
+    "args": [
+      "./examples/io/readall"
+    ],
+    "stdout": "examples/io/readall/stdout.txt"
+  },
+  {
+    "id": "io-readchunks",
+    "action": "run",
+    "args": [
+      "./examples/io/readchunks"
+    ],
+    "stdout": "examples/io/readchunks/stdout.txt"
+  },
+  {
+    "id": "io-writer",
+    "action": "run",
+    "args": [
+      "./examples/io/writer"
+    ],
+    "stdout": "examples/io/writer/stdout.txt"
+  },
+  {
+    "id": "io-fixedread",
+    "action": "run",
+    "args": [
+      "./examples/io/fixedread"
+    ],
+    "stdout": "examples/io/fixedread/stdout.txt"
+  },
+  {
+    "id": "io-limit",
+    "action": "run",
+    "args": [
+      "./examples/io/limit"
+    ],
+    "stdout": "examples/io/limit/stdout.txt"
+  },
+  {
+    "id": "io-copy",
+    "action": "run",
+    "args": [
+      "./examples/io/copy"
+    ],
+    "stdout": "examples/io/copy/stdout.txt"
+  },
+  {
+    "id": "io-dispatch",
+    "action": "run",
+    "args": [
+      "./examples/io/dispatch"
+    ],
+    "stdout": "examples/io/dispatch/stdout.txt"
+  },
+  {
+    "id": "io-compose",
+    "action": "run",
+    "args": [
+      "./examples/io/compose"
+    ],
+    "stdout": "examples/io/compose/stdout.txt"
+  },
+  {
+    "id": "io-close",
+    "action": "run",
+    "args": [
+      "./examples/io/close"
+    ],
+    "stdout": "examples/io/close/stdout.txt"
+  },
+  {
+    "id": "io-seek",
+    "action": "run",
+    "args": [
+      "./examples/io/seek"
+    ],
+    "stdout": "examples/io/seek/stdout.txt"
+  },
+  {
+    "id": "io-random",
+    "action": "run",
+    "args": [
+      "./examples/io/random"
+    ],
+    "stdout": "examples/io/random/stdout.txt"
+  },
+  {
+    "id": "io-section",
+    "action": "run",
+    "args": [
+      "./examples/io/section"
+    ],
+    "stdout": "examples/io/section/stdout.txt"
+  },
+  {
+    "id": "io-offset",
+    "action": "run",
+    "args": [
+      "./examples/io/offset"
+    ],
+    "stdout": "examples/io/offset/stdout.txt"
+  },
+  {
+    "id": "io-units",
+    "action": "run",
+    "args": [
+      "./examples/io/units"
+    ],
+    "stdout": "examples/io/units/stdout.txt"
+  },
+  {
+    "id": "io-stringwrite",
+    "action": "run",
+    "args": [
+      "./examples/io/stringwrite"
+    ],
+    "stdout": "examples/io/stringwrite/stdout.txt"
+  },
+  {
+    "id": "io-pipe",
+    "action": "run",
+    "args": [
+      "./examples/io/pipe"
+    ],
+    "stdout": "examples/io/pipe/stdout.txt"
+  },
+  {
+    "id": "io-record",
+    "action": "run",
+    "args": [
+      "./examples/io/record"
+    ],
+    "stdout": "examples/io/record/stdout.txt"
+  },
+  {
+    "id": "io-pipeline",
+    "action": "run",
+    "args": [
+      "./examples/io/pipeline"
+    ],
+    "stdout": "examples/io/pipeline/stdout.txt"
+  },
+  {
+    "id": "io-contracts",
+    "action": "run",
+    "args": [
+      "./examples/io/contracts"
+    ],
+    "stdout": "examples/io/contracts/stdout.txt"
+  },
+  {
+    "id": "go-functions-calls",
+    "action": "run",
+    "args": [
+      "./examples/foundations/functions/calls"
+    ],
+    "stdout": "examples/foundations/functions/calls/stdout.txt"
+  },
+  {
+    "id": "go-functions-variadic",
+    "action": "run",
+    "args": [
+      "./examples/foundations/functions/variadic"
+    ],
+    "stdout": "examples/foundations/functions/variadic/stdout.txt"
+  },
+  {
+    "id": "go-functions-closures",
+    "action": "run",
+    "args": [
+      "./examples/foundations/functions/closures"
+    ],
+    "stdout": "examples/foundations/functions/closures/stdout.txt"
+  },
+  {
+    "id": "go-toolchain-hello",
+    "action": "run",
+    "args": [
+      "./examples/foundations/toolchain/hello"
+    ],
+    "stdout": "examples/foundations/toolchain/hello/stdout.txt"
+  },
+  {
+    "id": "go-toolchain-report",
+    "action": "run",
+    "args": [
+      "./examples/foundations/toolchain/report"
+    ],
+    "stdout": "examples/foundations/toolchain/report/stdout.txt"
+  },
+  {
+    "id": "go-values-declarations",
+    "action": "run",
+    "args": [
+      "./examples/foundations/values/declarations"
+    ],
+    "stdout": "examples/foundations/values/declarations/stdout.txt"
+  },
+  {
+    "id": "go-values-scope",
+    "action": "run",
+    "args": [
+      "./examples/foundations/values/scope"
+    ],
+    "stdout": "examples/foundations/values/scope/stdout.txt"
+  },
+  {
+    "id": "go-values-types",
+    "action": "run",
+    "args": [
+      "./examples/foundations/values/types"
+    ],
+    "stdout": "examples/foundations/values/types/stdout.txt"
+  },
+  {
+    "id": "go-values-constants",
+    "action": "run",
+    "args": [
+      "./examples/foundations/values/constants"
+    ],
+    "stdout": "examples/foundations/values/constants/stdout.txt"
+  },
+  {
+    "id": "go-values-integers",
+    "action": "run",
+    "args": [
+      "./examples/foundations/values/integers"
+    ],
+    "stdout": "examples/foundations/values/integers/stdout.txt"
+  },
+  {
+    "id": "go-values-bits",
+    "action": "run",
+    "args": [
+      "./examples/foundations/values/bits"
+    ],
+    "stdout": "examples/foundations/values/bits/stdout.txt"
+  },
+  {
+    "id": "go-values-floats",
+    "action": "run",
+    "args": [
+      "./examples/foundations/values/floats"
+    ],
+    "stdout": "examples/foundations/values/floats/stdout.txt"
+  },
+  {
+    "id": "go-values-complex",
+    "action": "run",
+    "args": [
+      "./examples/foundations/values/complex"
+    ],
+    "stdout": "examples/foundations/values/complex/stdout.txt"
+  },
+  {
+    "id": "go-values-text",
+    "action": "run",
+    "args": [
+      "./examples/foundations/values/text"
+    ],
+    "stdout": "examples/foundations/values/text/stdout.txt"
+  },
+  {
+    "id": "go-values-invalid",
+    "action": "run",
+    "args": [
+      "./examples/foundations/values/invalid"
+    ],
+    "stdout": "examples/foundations/values/invalid/stdout.txt"
+  },
+  {
+    "id": "go-values-conversion",
+    "action": "run",
+    "args": [
+      "./examples/foundations/values/conversion"
+    ],
+    "stdout": "examples/foundations/values/conversion/stdout.txt"
+  },
+  {
+    "id": "go-values-conditions",
+    "action": "run",
+    "args": [
+      "./examples/foundations/values/conditions"
+    ],
+    "stdout": "examples/foundations/values/conditions/stdout.txt"
+  },
+  {
+    "id": "go-values-loops",
+    "action": "run",
+    "args": [
+      "./examples/foundations/values/loops"
+    ],
+    "stdout": "examples/foundations/values/loops/stdout.txt"
+  },
+  {
+    "id": "go-values-switches",
+    "action": "run",
+    "args": [
+      "./examples/foundations/values/switches"
+    ],
+    "stdout": "examples/foundations/values/switches/stdout.txt"
+  },
+  {
+    "id": "go-values-branches",
+    "action": "run",
+    "args": [
+      "./examples/foundations/values/branches"
+    ],
+    "stdout": "examples/foundations/values/branches/stdout.txt"
+  },
+  {
+    "id": "go-composites-arrays",
+    "action": "run",
+    "args": [
+      "./examples/foundations/composites/arrays"
+    ],
+    "stdout": "examples/foundations/composites/arrays/stdout.txt"
+  },
+  {
+    "id": "go-composites-structs",
+    "action": "run",
+    "args": [
+      "./examples/foundations/composites/structs"
+    ],
+    "stdout": "examples/foundations/composites/structs/stdout.txt"
+  },
+  {
+    "id": "go-composites-pointers",
+    "action": "run",
+    "args": [
+      "./examples/foundations/composites/pointers"
+    ],
+    "stdout": "examples/foundations/composites/pointers/stdout.txt"
+  },
+  {
+    "id": "go-composites-slices",
+    "action": "run",
+    "args": [
+      "./examples/foundations/composites/slices"
+    ],
+    "stdout": "examples/foundations/composites/slices/stdout.txt"
+  },
+  {
+    "id": "go-composites-append",
+    "action": "run",
+    "args": [
+      "./examples/foundations/composites/append"
+    ],
+    "stdout": "examples/foundations/composites/append/stdout.txt"
+  },
+  {
+    "id": "go-composites-copy",
+    "action": "run",
+    "args": [
+      "./examples/foundations/composites/copy"
+    ],
+    "stdout": "examples/foundations/composites/copy/stdout.txt"
+  },
+  {
+    "id": "go-composites-retention",
+    "action": "run",
+    "args": [
+      "./examples/foundations/composites/retention"
+    ],
+    "stdout": "examples/foundations/composites/retention/stdout.txt"
+  },
+  {
+    "id": "go-composites-maps",
+    "action": "run",
+    "args": [
+      "./examples/foundations/composites/maps"
+    ],
+    "stdout": "examples/foundations/composites/maps/stdout.txt"
+  },
+  {
+    "id": "go-composites-mapkeys",
+    "action": "run",
+    "args": [
+      "./examples/foundations/composites/mapkeys"
+    ],
+    "stdout": "examples/foundations/composites/mapkeys/stdout.txt"
+  },
+  {
+    "id": "go-composites-mapclone",
+    "action": "run",
+    "args": [
+      "./examples/foundations/composites/mapclone"
+    ],
+    "stdout": "examples/foundations/composites/mapclone/stdout.txt"
+  },
+  {
+    "id": "go-composites-allocation",
+    "action": "run",
+    "args": [
+      "./examples/foundations/composites/allocation"
+    ],
+    "stdout": "examples/foundations/composites/allocation/stdout.txt"
+  },
+  {
+    "id": "go-composites-ownership",
+    "action": "run",
+    "args": [
+      "./examples/foundations/composites/ownership"
+    ],
+    "stdout": "examples/foundations/composites/ownership/stdout.txt"
+  },
+  {
+    "id": "go-functions-receivers",
+    "action": "run",
+    "args": [
+      "./examples/foundations/functions/receivers"
+    ],
+    "stdout": "examples/foundations/functions/receivers/stdout.txt"
+  },
+  {
+    "id": "go-functions-methodsets",
+    "action": "run",
+    "args": [
+      "./examples/foundations/functions/methodsets"
+    ],
+    "stdout": "examples/foundations/functions/methodsets/stdout.txt"
+  },
+  {
+    "id": "go-functions-methodvalues",
+    "action": "run",
+    "args": [
+      "./examples/foundations/functions/methodvalues"
+    ],
+    "stdout": "examples/foundations/functions/methodvalues/stdout.txt"
+  },
+  {
+    "id": "go-functions-interfaces",
+    "action": "run",
+    "args": [
+      "./examples/foundations/functions/interfaces"
+    ],
+    "stdout": "examples/foundations/functions/interfaces/stdout.txt"
+  },
+  {
+    "id": "go-functions-nilvalues",
+    "action": "run",
+    "args": [
+      "./examples/foundations/functions/nilvalues"
+    ],
+    "stdout": "examples/foundations/functions/nilvalues/stdout.txt"
+  },
+  {
+    "id": "go-functions-assertions",
+    "action": "run",
+    "args": [
+      "./examples/foundations/functions/assertions"
+    ],
+    "stdout": "examples/foundations/functions/assertions/stdout.txt"
+  },
+  {
+    "id": "go-functions-embedding",
+    "action": "run",
+    "args": [
+      "./examples/foundations/functions/embedding"
+    ],
+    "stdout": "examples/foundations/functions/embedding/stdout.txt"
+  },
+  {
+    "id": "go-values-payload",
+    "action": "run",
+    "args": [
+      "./examples/foundations/values/payload"
+    ],
+    "stdout": "examples/foundations/values/payload/stdout.txt"
+  },
+  {
+    "id": "go-composites-buffer",
+    "action": "run",
+    "args": [
+      "./examples/foundations/composites/buffer"
+    ],
+    "stdout": "examples/foundations/composites/buffer/stdout.txt"
+  },
+  {
+    "id": "go-functions-selection",
+    "action": "run",
+    "args": [
+      "./examples/foundations/functions/selection"
+    ],
+    "stdout": "examples/foundations/functions/selection/stdout.txt"
+  },
+  {
+    "id": "go-composites-rangecopy",
+    "action": "run",
+    "args": [
+      "./examples/foundations/composites/rangecopy"
+    ],
+    "stdout": "examples/foundations/composites/rangecopy/stdout.txt"
+  },
+  {
+    "id": "go-functions-capture",
+    "action": "run",
+    "args": [
+      "./examples/foundations/functions/capture"
+    ],
+    "stdout": "examples/foundations/functions/capture/stdout.txt"
+  },
+  {
+    "id": "go-errors-progress",
+    "action": "run",
+    "args": [
+      "./examples/foundations/errors/progress"
+    ],
+    "stdout": "examples/foundations/errors/progress/stdout.txt"
+  },
+  {
+    "id": "go-errors-typednil",
+    "action": "run",
+    "args": [
+      "./examples/foundations/errors/typednil"
+    ],
+    "stdout": "examples/foundations/errors/typednil/stdout.txt"
+  },
+  {
+    "id": "go-errors-deferred",
+    "action": "run",
+    "args": [
+      "./examples/foundations/errors/deferred"
+    ],
+    "stdout": "examples/foundations/errors/deferred/stdout.txt"
+  },
+  {
+    "id": "go-errors-ownership",
+    "action": "run",
+    "args": [
+      "./examples/foundations/errors/ownership"
+    ],
+    "stdout": "examples/foundations/errors/ownership/stdout.txt"
+  },
+  {
+    "id": "go-errors-recovery",
+    "action": "run",
+    "args": [
+      "./examples/foundations/errors/recovery"
+    ],
+    "stdout": "examples/foundations/errors/recovery/stdout.txt"
+  },
+  {
+    "id": "go-errors-identity",
+    "action": "run",
+    "args": [
+      "./examples/foundations/errors/identity"
+    ],
+    "stdout": "examples/foundations/errors/identity/stdout.txt"
+  },
+  {
+    "id": "go-errors-matching",
+    "action": "run",
+    "args": [
+      "./examples/foundations/errors/matching"
+    ],
+    "stdout": "examples/foundations/errors/matching/stdout.txt"
+  },
+  {
+    "id": "go-errors-trees",
+    "action": "run",
+    "args": [
+      "./examples/foundations/errors/trees"
+    ],
+    "stdout": "examples/foundations/errors/trees/stdout.txt"
+  },
+  {
+    "id": "go-errors-astype",
+    "action": "run",
+    "args": [
+      "./examples/foundations/errors/astype"
+    ],
+    "stdout": "examples/foundations/errors/astype/stdout.txt"
+  },
+  {
+    "id": "go-errors-boundary",
+    "action": "run",
+    "args": [
+      "./examples/foundations/errors/boundary"
+    ],
+    "stdout": "examples/foundations/errors/boundary/stdout.txt"
+  },
+  {
+    "id": "go-generics-first",
+    "action": "run",
+    "args": [
+      "./examples/foundations/generics/first"
+    ],
+    "stdout": "examples/foundations/generics/first/stdout.txt"
+  },
+  {
+    "id": "go-generics-constraints",
+    "action": "run",
+    "args": [
+      "./examples/foundations/generics/constraints"
+    ],
+    "stdout": "examples/foundations/generics/constraints/stdout.txt"
+  },
+  {
+    "id": "go-generics-comparable",
+    "action": "run",
+    "args": [
+      "./examples/foundations/generics/comparable"
+    ],
+    "stdout": "examples/foundations/generics/comparable/stdout.txt"
+  },
+  {
+    "id": "go-generics-types",
+    "action": "run",
+    "args": [
+      "./examples/foundations/generics/types"
+    ],
+    "stdout": "examples/foundations/generics/types/stdout.txt"
+  },
+  {
+    "id": "go-generics-inference",
+    "action": "run",
+    "args": [
+      "./examples/foundations/generics/inference"
+    ],
+    "stdout": "examples/foundations/generics/inference/stdout.txt"
+  },
+  {
+    "id": "go-generics-pointer",
+    "action": "run",
+    "args": [
+      "./examples/foundations/generics/pointer"
+    ],
+    "stdout": "examples/foundations/generics/pointer/stdout.txt"
+  },
+  {
+    "id": "go-generics-modern-types",
+    "action": "run",
+    "args": [
+      "./examples/foundations/generics/modern-types"
+    ],
+    "stdout": "examples/foundations/generics/modern-types/stdout.txt"
+  },
+  {
+    "id": "go-generics-methods",
+    "action": "run",
+    "args": [
+      "./examples/foundations/generics/methods"
+    ],
+    "stdout": "examples/foundations/generics/methods/stdout.txt"
+  },
+  {
+    "id": "go-generics-modern-inference",
+    "action": "run",
+    "args": [
+      "./examples/foundations/generics/modern-inference"
+    ],
+    "stdout": "examples/foundations/generics/modern-inference/stdout.txt"
+  },
+  {
+    "id": "go-generics-ordering",
+    "action": "run",
+    "args": [
+      "./examples/foundations/generics/ordering"
+    ],
+    "stdout": "examples/foundations/generics/ordering/stdout.txt"
+  },
+  {
+    "id": "go-generics-rangefunc",
+    "action": "run",
+    "args": [
+      "./examples/foundations/generics/rangefunc"
+    ],
+    "stdout": "examples/foundations/generics/rangefunc/stdout.txt"
+  },
+  {
+    "id": "go-generics-sequences",
+    "action": "run",
+    "args": [
+      "./examples/foundations/generics/sequences"
+    ],
+    "stdout": "examples/foundations/generics/sequences/stdout.txt"
+  },
+  {
+    "id": "go-generics-pull",
+    "action": "run",
+    "args": [
+      "./examples/foundations/generics/pull"
+    ],
+    "stdout": "examples/foundations/generics/pull/stdout.txt"
+  },
+  {
+    "id": "go-generics-composition",
+    "action": "run",
+    "args": [
+      "./examples/foundations/generics/composition"
+    ],
+    "stdout": "examples/foundations/generics/composition/stdout.txt"
+  },
+  {
+    "id": "go-concurrency-launch",
+    "action": "run",
+    "args": [
+      "./examples/foundations/concurrency/launch"
+    ],
+    "stdout": "examples/foundations/concurrency/launch/stdout.txt"
+  },
+  {
+    "id": "go-concurrency-channels",
+    "action": "run",
+    "args": [
+      "./examples/foundations/concurrency/channels"
+    ],
+    "stdout": "examples/foundations/concurrency/channels/stdout.txt"
+  },
+  {
+    "id": "go-concurrency-selection",
+    "action": "run",
+    "args": [
+      "./examples/foundations/concurrency/selection"
+    ],
+    "stdout": "examples/foundations/concurrency/selection/stdout.txt"
+  },
+  {
+    "id": "go-concurrency-ownership",
+    "action": "run",
+    "args": [
+      "./examples/foundations/concurrency/ownership"
+    ],
+    "stdout": "examples/foundations/concurrency/ownership/stdout.txt"
+  },
+  {
+    "id": "go-concurrency-lifecycle",
+    "action": "run",
+    "args": [
+      "./examples/foundations/concurrency/lifecycle"
+    ],
+    "stdout": "examples/foundations/concurrency/lifecycle/stdout.txt"
+  },
+  {
+    "id": "go-concurrency-bounded",
+    "action": "run",
+    "args": [
+      "./examples/foundations/concurrency/bounded"
+    ],
+    "stdout": "examples/foundations/concurrency/bounded/stdout.txt"
+  },
+  {
+    "id": "go-concurrency-ordering",
+    "action": "run",
+    "args": [
+      "./examples/foundations/concurrency/ordering"
+    ],
+    "stdout": "examples/foundations/concurrency/ordering/stdout.txt"
+  },
+  {
+    "id": "go-concurrency-stream",
+    "action": "run",
+    "args": [
+      "./examples/foundations/concurrency/stream"
+    ],
+    "stdout": "examples/foundations/concurrency/stream/stdout.txt"
+  },
+  {
+    "id": "go-concurrency-admission",
+    "action": "run",
+    "args": [
+      "./examples/foundations/concurrency/admission"
+    ],
+    "stdout": "examples/foundations/concurrency/admission/stdout.txt"
+  },
+  {
+    "id": "go-concurrency-timeout",
+    "action": "run",
+    "args": [
+      "./examples/foundations/concurrency/timeout"
+    ],
+    "stdout": "examples/foundations/concurrency/timeout/stdout.txt"
+  },
+  {
+    "id": "go-concurrency-records",
+    "action": "run",
+    "args": [
+      "./examples/foundations/concurrency/records"
+    ],
+    "stdout": "examples/foundations/concurrency/records/stdout.txt"
+  },
+  {
+    "id": "go-toolchain-initialization",
+    "action": "run",
+    "args": [
+      "./examples/foundations/toolchain/initialization"
+    ],
+    "stdout": "examples/foundations/toolchain/initialization/stdout.txt"
+  },
+  {
+    "id": "sync-reservations",
+    "action": "run",
+    "args": [
+      "./examples/sync/reservations"
+    ],
+    "stdout": "examples/sync/reservations/stdout.txt"
+  },
+  {
+    "id": "sync-registry",
+    "action": "run",
+    "args": [
+      "./examples/sync/registry"
+    ],
+    "stdout": "examples/sync/registry/stdout.txt"
+  },
+  {
+    "id": "sync-join",
+    "action": "run",
+    "args": [
+      "./examples/sync/join"
+    ],
+    "stdout": "examples/sync/join/stdout.txt"
+  },
+  {
+    "id": "sync-once",
+    "action": "run",
+    "args": [
+      "./examples/sync/once"
+    ],
+    "stdout": "examples/sync/once/stdout.txt"
+  },
+  {
+    "id": "sync-cond",
+    "action": "run",
+    "args": [
+      "./examples/sync/cond"
+    ],
+    "stdout": "examples/sync/cond/stdout.txt"
+  },
+  {
+    "id": "sync-concurrentmap",
+    "action": "run",
+    "args": [
+      "./examples/sync/concurrentmap"
+    ],
+    "stdout": "examples/sync/concurrentmap/stdout.txt"
+  },
+  {
+    "id": "sync-pool",
+    "action": "run",
+    "args": [
+      "./examples/sync/pool"
+    ],
+    "stdout": "examples/sync/pool/stdout.txt"
+  },
+  {
+    "id": "sync-atomic-scalars",
+    "action": "run",
+    "args": [
+      "./examples/sync/atomic/scalars"
+    ],
+    "stdout": "examples/sync/atomic/scalars/stdout.txt"
+  },
+  {
+    "id": "sync-atomic-snapshots",
+    "action": "run",
+    "args": [
+      "./examples/sync/atomic/snapshots"
+    ],
+    "stdout": "examples/sync/atomic/snapshots/stdout.txt"
+  },
+  {
+    "id": "context-lifetime",
+    "action": "run",
+    "args": [
+      "./examples/context/lifetime"
+    ],
+    "stdout": "examples/context/lifetime/stdout.txt"
+  },
+  {
+    "id": "context-budget",
+    "action": "run",
+    "args": [
+      "./examples/context/budget"
+    ],
+    "stdout": "examples/context/budget/stdout.txt"
+  },
+  {
+    "id": "context-causes",
+    "action": "run",
+    "args": [
+      "./examples/context/causes"
+    ],
+    "stdout": "examples/context/causes/stdout.txt"
+  },
+  {
+    "id": "context-metadata",
+    "action": "run",
+    "args": [
+      "./examples/context/metadata"
+    ],
+    "stdout": "examples/context/metadata/stdout.txt"
+  },
+  {
+    "id": "context-callbacks",
+    "action": "run",
+    "args": [
+      "./examples/context/callbacks"
+    ],
+    "stdout": "examples/context/callbacks/stdout.txt"
+  },
+  {
+    "id": "context-composition",
+    "action": "run",
+    "args": [
+      "./examples/context/composition"
+    ],
+    "stdout": "examples/context/composition/stdout.txt"
+  },
+  {
+    "id": "bufio-reader",
+    "action": "run",
+    "args": [
+      "./examples/bufio/reader"
+    ],
+    "stdout": "examples/bufio/reader/stdout.txt"
+  },
+  {
+    "id": "bufio-lookahead",
+    "action": "run",
+    "args": [
+      "./examples/bufio/lookahead"
+    ],
+    "stdout": "examples/bufio/lookahead/stdout.txt"
+  },
+  {
+    "id": "bufio-records",
+    "action": "run",
+    "args": [
+      "./examples/bufio/records"
+    ],
+    "stdout": "examples/bufio/records/stdout.txt"
+  },
+  {
+    "id": "bufio-scanner",
+    "action": "run",
+    "args": [
+      "./examples/bufio/scanner"
+    ],
+    "stdout": "examples/bufio/scanner/stdout.txt"
+  },
+  {
+    "id": "bufio-split",
+    "action": "run",
+    "args": [
+      "./examples/bufio/split"
+    ],
+    "stdout": "examples/bufio/split/stdout.txt"
+  },
+  {
+    "id": "bufio-writer",
+    "action": "run",
+    "args": [
+      "./examples/bufio/writer"
+    ],
+    "stdout": "examples/bufio/writer/stdout.txt"
+  },
+  {
+    "id": "bufio-composition",
+    "action": "run",
+    "args": [
+      "./examples/bufio/composition"
+    ],
+    "stdout": "examples/bufio/composition/stdout.txt"
+  },
+  {
+    "id": "format-convert-printing",
+    "action": "run",
+    "args": [
+      "./examples/format-convert/printing"
+    ],
+    "stdout": "examples/format-convert/printing/stdout.txt"
+  },
+  {
+    "id": "format-convert-numbers",
+    "action": "run",
+    "args": [
+      "./examples/format-convert/numbers"
+    ],
+    "stdout": "examples/format-convert/numbers/stdout.txt"
+  },
+  {
+    "id": "format-convert-dispatch",
+    "action": "run",
+    "args": [
+      "./examples/format-convert/dispatch"
+    ],
+    "stdout": "examples/format-convert/dispatch/stdout.txt"
+  },
+  {
+    "id": "format-convert-scanning",
+    "action": "run",
+    "args": [
+      "./examples/format-convert/scanning"
+    ],
+    "stdout": "examples/format-convert/scanning/stdout.txt"
+  },
+  {
+    "id": "format-convert-custom-scan",
+    "action": "run",
+    "args": [
+      "./examples/format-convert/custom-scan"
+    ],
+    "stdout": "examples/format-convert/custom-scan/stdout.txt"
+  },
+  {
+    "id": "format-convert-floats",
+    "action": "run",
+    "args": [
+      "./examples/format-convert/floats"
+    ],
+    "stdout": "examples/format-convert/floats/stdout.txt"
+  },
+  {
+    "id": "format-convert-quoting",
+    "action": "run",
+    "args": [
+      "./examples/format-convert/quoting"
+    ],
+    "stdout": "examples/format-convert/quoting/stdout.txt"
+  },
+  {
+    "id": "strings-bytes-search",
+    "action": "run",
+    "args": [
+      "./examples/strings-bytes/search"
+    ],
+    "stdout": "examples/strings-bytes/search/stdout.txt"
+  },
+  {
+    "id": "strings-bytes-boundaries",
+    "action": "run",
+    "args": [
+      "./examples/strings-bytes/boundaries"
+    ],
+    "stdout": "examples/strings-bytes/boundaries/stdout.txt"
+  },
+  {
+    "id": "strings-bytes-sequences",
+    "action": "run",
+    "args": [
+      "./examples/strings-bytes/sequences"
+    ],
+    "stdout": "examples/strings-bytes/sequences/stdout.txt"
+  },
+  {
+    "id": "strings-bytes-mapping",
+    "action": "run",
+    "args": [
+      "./examples/strings-bytes/mapping"
+    ],
+    "stdout": "examples/strings-bytes/mapping/stdout.txt"
+  },
+  {
+    "id": "strings-bytes-replacement",
+    "action": "run",
+    "args": [
+      "./examples/strings-bytes/replacement"
+    ],
+    "stdout": "examples/strings-bytes/replacement/stdout.txt"
+  },
+  {
+    "id": "strings-bytes-builder",
+    "action": "run",
+    "args": [
+      "./examples/strings-bytes/builder"
+    ],
+    "stdout": "examples/strings-bytes/builder/stdout.txt"
+  },
+  {
+    "id": "strings-bytes-readers",
+    "action": "run",
+    "args": [
+      "./examples/strings-bytes/readers"
+    ],
+    "stdout": "examples/strings-bytes/readers/stdout.txt"
+  },
+  {
+    "id": "strings-bytes-buffer",
+    "action": "run",
+    "args": [
+      "./examples/strings-bytes/buffer"
+    ],
+    "stdout": "examples/strings-bytes/buffer/stdout.txt"
+  },
+  {
+    "id": "strings-bytes-transfer",
+    "action": "run",
+    "args": [
+      "./examples/strings-bytes/transfer"
+    ],
+    "stdout": "examples/strings-bytes/transfer/stdout.txt"
+  },
+  {
+    "id": "unicode-representation",
+    "action": "run",
+    "args": [
+      "./examples/unicode/representation"
+    ],
+    "stdout": "examples/unicode/representation/stdout.txt"
+  },
+  {
+    "id": "unicode-classification",
+    "action": "run",
+    "args": [
+      "./examples/unicode/classification"
+    ],
+    "stdout": "examples/unicode/classification/stdout.txt"
+  },
+  {
+    "id": "unicode-casefold",
+    "action": "run",
+    "args": [
+      "./examples/unicode/casefold"
+    ],
+    "stdout": "examples/unicode/casefold/stdout.txt"
+  },
+  {
+    "id": "unicode-encoding",
+    "action": "run",
+    "args": [
+      "./examples/unicode/encoding"
+    ],
+    "stdout": "examples/unicode/encoding/stdout.txt"
+  },
+  {
+    "id": "unicode-decoding",
+    "action": "run",
+    "args": [
+      "./examples/unicode/decoding"
+    ],
+    "stdout": "examples/unicode/decoding/stdout.txt"
+  },
+  {
+    "id": "unicode-streaming",
+    "action": "run",
+    "args": [
+      "./examples/unicode/streaming"
+    ],
+    "stdout": "examples/unicode/streaming/stdout.txt"
+  },
+  {
+    "id": "unicode-utf16",
+    "action": "run",
+    "args": [
+      "./examples/unicode/utf16"
+    ],
+    "stdout": "examples/unicode/utf16/stdout.txt"
+  },
+  {
+    "id": "collections-storage",
+    "action": "run",
+    "args": [
+      "./examples/collections/storage"
+    ],
+    "stdout": "examples/collections/storage/stdout.txt"
+  },
+  {
+    "id": "collections-recency-list",
+    "action": "run",
+    "args": [
+      "./examples/collections/recency-list"
+    ],
+    "stdout": "examples/collections/recency-list/stdout.txt"
+  },
+  {
+    "id": "collections-circular",
+    "action": "run",
+    "args": [
+      "./examples/collections/circular"
+    ],
+    "stdout": "examples/collections/circular/stdout.txt"
+  },
+  {
+    "id": "collections-comparison",
+    "action": "run",
+    "args": [
+      "./examples/collections/comparison"
+    ],
+    "stdout": "examples/collections/comparison/stdout.txt"
+  },
+  {
+    "id": "collections-edit",
+    "action": "run",
+    "args": [
+      "./examples/collections/edit"
+    ],
+    "stdout": "examples/collections/edit/stdout.txt"
+  },
+  {
+    "id": "collections-ordering",
+    "action": "run",
+    "args": [
+      "./examples/collections/ordering"
+    ],
+    "stdout": "examples/collections/ordering/stdout.txt"
+  },
+  {
+    "id": "collections-slice-sequences",
+    "action": "run",
+    "args": [
+      "./examples/collections/slice-sequences"
+    ],
+    "stdout": "examples/collections/slice-sequences/stdout.txt"
+  },
+  {
+    "id": "collections-map-operations",
+    "action": "run",
+    "args": [
+      "./examples/collections/map-operations"
+    ],
+    "stdout": "examples/collections/map-operations/stdout.txt"
+  },
+  {
+    "id": "collections-map-sequences",
+    "action": "run",
+    "args": [
+      "./examples/collections/map-sequences"
+    ],
+    "stdout": "examples/collections/map-sequences/stdout.txt"
+  },
+  {
+    "id": "collections-search-adapters",
+    "action": "run",
+    "args": [
+      "./examples/collections/search-adapters"
+    ],
+    "stdout": "examples/collections/search-adapters/stdout.txt"
+  },
+  {
+    "id": "collections-priority-queue",
+    "action": "run",
+    "args": [
+      "./examples/collections/priority-queue"
+    ],
+    "stdout": "examples/collections/priority-queue/stdout.txt"
+  },
+  {
+    "id": "filesystems-names",
+    "action": "run",
+    "args": [
+      "./examples/filesystems/names"
+    ],
+    "stdout": "examples/filesystems/names/stdout.txt"
+  },
+  {
+    "id": "filesystems-root",
+    "action": "run",
+    "args": [
+      "./examples/filesystems/root"
+    ],
+    "stdout": "examples/filesystems/root/stdout.txt"
+  },
+  {
+    "id": "filesystems-tree-copy",
+    "action": "run",
+    "args": [
+      "./examples/filesystems/tree-copy"
+    ],
+    "stdout": "examples/filesystems/tree-copy/stdout.txt"
+  },
+  {
+    "id": "filesystems-fs-dispatch",
+    "action": "run",
+    "args": [
+      "./examples/filesystems/fs-dispatch"
+    ],
+    "stdout": "examples/filesystems/fs-dispatch/stdout.txt"
+  },
+  {
+    "id": "filesystems-metadata",
+    "action": "run",
+    "args": [
+      "./examples/filesystems/metadata"
+    ],
+    "stdout": "examples/filesystems/metadata/stdout.txt"
+  },
+  {
+    "id": "filesystems-directory",
+    "action": "run",
+    "args": [
+      "./examples/filesystems/directory"
+    ],
+    "stdout": "examples/filesystems/directory/stdout.txt"
+  },
+  {
+    "id": "filesystems-traversal",
+    "action": "run",
+    "args": [
+      "./examples/filesystems/traversal"
+    ],
+    "stdout": "examples/filesystems/traversal/stdout.txt"
+  },
+  {
+    "id": "filesystems-host-paths",
+    "action": "run",
+    "args": [
+      "./examples/filesystems/host-paths"
+    ],
+    "stdout": "examples/filesystems/host-paths/stdout.txt"
+  },
+  {
+    "id": "filesystems-file-open",
+    "action": "run",
+    "args": [
+      "./examples/filesystems/file-open"
+    ],
+    "stdout": "examples/filesystems/file-open/stdout.txt"
+  },
+  {
+    "id": "filesystems-file-offset",
+    "action": "run",
+    "args": [
+      "./examples/filesystems/file-offset"
+    ],
+    "stdout": "examples/filesystems/file-offset/stdout.txt"
+  },
+  {
+    "id": "filesystems-finalization",
+    "action": "run",
+    "args": [
+      "./examples/filesystems/finalization"
+    ],
+    "stdout": "examples/filesystems/finalization/stdout.txt"
+  },
+  {
+    "id": "filesystems-links-and-temp",
+    "action": "run",
+    "args": [
+      "./examples/filesystems/links-and-temp"
+    ],
+    "stdout": "examples/filesystems/links-and-temp/stdout.txt"
+  },
+  {
+    "id": "filesystems-embedded",
+    "action": "run",
+    "args": [
+      "./examples/filesystems/embedded"
+    ],
+    "stdout": "examples/filesystems/embedded/stdout.txt"
+  },
+  {
+    "id": "filesystems-pipe",
+    "action": "run",
+    "args": [
+      "./examples/filesystems/pipe"
+    ],
+    "stdout": "examples/filesystems/pipe/stdout.txt"
+  },
+  {
+    "id": "text-tools-scanner-tokens",
+    "action": "run",
+    "args": [
+      "./examples/text-tools/scanner-tokens"
+    ],
+    "stdout": "examples/text-tools/scanner-tokens/stdout.txt"
+  },
+  {
+    "id": "text-tools-scanner-positions",
+    "action": "run",
+    "args": [
+      "./examples/text-tools/scanner-positions"
+    ],
+    "stdout": "examples/text-tools/scanner-positions/stdout.txt"
+  },
+  {
+    "id": "text-tools-scanner-policy",
+    "action": "run",
+    "args": [
+      "./examples/text-tools/scanner-policy"
+    ],
+    "stdout": "examples/text-tools/scanner-policy/stdout.txt"
+  },
+  {
+    "id": "text-tools-scanner-errors",
+    "action": "run",
+    "args": [
+      "./examples/text-tools/scanner-errors"
+    ],
+    "stdout": "examples/text-tools/scanner-errors/stdout.txt"
+  },
+  {
+    "id": "text-tools-tabular-columns",
+    "action": "run",
+    "args": [
+      "./examples/text-tools/tabular-columns"
+    ],
+    "stdout": "examples/text-tools/tabular-columns/stdout.txt"
+  },
+  {
+    "id": "text-tools-tabular-flags",
+    "action": "run",
+    "args": [
+      "./examples/text-tools/tabular-flags"
+    ],
+    "stdout": "examples/text-tools/tabular-flags/stdout.txt"
+  },
+  {
+    "id": "text-tools-tabular-width",
+    "action": "run",
+    "args": [
+      "./examples/text-tools/tabular-width"
+    ],
+    "stdout": "examples/text-tools/tabular-width/stdout.txt"
+  },
+  {
+    "id": "text-tools-tabular-lifecycle",
+    "action": "run",
+    "args": [
+      "./examples/text-tools/tabular-lifecycle"
+    ],
+    "stdout": "examples/text-tools/tabular-lifecycle/stdout.txt"
+  },
+  {
+    "id": "go-values-type-relations",
+    "action": "run",
+    "args": [
+      "./examples/foundations/values/type-relations"
+    ],
+    "stdout": "examples/foundations/values/type-relations/stdout.txt"
+  },
+  {
+    "id": "go-generics-type-contracts",
+    "action": "run",
+    "args": [
+      "./examples/foundations/generics/type-contracts"
+    ],
+    "stdout": "examples/foundations/generics/type-contracts/stdout.txt"
+  },
+  {
+    "id": "go-errors-validation",
+    "action": "run",
+    "args": [
+      "./examples/foundations/errors/validation"
+    ],
+    "stdout": "examples/foundations/errors/validation/stdout.txt"
+  },
+  {
+    "id": "patterns-grammar",
+    "action": "run",
+    "args": [
+      "./examples/patterns/grammar"
+    ],
+    "stdout": "examples/patterns/grammar/stdout.txt"
+  },
+  {
+    "id": "patterns-policy",
+    "action": "run",
+    "args": [
+      "./examples/patterns/policy"
+    ],
+    "stdout": "examples/patterns/policy/stdout.txt"
+  },
+  {
+    "id": "patterns-match-offsets",
+    "action": "run",
+    "args": [
+      "./examples/patterns/match-offsets"
+    ],
+    "stdout": "examples/patterns/match-offsets/stdout.txt"
+  },
+  {
+    "id": "patterns-captures",
+    "action": "run",
+    "args": [
+      "./examples/patterns/captures"
+    ],
+    "stdout": "examples/patterns/captures/stdout.txt"
+  },
+  {
+    "id": "patterns-all-split",
+    "action": "run",
+    "args": [
+      "./examples/patterns/all-split"
+    ],
+    "stdout": "examples/patterns/all-split/stdout.txt"
+  },
+  {
+    "id": "patterns-replacement",
+    "action": "run",
+    "args": [
+      "./examples/patterns/replacement"
+    ],
+    "stdout": "examples/patterns/replacement/stdout.txt"
+  },
+  {
+    "id": "patterns-reader",
+    "action": "run",
+    "args": [
+      "./examples/patterns/reader"
+    ],
+    "stdout": "examples/patterns/reader/stdout.txt"
+  },
+  {
+    "id": "patterns-text-roundtrip",
+    "action": "run",
+    "args": [
+      "./examples/patterns/text-roundtrip"
+    ],
+    "stdout": "examples/patterns/text-roundtrip/stdout.txt"
+  },
+  {
+    "id": "patterns-suffix-lookup",
+    "action": "run",
+    "args": [
+      "./examples/patterns/suffix-lookup"
+    ],
+    "stdout": "examples/patterns/suffix-lookup/stdout.txt"
+  },
+  {
+    "id": "patterns-suffix-regexp",
+    "action": "run",
+    "args": [
+      "./examples/patterns/suffix-regexp"
+    ],
+    "stdout": "examples/patterns/suffix-regexp/stdout.txt"
+  },
+  {
+    "id": "identity-canonical-handles",
+    "action": "run",
+    "args": [
+      "./examples/identity/canonical-handles"
+    ],
+    "stdout": "examples/identity/canonical-handles/stdout.txt"
+  },
+  {
+    "id": "identity-weak-acquisition",
+    "action": "run",
+    "args": [
+      "./examples/identity/weak-acquisition"
+    ],
+    "stdout": "examples/identity/weak-acquisition/stdout.txt"
+  },
+  {
+    "id": "identity-weak-cache",
+    "action": "run",
+    "args": [
+      "./examples/identity/weak-cache"
+    ],
+    "stdout": "examples/identity/weak-cache/stdout.txt"
+  },
+  {
+    "id": "identity-host-layout",
+    "action": "run",
+    "args": [
+      "./examples/identity/host-layout"
+    ],
+    "stdout": "examples/identity/host-layout/stdout.txt"
+  },
+  {
+    "id": "identity-uuid-text",
+    "action": "run",
+    "args": [
+      "./examples/identity/uuid-text"
+    ],
+    "stdout": "examples/identity/uuid-text/stdout.txt"
+  },
+  {
+    "id": "identity-uuid-generation",
+    "action": "run",
+    "args": [
+      "./examples/identity/uuid-generation"
+    ],
+    "stdout": "examples/identity/uuid-generation/stdout.txt"
+  },
+  {
+    "id": "identity-uuid-order",
+    "action": "run",
+    "args": [
+      "./examples/identity/uuid-order"
+    ],
+    "stdout": "examples/identity/uuid-order/stdout.txt"
+  },
+  {
+    "id": "time-instants",
+    "action": "run",
+    "args": [
+      "./examples/time/instants"
+    ],
+    "stdout": "examples/time/instants/stdout.txt"
+  },
+  {
+    "id": "time-parsing",
+    "action": "run",
+    "args": [
+      "./examples/time/parsing"
+    ],
+    "stdout": "examples/time/parsing/stdout.txt"
+  },
+  {
+    "id": "time-serialization",
+    "action": "run",
+    "args": [
+      "./examples/time/serialization"
+    ],
+    "stdout": "examples/time/serialization/stdout.txt"
+  },
+  {
+    "id": "time-durations",
+    "action": "run",
+    "args": [
+      "./examples/time/durations"
+    ],
+    "stdout": "examples/time/durations/stdout.txt"
+  },
+  {
+    "id": "time-clocks",
+    "action": "run",
+    "args": [
+      "./examples/time/clocks"
+    ],
+    "stdout": "examples/time/clocks/stdout.txt"
+  },
+  {
+    "id": "time-equality",
+    "action": "run",
+    "args": [
+      "./examples/time/equality"
+    ],
+    "stdout": "examples/time/equality/stdout.txt"
+  },
+  {
+    "id": "time-calendar",
+    "action": "run",
+    "args": [
+      "./examples/time/calendar"
+    ],
+    "stdout": "examples/time/calendar/stdout.txt"
+  },
+  {
+    "id": "time-layouts",
+    "action": "run",
+    "args": [
+      "./examples/time/layouts"
+    ],
+    "stdout": "examples/time/layouts/stdout.txt"
+  },
+  {
+    "id": "time-zones",
+    "action": "run",
+    "args": [
+      "./examples/time/zones"
+    ],
+    "stdout": "examples/time/zones/stdout.txt"
+  },
+  {
+    "id": "time-channel-timers",
+    "action": "run",
+    "args": [
+      "./examples/time/channel-timers"
+    ],
+    "stdout": "examples/time/channel-timers/stdout.txt"
+  },
+  {
+    "id": "time-callback-timers",
+    "action": "run",
+    "args": [
+      "./examples/time/callback-timers"
+    ],
+    "stdout": "examples/time/callback-timers/stdout.txt"
+  },
+  {
+    "id": "time-tickers-budgets",
+    "action": "run",
+    "args": [
+      "./examples/time/tickers-budgets"
+    ],
+    "stdout": "examples/time/tickers-budgets/stdout.txt"
+  },
+  {
+    "id": "encoding-endian",
+    "action": "run",
+    "args": [
+      "./examples/binary-text-encoding/endian"
+    ],
+    "stdout": "examples/binary-text-encoding/endian/stdout.txt"
+  },
+  {
+    "id": "encoding-hex-buffer",
+    "action": "run",
+    "args": [
+      "./examples/binary-text-encoding/hex-buffer"
+    ],
+    "stdout": "examples/binary-text-encoding/hex-buffer/stdout.txt"
+  },
+  {
+    "id": "encoding-varints",
+    "action": "run",
+    "args": [
+      "./examples/binary-text-encoding/varints"
+    ],
+    "stdout": "examples/binary-text-encoding/varints/stdout.txt"
+  },
+  {
+    "id": "encoding-bounded-frame",
+    "action": "run",
+    "args": [
+      "./examples/binary-text-encoding/bounded-frame"
+    ],
+    "stdout": "examples/binary-text-encoding/bounded-frame/stdout.txt"
+  },
+  {
+    "id": "encoding-base64-variants",
+    "action": "run",
+    "args": [
+      "./examples/binary-text-encoding/base64-variants"
+    ],
+    "stdout": "examples/binary-text-encoding/base64-variants/stdout.txt"
+  },
+  {
+    "id": "encoding-base64-decode",
+    "action": "run",
+    "args": [
+      "./examples/binary-text-encoding/base64-decode"
+    ],
+    "stdout": "examples/binary-text-encoding/base64-decode/stdout.txt"
+  },
+  {
+    "id": "encoding-base64-stream",
+    "action": "run",
+    "args": [
+      "./examples/binary-text-encoding/base64-stream"
+    ],
+    "stdout": "examples/binary-text-encoding/base64-stream/stdout.txt"
+  },
+  {
+    "id": "encoding-base32",
+    "action": "run",
+    "args": [
+      "./examples/binary-text-encoding/base32"
+    ],
+    "stdout": "examples/binary-text-encoding/base32/stdout.txt"
+  },
+  {
+    "id": "encoding-marshaling",
+    "action": "run",
+    "args": [
+      "./examples/binary-text-encoding/marshaling"
+    ],
+    "stdout": "examples/binary-text-encoding/marshaling/stdout.txt"
+  },
+  {
+    "id": "encoding-records",
+    "action": "run",
+    "args": [
+      "./examples/binary-text-encoding/records"
+    ],
+    "stdout": "examples/binary-text-encoding/records/stdout.txt"
+  },
+  {
+    "id": "encoding-hex-stream",
+    "action": "run",
+    "args": [
+      "./examples/binary-text-encoding/hex-stream"
+    ],
+    "stdout": "examples/binary-text-encoding/hex-stream/stdout.txt"
+  },
+  {
+    "id": "json-mapping",
+    "action": "run",
+    "args": [
+      "./examples/json/mapping"
+    ],
+    "stdout": "examples/json/mapping/stdout.txt"
+  },
+  {
+    "id": "json-field-selection",
+    "action": "run",
+    "args": [
+      "./examples/json/field-selection"
+    ],
+    "stdout": "examples/json/field-selection/stdout.txt"
+  },
+  {
+    "id": "json-presence",
+    "action": "run",
+    "args": [
+      "./examples/json/presence"
+    ],
+    "stdout": "examples/json/presence/stdout.txt"
+  },
+  {
+    "id": "json-numbers",
+    "action": "run",
+    "args": [
+      "./examples/json/numbers"
+    ],
+    "stdout": "examples/json/numbers/stdout.txt"
+  },
+  {
+    "id": "json-v1-stream",
+    "action": "run",
+    "args": [
+      "./examples/json/v1-stream"
+    ],
+    "stdout": "examples/json/v1-stream/stdout.txt"
+  },
+  {
+    "id": "json-v2-stream",
+    "action": "run",
+    "args": [
+      "./examples/json/v2-stream"
+    ],
+    "stdout": "examples/json/v2-stream/stdout.txt"
+  },
+  {
+    "id": "json-bounded-input",
+    "action": "run",
+    "args": [
+      "./examples/json/bounded-input"
+    ],
+    "stdout": "examples/json/bounded-input/stdout.txt"
+  },
+  {
+    "id": "json-defaults-migration",
+    "action": "run",
+    "args": [
+      "./examples/json/defaults-migration"
+    ],
+    "stdout": "examples/json/defaults-migration/stdout.txt"
+  },
+  {
+    "id": "json-custom-methods",
+    "action": "run",
+    "args": [
+      "./examples/json/custom-methods"
+    ],
+    "stdout": "examples/json/custom-methods/stdout.txt"
+  },
+  {
+    "id": "json-caller-overrides",
+    "action": "run",
+    "args": [
+      "./examples/json/caller-overrides"
+    ],
+    "stdout": "examples/json/caller-overrides/stdout.txt"
+  },
+  {
+    "id": "json-raw-dispatch",
+    "action": "run",
+    "args": [
+      "./examples/json/raw-dispatch"
+    ],
+    "stdout": "examples/json/raw-dispatch/stdout.txt"
+  },
+  {
+    "id": "json-jsontext-walk",
+    "action": "run",
+    "args": [
+      "./examples/json/jsontext-walk"
+    ],
+    "stdout": "examples/json/jsontext-walk/stdout.txt"
+  },
+  {
+    "id": "json-jsontext-write",
+    "action": "run",
+    "args": [
+      "./examples/json/jsontext-write"
+    ],
+    "stdout": "examples/json/jsontext-write/stdout.txt"
+  },
+  {
+    "id": "json-canonical-policy",
+    "action": "run",
+    "args": [
+      "./examples/json/canonical-policy"
+    ],
+    "stdout": "examples/json/canonical-policy/stdout.txt"
+  },
+  {
+    "id": "structured-data-csv-dialect",
+    "action": "run",
+    "args": [
+      "./examples/structured-data/csv-dialect"
+    ],
+    "stdout": "examples/structured-data/csv-dialect/stdout.txt"
+  },
+  {
+    "id": "structured-data-csv-errors",
+    "action": "run",
+    "args": [
+      "./examples/structured-data/csv-errors"
+    ],
+    "stdout": "examples/structured-data/csv-errors/stdout.txt"
+  },
+  {
+    "id": "structured-data-csv-ownership",
+    "action": "run",
+    "args": [
+      "./examples/structured-data/csv-ownership"
+    ],
+    "stdout": "examples/structured-data/csv-ownership/stdout.txt"
+  },
+  {
+    "id": "structured-data-csv-writer",
+    "action": "run",
+    "args": [
+      "./examples/structured-data/csv-writer"
+    ],
+    "stdout": "examples/structured-data/csv-writer/stdout.txt"
+  },
+  {
+    "id": "structured-data-xml-fields",
+    "action": "run",
+    "args": [
+      "./examples/structured-data/xml-fields"
+    ],
+    "stdout": "examples/structured-data/xml-fields/stdout.txt"
+  },
+  {
+    "id": "structured-data-xml-tokens",
+    "action": "run",
+    "args": [
+      "./examples/structured-data/xml-tokens"
+    ],
+    "stdout": "examples/structured-data/xml-tokens/stdout.txt"
+  },
+  {
+    "id": "structured-data-xml-custom",
+    "action": "run",
+    "args": [
+      "./examples/structured-data/xml-custom"
+    ],
+    "stdout": "examples/structured-data/xml-custom/stdout.txt"
+  },
+  {
+    "id": "structured-data-xml-output",
+    "action": "run",
+    "args": [
+      "./examples/structured-data/xml-output"
+    ],
+    "stdout": "examples/structured-data/xml-output/stdout.txt"
+  },
+  {
+    "id": "structured-data-gob-stream",
+    "action": "run",
+    "args": [
+      "./examples/structured-data/gob-stream"
+    ],
+    "stdout": "examples/structured-data/gob-stream/stdout.txt"
+  },
+  {
+    "id": "structured-data-gob-custom",
+    "action": "run",
+    "args": [
+      "./examples/structured-data/gob-custom"
+    ],
+    "stdout": "examples/structured-data/gob-custom/stdout.txt"
+  },
+  {
+    "id": "compression-gzip-roundtrip",
+    "action": "run",
+    "args": [
+      "./examples/compression/gzip-roundtrip"
+    ],
+    "stdout": "examples/compression/gzip-roundtrip/stdout.txt"
+  },
+  {
+    "id": "compression-gzip-integrity",
+    "action": "run",
+    "args": [
+      "./examples/compression/gzip-integrity"
+    ],
+    "stdout": "examples/compression/gzip-integrity/stdout.txt"
+  },
+  {
+    "id": "compression-gzip-levels",
+    "action": "run",
+    "args": [
+      "./examples/compression/gzip-levels"
+    ],
+    "stdout": "examples/compression/gzip-levels/stdout.txt"
+  },
+  {
+    "id": "compression-gzip-header",
+    "action": "run",
+    "args": [
+      "./examples/compression/gzip-header"
+    ],
+    "stdout": "examples/compression/gzip-header/stdout.txt"
+  },
+  {
+    "id": "compression-gzip-delivery",
+    "action": "run",
+    "args": [
+      "./examples/compression/gzip-delivery"
+    ],
+    "stdout": "examples/compression/gzip-delivery/stdout.txt"
+  },
+  {
+    "id": "compression-gzip-members",
+    "action": "run",
+    "args": [
+      "./examples/compression/gzip-members"
+    ],
+    "stdout": "examples/compression/gzip-members/stdout.txt"
+  },
+  {
+    "id": "compression-flate-blocks",
+    "action": "run",
+    "args": [
+      "./examples/compression/flate-blocks"
+    ],
+    "stdout": "examples/compression/flate-blocks/stdout.txt"
+  },
+  {
+    "id": "compression-flate-dictionary",
+    "action": "run",
+    "args": [
+      "./examples/compression/flate-dictionary"
+    ],
+    "stdout": "examples/compression/flate-dictionary/stdout.txt"
+  },
+  {
+    "id": "compression-zlib-dictionary",
+    "action": "run",
+    "args": [
+      "./examples/compression/zlib-dictionary"
+    ],
+    "stdout": "examples/compression/zlib-dictionary/stdout.txt"
+  },
+  {
+    "id": "compression-zlib-integrity",
+    "action": "run",
+    "args": [
+      "./examples/compression/zlib-integrity"
+    ],
+    "stdout": "examples/compression/zlib-integrity/stdout.txt"
+  },
+  {
+    "id": "compression-bzip2-read",
+    "action": "run",
+    "args": [
+      "./examples/compression/bzip2-read"
+    ],
+    "stdout": "examples/compression/bzip2-read/stdout.txt"
+  },
+  {
+    "id": "compression-lzw-packing",
+    "action": "run",
+    "args": [
+      "./examples/compression/lzw-packing"
+    ],
+    "stdout": "examples/compression/lzw-packing/stdout.txt"
+  },
+  {
+    "id": "compression-lzw-reuse",
+    "action": "run",
+    "args": [
+      "./examples/compression/lzw-reuse"
+    ],
+    "stdout": "examples/compression/lzw-reuse/stdout.txt"
+  },
+  {
+    "id": "compression-compression-admission",
+    "action": "run",
+    "args": [
+      "./examples/compression/compression-admission"
+    ],
+    "stdout": "examples/compression/compression-admission/stdout.txt"
+  },
+  {
+    "id": "math-representation",
+    "action": "run",
+    "args": [
+      "./examples/math/representation"
+    ],
+    "stdout": "examples/math/representation/stdout.txt"
+  },
+  {
+    "id": "math-exceptional",
+    "action": "run",
+    "args": [
+      "./examples/math/exceptional"
+    ],
+    "stdout": "examples/math/exceptional/stdout.txt"
+  },
+  {
+    "id": "math-rounding",
+    "action": "run",
+    "args": [
+      "./examples/math/rounding"
+    ],
+    "stdout": "examples/math/rounding/stdout.txt"
+  },
+  {
+    "id": "math-stability",
+    "action": "run",
+    "args": [
+      "./examples/math/stability"
+    ],
+    "stdout": "examples/math/stability/stdout.txt"
+  },
+  {
+    "id": "math-angles",
+    "action": "run",
+    "args": [
+      "./examples/math/angles"
+    ],
+    "stdout": "examples/math/angles/stdout.txt"
+  },
+  {
+    "id": "math-special-functions",
+    "action": "run",
+    "args": [
+      "./examples/math/special-functions"
+    ],
+    "stdout": "examples/math/special-functions/stdout.txt"
+  },
+  {
+    "id": "math-limits",
+    "action": "run",
+    "args": [
+      "./examples/math/limits"
+    ],
+    "stdout": "examples/math/limits/stdout.txt"
+  },
+  {
+    "id": "math-complex",
+    "action": "run",
+    "args": [
+      "./examples/math/complex"
+    ],
+    "stdout": "examples/math/complex/stdout.txt"
+  },
+  {
+    "id": "math-bit-inspect",
+    "action": "run",
+    "args": [
+      "./examples/math/bit-inspect"
+    ],
+    "stdout": "examples/math/bit-inspect/stdout.txt"
+  },
+  {
+    "id": "math-wide",
+    "action": "run",
+    "args": [
+      "./examples/math/wide"
+    ],
+    "stdout": "examples/math/wide/stdout.txt"
+  },
+  {
+    "id": "big-numbers-ownership",
+    "action": "run",
+    "args": [
+      "./examples/big-numbers/ownership"
+    ],
+    "stdout": "examples/big-numbers/ownership/stdout.txt"
+  },
+  {
+    "id": "big-numbers-integer",
+    "action": "run",
+    "args": [
+      "./examples/big-numbers/integer"
+    ],
+    "stdout": "examples/big-numbers/integer/stdout.txt"
+  },
+  {
+    "id": "big-numbers-division",
+    "action": "run",
+    "args": [
+      "./examples/big-numbers/division"
+    ],
+    "stdout": "examples/big-numbers/division/stdout.txt"
+  },
+  {
+    "id": "big-numbers-words",
+    "action": "run",
+    "args": [
+      "./examples/big-numbers/words"
+    ],
+    "stdout": "examples/big-numbers/words/stdout.txt"
+  },
+  {
+    "id": "big-numbers-number-theory",
+    "action": "run",
+    "args": [
+      "./examples/big-numbers/number-theory"
+    ],
+    "stdout": "examples/big-numbers/number-theory/stdout.txt"
+  },
+  {
+    "id": "big-numbers-rational",
+    "action": "run",
+    "args": [
+      "./examples/big-numbers/rational"
+    ],
+    "stdout": "examples/big-numbers/rational/stdout.txt"
+  },
+  {
+    "id": "big-numbers-precision",
+    "action": "run",
+    "args": [
+      "./examples/big-numbers/precision"
+    ],
+    "stdout": "examples/big-numbers/precision/stdout.txt"
+  },
+  {
+    "id": "big-numbers-float-ops",
+    "action": "run",
+    "args": [
+      "./examples/big-numbers/float-ops"
+    ],
+    "stdout": "examples/big-numbers/float-ops/stdout.txt"
+  },
+  {
+    "id": "big-numbers-representation",
+    "action": "run",
+    "args": [
+      "./examples/big-numbers/representation"
+    ],
+    "stdout": "examples/big-numbers/representation/stdout.txt"
+  },
+  {
+    "id": "random-legacy",
+    "action": "run",
+    "args": [
+      "./examples/random/legacy"
+    ],
+    "stdout": "examples/random/legacy/stdout.txt"
+  },
+  {
+    "id": "random-sources",
+    "action": "run",
+    "args": [
+      "./examples/random/sources"
+    ],
+    "stdout": "examples/random/sources/stdout.txt"
+  },
+  {
+    "id": "random-bounds",
+    "action": "run",
+    "args": [
+      "./examples/random/bounds"
+    ],
+    "stdout": "examples/random/bounds/stdout.txt"
+  },
+  {
+    "id": "random-sampling",
+    "action": "run",
+    "args": [
+      "./examples/random/sampling"
+    ],
+    "stdout": "examples/random/sampling/stdout.txt"
+  },
+  {
+    "id": "random-distributions",
+    "action": "run",
+    "args": [
+      "./examples/random/distributions"
+    ],
+    "stdout": "examples/random/distributions/stdout.txt"
+  },
+  {
+    "id": "random-pcg-state",
+    "action": "run",
+    "args": [
+      "./examples/random/pcg-state"
+    ],
+    "stdout": "examples/random/pcg-state/stdout.txt"
+  },
+  {
+    "id": "random-chacha-state",
+    "action": "run",
+    "args": [
+      "./examples/random/chacha-state"
+    ],
+    "stdout": "examples/random/chacha-state/stdout.txt"
+  },
+  {
+    "id": "archives-tar-records",
+    "action": "run",
+    "args": [
+      "./examples/archives/tar-records"
+    ],
+    "stdout": "examples/archives/tar-records/stdout.txt"
+  },
+  {
+    "id": "archives-tar-metadata",
+    "action": "run",
+    "args": [
+      "./examples/archives/tar-metadata"
+    ],
+    "stdout": "examples/archives/tar-metadata/stdout.txt"
+  },
+  {
+    "id": "templates-actions",
+    "action": "run",
+    "args": [
+      "./examples/templates/actions"
+    ],
+    "stdout": "examples/templates/actions/stdout.txt"
+  },
+  {
+    "id": "templates-pipelines",
+    "action": "run",
+    "args": [
+      "./examples/templates/pipelines"
+    ],
+    "stdout": "examples/templates/pipelines/stdout.txt"
+  },
+  {
+    "id": "archives-zip-layout",
+    "action": "run",
+    "args": [
+      "./examples/archives/zip-layout"
+    ],
+    "stdout": "examples/archives/zip-layout/stdout.txt"
+  },
+  {
+    "id": "archives-tar-compose",
+    "action": "run",
+    "args": [
+      "./examples/archives/tar-compose"
+    ],
+    "stdout": "examples/archives/tar-compose/stdout.txt"
+  },
+  {
+    "id": "templates-sets",
+    "action": "run",
+    "args": [
+      "./examples/templates/sets"
+    ],
+    "stdout": "examples/templates/sets/stdout.txt"
+  },
+  {
+    "id": "templates-html-context",
+    "action": "run",
+    "args": [
+      "./examples/templates/html-context"
+    ],
+    "stdout": "examples/templates/html-context/stdout.txt"
+  },
+  {
+    "id": "templates-bounded",
+    "action": "run",
+    "args": [
+      "./examples/templates/bounded"
+    ],
+    "stdout": "examples/templates/bounded/stdout.txt"
+  },
+  {
+    "id": "archives-tar-sparse",
+    "action": "run",
+    "args": [
+      "./examples/archives/tar-sparse"
+    ],
+    "stdout": "examples/archives/tar-sparse/stdout.txt"
+  },
+  {
+    "id": "archives-zip-codecs",
+    "action": "run",
+    "args": [
+      "./examples/archives/zip-codecs"
+    ],
+    "stdout": "examples/archives/zip-codecs/stdout.txt"
+  },
+  {
+    "id": "templates-escape-helpers",
+    "action": "run",
+    "args": [
+      "./examples/templates/escape-helpers"
+    ],
+    "stdout": "examples/templates/escape-helpers/stdout.txt"
+  },
+  {
+    "id": "templates-iterators",
+    "action": "run",
+    "args": [
+      "./examples/templates/iterators"
+    ],
+    "stdout": "examples/templates/iterators/stdout.txt"
+  },
+  {
+    "id": "archives-acquisition",
+    "action": "run",
+    "args": [
+      "./examples/archives/acquisition"
+    ],
+    "stdout": "examples/archives/acquisition/stdout.txt"
+  },
+  {
+    "id": "archives-zip-metadata",
+    "action": "run",
+    "args": [
+      "./examples/archives/zip-metadata"
+    ],
+    "stdout": "examples/archives/zip-metadata/stdout.txt"
+  },
+  {
+    "id": "archives-admission",
+    "action": "run",
+    "args": [
+      "./examples/archives/admission"
+    ],
+    "stdout": "examples/archives/admission/stdout.txt"
+  },
+  {
+    "id": "archives-rooted",
+    "action": "run",
+    "args": [
+      "./examples/archives/rooted"
+    ],
+    "stdout": "examples/archives/rooted/stdout.txt"
+  },
+  {
+    "id": "cli-process-flag-parse",
+    "action": "run",
+    "args": [
+      "./examples/cli-process/flag-parse",
+      "-verbose",
+      "-limit=2",
+      "oak"
+    ],
+    "stdout": "examples/cli-process/flag-parse/stdout.txt"
+  },
+  {
+    "id": "cli-process-flag-values",
+    "action": "run",
+    "args": [
+      "./examples/cli-process/flag-values"
+    ],
+    "stdout": "examples/cli-process/flag-values/stdout.txt"
+  },
+  {
+    "id": "cli-process-environment",
+    "action": "run",
+    "args": [
+      "./examples/cli-process/environment"
+    ],
+    "stdout": "examples/cli-process/environment/stdout.txt"
+  },
+  {
+    "id": "cli-process-outcomes",
+    "action": "run",
+    "args": [
+      "./examples/cli-process/outcomes"
+    ],
+    "stdout": "examples/cli-process/outcomes/stdout.txt"
+  },
+  {
+    "id": "cli-process-retention",
+    "action": "run",
+    "args": [
+      "./examples/cli-process/retention"
+    ],
+    "stdout": "examples/cli-process/retention/stdout.txt"
+  },
+  {
+    "id": "cli-process-cancellation",
+    "action": "run",
+    "args": [
+      "./examples/cli-process/cancellation"
+    ],
+    "stdout": "examples/cli-process/cancellation/stdout.txt"
+  },
+  {
+    "id": "cli-process-shared-pipe",
+    "action": "run",
+    "args": [
+      "./examples/cli-process/shared-pipe"
+    ],
+    "stdout": "examples/cli-process/shared-pipe/stdout.txt"
+  },
+  {
+    "id": "cli-process-signals",
+    "action": "run",
+    "args": [
+      "./examples/cli-process/signals"
+    ],
+    "stdout": "examples/cli-process/signals/stdout.txt"
+  },
+  {
+    "id": "cli-process-process-user",
+    "action": "run",
+    "args": [
+      "./examples/cli-process/process-user"
+    ],
+    "stdout": "examples/cli-process/process-user/stdout.txt"
+  },
+  {
+    "id": "cli-process-streams",
+    "action": "run",
+    "args": [
+      "./examples/cli-process/streams"
+    ],
+    "stdout": "examples/cli-process/streams/stdout.txt"
+  },
+  {
+    "id": "runtime-scheduling",
+    "action": "run",
+    "args": [
+      "./examples/runtime/scheduling"
+    ],
+    "stdout": "examples/runtime/scheduling/stdout.txt"
+  },
+  {
+    "id": "runtime-buildinfo",
+    "action": "run",
+    "args": [
+      "./examples/runtime/buildinfo"
+    ],
+    "stdout": "examples/runtime/buildinfo/stdout.txt"
+  },
+  {
+    "id": "runtime-memory",
+    "action": "run",
+    "args": [
+      "./examples/runtime/memory"
+    ],
+    "stdout": "examples/runtime/memory/stdout.txt"
+  },
+  {
+    "id": "runtime-lifetime",
+    "action": "run",
+    "args": [
+      "./examples/runtime/lifetime"
+    ],
+    "stdout": "examples/runtime/lifetime/stdout.txt"
+  },
+  {
+    "id": "runtime-views",
+    "action": "run",
+    "args": [
+      "./examples/runtime/views"
+    ],
+    "stdout": "examples/runtime/views/stdout.txt"
+  },
+  {
+    "id": "runtime-values",
+    "action": "run",
+    "args": [
+      "./examples/runtime/values"
+    ],
+    "stdout": "examples/runtime/values/stdout.txt"
+  },
+  {
+    "id": "runtime-shape",
+    "action": "run",
+    "args": [
+      "./examples/runtime/shape"
+    ],
+    "stdout": "examples/runtime/shape/stdout.txt"
+  },
+  {
+    "id": "runtime-conversion",
+    "action": "run",
+    "args": [
+      "./examples/runtime/conversion"
+    ],
+    "stdout": "examples/runtime/conversion/stdout.txt"
+  },
+  {
+    "id": "runtime-containers",
+    "action": "run",
+    "args": [
+      "./examples/runtime/containers"
+    ],
+    "stdout": "examples/runtime/containers/stdout.txt"
+  },
+  {
+    "id": "runtime-invoke",
+    "action": "run",
+    "args": [
+      "./examples/runtime/invoke"
+    ],
+    "stdout": "examples/runtime/invoke/stdout.txt"
+  },
+  {
+    "id": "runtime-stack",
+    "action": "run",
+    "args": [
+      "./examples/runtime/stack"
+    ],
+    "stdout": "examples/runtime/stack/stdout.txt"
+  },
+  {
+    "id": "runtime-admission",
+    "action": "run",
+    "args": [
+      "./examples/runtime/admission"
+    ],
+    "stdout": "examples/runtime/admission/stdout.txt"
+  },
+  {
+    "id": "runtime-service-dispatch",
+    "action": "run",
+    "args": [
+      "./examples/runtime/service-dispatch"
+    ],
+    "stdout": "examples/runtime/service-dispatch/stdout.txt"
+  },
+  {
+    "id": "runtime-service-schema",
+    "action": "run",
+    "args": [
+      "./examples/runtime/service-schema"
+    ],
+    "stdout": "examples/runtime/service-schema/stdout.txt"
+  },
+  {
+    "id": "runtime-service-wiring",
+    "action": "run",
+    "args": [
+      "./examples/runtime/service-wiring"
+    ],
+    "stdout": "examples/runtime/service-wiring/stdout.txt"
+  },
+  {
+    "id": "hash-transfer",
+    "action": "run",
+    "args": [
+      "./examples/hash/transfer"
+    ],
+    "stdout": "examples/hash/transfer/stdout.txt"
+  },
+  {
+    "id": "hash-checksums",
+    "action": "run",
+    "args": [
+      "./examples/hash/checksums"
+    ],
+    "stdout": "examples/hash/checksums/stdout.txt"
+  },
+  {
+    "id": "hash-fnv",
+    "action": "run",
+    "args": [
+      "./examples/hash/fnv"
+    ],
+    "stdout": "examples/hash/fnv/stdout.txt"
+  },
+  {
+    "id": "hash-seeded",
+    "action": "run",
+    "args": [
+      "./examples/hash/seeded"
+    ],
+    "stdout": "examples/hash/seeded/stdout.txt"
+  },
+  {
+    "id": "certificates-containers",
+    "action": "run",
+    "args": [
+      "./examples/certificates/containers"
+    ],
+    "stdout": "examples/certificates/containers/stdout.txt"
+  },
+  {
+    "id": "certificates-der",
+    "action": "run",
+    "args": [
+      "./examples/certificates/der"
+    ],
+    "stdout": "examples/certificates/der/stdout.txt"
+  },
+  {
+    "id": "certificates-trust",
+    "action": "run",
+    "args": [
+      "./examples/certificates/trust"
+    ],
+    "stdout": "examples/certificates/trust/stdout.txt"
+  },
+  {
+    "id": "crypto-keys-agreement",
+    "action": "run",
+    "args": [
+      "./examples/crypto-keys/agreement"
+    ],
+    "stdout": "examples/crypto-keys/agreement/stdout.txt"
+  },
+  {
+    "id": "crypto-keys-ecdsa",
+    "action": "run",
+    "args": [
+      "./examples/crypto-keys/ecdsa"
+    ],
+    "stdout": "examples/crypto-keys/ecdsa/stdout.txt"
+  },
+  {
+    "id": "crypto-keys-ed25519",
+    "action": "run",
+    "args": [
+      "./examples/crypto-keys/ed25519"
+    ],
+    "stdout": "examples/crypto-keys/ed25519/stdout.txt"
+  },
+  {
+    "id": "crypto-keys-kdf",
+    "action": "run",
+    "args": [
+      "./examples/crypto-keys/kdf"
+    ],
+    "stdout": "examples/crypto-keys/kdf/stdout.txt"
+  },
+  {
+    "id": "crypto-keys-rsa",
+    "action": "run",
+    "args": [
+      "./examples/crypto-keys/rsa"
+    ],
+    "stdout": "examples/crypto-keys/rsa/stdout.txt"
+  },
+  {
+    "id": "crypto-primitives-aead",
+    "action": "run",
+    "args": [
+      "./examples/crypto-primitives/aead"
+    ],
+    "stdout": "examples/crypto-primitives/aead/stdout.txt"
+  },
+  {
+    "id": "crypto-primitives-digests",
+    "action": "run",
+    "args": [
+      "./examples/crypto-primitives/digests"
+    ],
+    "stdout": "examples/crypto-primitives/digests/stdout.txt"
+  },
+  {
+    "id": "crypto-primitives-mac",
+    "action": "run",
+    "args": [
+      "./examples/crypto-primitives/mac"
+    ],
+    "stdout": "examples/crypto-primitives/mac/stdout.txt"
+  },
+  {
+    "id": "crypto-primitives-random",
+    "action": "run",
+    "args": [
+      "./examples/crypto-primitives/random"
+    ],
+    "stdout": "examples/crypto-primitives/random/stdout.txt"
+  },
+  {
+    "id": "crypto-primitives-xof",
+    "action": "run",
+    "args": [
+      "./examples/crypto-primitives/xof"
+    ],
+    "stdout": "examples/crypto-primitives/xof/stdout.txt"
+  },
+  {
+    "id": "crypto-primitives-admission",
+    "action": "run",
+    "args": [
+      "./examples/crypto-primitives/admission"
+    ],
+    "stdout": "examples/crypto-primitives/admission/stdout.txt"
+  },
+  {
+    "id": "crypto-primitives-registry-linked",
+    "action": "run",
+    "args": [
+      "./examples/crypto-primitives/registry-linked"
+    ],
+    "stdout": "examples/crypto-primitives/registry-linked/stdout.txt"
+  },
+  {
+    "id": "crypto-primitives-registry-unlinked",
+    "action": "run",
+    "args": [
+      "./examples/crypto-primitives/registry-unlinked"
+    ],
+    "stdout": "examples/crypto-primitives/registry-unlinked/stdout.txt"
+  },
+  {
+    "id": "network-addresses",
+    "action": "run",
+    "args": [
+      "./examples/network/addresses"
+    ],
+    "stdout": "examples/network/addresses/stdout.txt"
+  },
+  {
+    "id": "network-urls",
+    "action": "run",
+    "args": [
+      "./examples/network/urls"
+    ],
+    "stdout": "examples/network/urls/stdout.txt"
+  },
+  {
+    "id": "hash-equivalence",
+    "action": "test",
+    "args": [
+      "./examples/hash/equivalence"
+    ]
+  },
+  {
+    "id": "crypto-primitives-signing",
+    "action": "test",
+    "args": [
+      "./examples/crypto-primitives/signing"
+    ]
+  },
+  {
+    "id": "crypto-primitives-streamio",
+    "action": "test",
+    "args": [
+      "./examples/crypto-primitives/streamio"
+    ]
+  },
+  {
+    "id": "crypto-keys-mlkem",
+    "action": "test",
+    "args": [
+      "./examples/crypto-keys/mlkem"
+    ]
+  },
+  {
+    "id": "crypto-keys-mldsa",
+    "action": "test",
+    "args": [
+      "./examples/crypto-keys/mldsa"
+    ]
+  },
+  {
+    "id": "crypto-keys-hpke",
+    "action": "test",
+    "args": [
+      "./examples/crypto-keys/hpke"
+    ]
+  },
+  {
+    "id": "certificates-mtls",
+    "action": "test",
+    "args": [
+      "./examples/certificates/mtls"
+    ]
+  },
+  {
+    "id": "certificates-constraints",
+    "action": "test",
+    "args": [
+      "./examples/certificates/constraints"
+    ]
+  },
+  {
+    "id": "certificates-issuance",
+    "action": "test",
+    "args": [
+      "./examples/certificates/issuance"
+    ]
+  },
+  {
+    "id": "network-stream",
+    "action": "test",
+    "args": [
+      "./examples/network/stream"
+    ]
+  },
+  {
+    "id": "network-tcp",
+    "action": "test",
+    "args": [
+      "./examples/network/tcp"
+    ]
+  },
+  {
+    "id": "network-packet",
+    "action": "test",
+    "args": [
+      "./examples/network/packet"
+    ]
+  },
+  {
+    "id": "certificates-ech",
+    "action": "test",
+    "args": [
+      "./examples/certificates/ech"
+    ]
+  },
+  {
+    "id": "network-resolver",
+    "action": "test",
+    "args": [
+      "./examples/network/resolver"
+    ]
+  },
+  {
+    "id": "network-interfaces",
+    "action": "test",
+    "args": [
+      "./examples/network/interfaces"
+    ]
+  },
+  {
+    "id": "network-local",
+    "action": "test",
+    "args": [
+      "./examples/network/local"
+    ]
+  },
+  {
+    "id": "network-transport",
+    "action": "test",
+    "args": [
+      "./examples/network/transport"
+    ]
+  },
+  {
+    "id": "certificates-representation",
+    "action": "test",
+    "args": [
+      "./examples/certificates/representation"
+    ]
+  },
+  {
+    "id": "network-representation",
+    "action": "test",
+    "args": [
+      "./examples/network/representation"
+    ]
+  },
+  {
+    "id": "http-exchange",
+    "action": "run",
+    "args": [
+      "./examples/http/exchange"
+    ],
+    "stdout": "examples/http/exchange/stdout.txt"
+  },
+  {
+    "id": "http-routing",
+    "action": "run",
+    "args": [
+      "./examples/http/routing"
+    ],
+    "stdout": "examples/http/routing/stdout.txt"
+  },
+  {
+    "id": "http-admission",
+    "action": "run",
+    "args": [
+      "./examples/http/admission"
+    ],
+    "stdout": "examples/http/admission/stdout.txt"
+  },
+  {
+    "id": "http-client",
+    "action": "test",
+    "args": [
+      "./examples/http/client"
+    ]
+  },
+  {
+    "id": "http-lifecycle",
+    "action": "test",
+    "args": [
+      "./examples/http/lifecycle"
+    ]
+  },
+  {
+    "id": "http-response",
+    "action": "test",
+    "args": [
+      "./examples/http/response"
+    ]
+  },
+  {
+    "id": "http-transport",
+    "action": "test",
+    "args": [
+      "./examples/http/transport"
+    ]
+  },
+  {
+    "id": "http-protocol",
+    "action": "test",
+    "args": [
+      "./examples/http/protocol"
+    ]
+  },
+  {
+    "id": "http-middleware",
+    "action": "test",
+    "args": [
+      "./examples/http/middleware"
+    ]
+  },
+  {
+    "id": "http-proxy",
+    "action": "test",
+    "args": [
+      "./examples/http/proxy"
+    ]
+  },
+  {
+    "id": "http-cookie",
+    "action": "test",
+    "args": [
+      "./examples/http/cookie"
+    ]
+  },
+  {
+    "id": "http-content",
+    "action": "test",
+    "args": [
+      "./examples/http/content"
+    ]
+  },
+  {
+    "id": "http-diagnostics",
+    "action": "test",
+    "args": [
+      "./examples/http/diagnostics"
+    ]
+  },
+  {
+    "id": "http-stream",
+    "action": "test",
+    "args": [
+      "./examples/http/stream"
+    ]
+  },
+  {
+    "id": "http-proxyfailure",
+    "action": "test",
+    "args": [
+      "./examples/http/proxyfailure"
+    ]
+  },
+  {
+    "id": "http-service",
+    "action": "test",
+    "args": [
+      "./examples/http/service"
+    ]
+  },
+  {
+    "id": "http-message",
+    "action": "test",
+    "args": [
+      "./examples/http/message"
+    ]
+  },
+  {
+    "id": "http-native",
+    "action": "test",
+    "args": [
+      "./examples/http/native"
+    ]
+  },
+  {
+    "id": "http-retry",
+    "action": "test",
+    "args": [
+      "./examples/http/retry"
+    ]
+  },
+  {
+    "id": "mail-mime-representation",
+    "action": "test",
+    "args": [
+      "./examples/mail-mime/representation"
+    ]
+  },
+  {
+    "id": "mail-mime-multipart",
+    "action": "test",
+    "args": [
+      "./examples/mail-mime/multipart"
+    ]
+  },
+  {
+    "id": "mail-mime-textprotocol",
+    "action": "test",
+    "args": [
+      "./examples/mail-mime/textprotocol"
+    ]
+  },
+  {
+    "id": "mail-mime-smtpstate",
+    "action": "test",
+    "args": [
+      "./examples/mail-mime/smtpstate"
+    ]
+  },
+  {
+    "id": "mail-mime-admission",
+    "action": "test",
+    "args": [
+      "./examples/mail-mime/admission"
+    ]
+  },
+  {
+    "id": "mail-mime-headerstate",
+    "action": "test",
+    "args": [
+      "./examples/mail-mime/headerstate"
+    ]
+  },
+  {
+    "id": "mail-mime-formstate",
+    "action": "test",
+    "args": [
+      "./examples/mail-mime/formstate"
+    ]
+  },
+  {
+    "id": "images-grid",
+    "action": "test",
+    "args": [
+      "./examples/images/grid"
+    ]
+  },
+  {
+    "id": "images-planes",
+    "action": "test",
+    "args": [
+      "./examples/images/planes"
+    ]
+  },
+  {
+    "id": "images-admission",
+    "action": "test",
+    "args": [
+      "./examples/images/admission"
+    ]
+  },
+  {
+    "id": "images-crop",
+    "action": "test",
+    "args": [
+      "./examples/images/crop"
+    ]
+  },
+  {
+    "id": "sql-poolrows",
+    "action": "test",
+    "args": [
+      "./examples/sql/poolrows"
+    ]
+  },
+  {
+    "id": "sql-txretry",
+    "action": "test",
+    "args": [
+      "./examples/sql/txretry"
+    ]
+  },
+  {
+    "id": "sql-stmtsets",
+    "action": "test",
+    "args": [
+      "./examples/sql/stmtsets"
+    ]
+  },
+  {
+    "id": "sql-session",
+    "action": "test",
+    "args": [
+      "./examples/sql/session"
+    ]
+  },
+  {
+    "id": "logging-line",
+    "action": "test",
+    "args": [
+      "./examples/logging/line"
+    ]
+  },
+  {
+    "id": "logging-structured",
+    "action": "test",
+    "args": [
+      "./examples/logging/structured"
+    ]
+  },
+  {
+    "id": "logging-handlers",
+    "action": "test",
+    "args": [
+      "./examples/logging/handlers"
+    ]
+  },
+  {
+    "id": "logging-policy",
+    "action": "test",
+    "args": [
+      "./examples/logging/policy"
+    ]
+  },
+  {
+    "id": "streaming-records",
+    "action": "test",
+    "args": [
+      "./examples/streaming/records"
+    ]
+  },
+  {
+    "id": "streaming-composition",
+    "action": "test",
+    "args": [
+      "./examples/streaming/composition"
+    ]
+  },
+  {
+    "id": "streaming-ordered",
+    "action": "test",
+    "args": [
+      "./examples/streaming/ordered"
+    ]
+  },
+  {
+    "id": "concurrent-systems-tasks",
+    "action": "test",
+    "args": [
+      "./examples/concurrent-systems/tasks"
+    ]
+  },
+  {
+    "id": "concurrent-systems-admission",
+    "action": "test",
+    "args": [
+      "./examples/concurrent-systems/admission"
+    ]
+  },
+  {
+    "id": "concurrent-systems-liveness",
+    "action": "test",
+    "args": [
+      "./examples/concurrent-systems/liveness"
+    ]
+  },
+  {
+    "id": "concurrent-systems-invariant",
+    "action": "test",
+    "args": [
+      "./examples/concurrent-systems/invariant"
+    ]
+  },
+  {
+    "id": "concurrent-systems-owner",
+    "action": "test",
+    "args": [
+      "./examples/concurrent-systems/owner"
+    ]
+  },
+  {
+    "id": "image-formats-codecs",
+    "action": "test",
+    "args": [
+      "./examples/image-formats/codecs"
+    ]
+  },
+  {
+    "id": "testing-contracts",
+    "action": "test",
+    "args": [
+      "./examples/testing/contracts"
+    ]
+  },
+  {
+    "id": "observability-metrics",
+    "action": "test",
+    "args": [
+      "./examples/observability/metrics"
+    ]
+  },
+  {
+    "id": "go-syntax-syntax",
+    "action": "test",
+    "args": [
+      "./examples/go-syntax/syntax"
+    ]
+  },
+  {
+    "id": "go-analysis-analysis",
+    "action": "test",
+    "args": [
+      "./examples/go-analysis/analysis"
+    ]
+  },
+  {
+    "id": "go-docs-docs",
+    "action": "test",
+    "args": [
+      "./examples/go-docs/docs"
+    ]
+  },
+  {
+    "id": "image-formats-animation",
+    "action": "test",
+    "args": [
+      "./examples/image-formats/animation"
+    ]
+  },
+  {
+    "id": "testing-reporting",
+    "action": "test",
+    "args": [
+      "./examples/testing/reporting"
+    ]
+  },
+  {
+    "id": "observability-profiles",
+    "action": "test",
+    "args": [
+      "./examples/observability/profiles"
+    ]
+  },
+  {
+    "id": "go-syntax-rewrite",
+    "action": "test",
+    "args": [
+      "./examples/go-syntax/rewrite"
+    ]
+  },
+  {
+    "id": "go-analysis-relations",
+    "action": "test",
+    "args": [
+      "./examples/go-analysis/relations"
+    ]
+  },
+  {
+    "id": "go-docs-association",
+    "action": "test",
+    "args": [
+      "./examples/go-docs/association"
+    ]
+  },
+  {
+    "id": "streaming-delivery",
+    "action": "test",
+    "args": [
+      "./examples/streaming/delivery"
+    ]
+  },
+  {
+    "id": "concurrent-systems-cleanup",
+    "action": "test",
+    "args": [
+      "./examples/concurrent-systems/cleanup"
+    ]
+  },
+  {
+    "id": "image-formats-encode",
+    "action": "test",
+    "args": [
+      "./examples/image-formats/encode"
+    ]
+  },
+  {
+    "id": "testing-property",
+    "action": "test",
+    "args": [
+      "./examples/testing/property"
+    ]
+  },
+  {
+    "id": "observability-annotations",
+    "action": "test",
+    "args": [
+      "./examples/observability/annotations"
+    ]
+  },
+  {
+    "id": "go-syntax-edition",
+    "action": "test",
+    "args": [
+      "./examples/go-syntax/edition"
+    ]
+  },
+  {
+    "id": "go-analysis-edition",
+    "action": "test",
+    "args": [
+      "./examples/go-analysis/edition"
+    ]
+  },
+  {
+    "id": "observability-collection",
+    "action": "test",
+    "args": [
+      "./examples/observability/collection"
+    ]
+  },
+  {
+    "id": "testing-edition",
+    "action": "test",
+    "args": [
+      "./examples/testing/edition"
+    ]
+  },
+  {
+    "id": "testing-slogcontract",
+    "action": "test",
+    "args": [
+      "./examples/testing/slogcontract"
+    ]
+  },
+  {
+    "id": "observability-diagnostics",
+    "action": "test",
+    "args": [
+      "./examples/observability/diagnostics"
+    ]
+  },
+  {
+    "id": "observability-flight",
+    "action": "test",
+    "args": [
+      "./examples/observability/flight"
+    ]
+  }
+]

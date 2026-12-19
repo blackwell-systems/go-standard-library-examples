@@ -1,0 +1,2 @@
+physical=8 logical=4
+first=["b" "2"] saved=["a" "1"] next=["b" "2"]

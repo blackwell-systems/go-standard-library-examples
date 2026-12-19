@@ -1,0 +1,4 @@
+"443": assigned=1 port=443 failed=false
+"65536": assigned=0 port=443 failed=true
+"0": assigned=0 port=443 failed=true
+"bad": assigned=0 port=443 failed=true

@@ -1,0 +1,6 @@
+size=4 same=true base=2 length=4
+ReadAt: "EF" EOF
+Read: "CDE" <nil>
+Seek: 2 <nil>
+rest: "EF" <nil>
+source: "ABC" <nil>

@@ -1,0 +1,5 @@
+fragment: "abcdefghijklmnop" bufio: buffer full
+fragment: "q\n" <nil>
+fragment: "last" EOF
+record: "abcdefghijklmnopq\n"
+tail: "last" EOF

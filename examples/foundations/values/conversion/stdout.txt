@@ -1,0 +1,5 @@
+original: "Aé", copied: "Bé"
+bytes: "Cé", runes: "A界"
+integer: "A"
+escapes: ff / c3 bf
+raw: "a\\nb", interpreted: "a\nb"

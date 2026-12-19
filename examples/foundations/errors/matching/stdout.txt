@@ -1,0 +1,6 @@
+same text: true
+text matches: false
+wrap matches: true
+one step: true
+unsupported: true
+no child: true

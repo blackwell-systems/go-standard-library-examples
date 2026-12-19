@@ -1,0 +1,5 @@
+zero size: false
+size 3: true
+size 2: false
+exact: 12
+grouping: 14 20

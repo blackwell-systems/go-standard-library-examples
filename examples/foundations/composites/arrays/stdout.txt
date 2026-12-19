@@ -1,0 +1,5 @@
+equal: true
+original: [7 0 0 9]
+copy: [42 0 0 9]
+equal: false
+inferred: [3]int, length 3

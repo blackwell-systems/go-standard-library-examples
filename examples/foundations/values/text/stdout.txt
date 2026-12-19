@@ -1,0 +1,8 @@
+bytes: 6, 41 c3 a9 e7 95 8c
+index 1: c3 (uint8)
+0: U+0041
+1: U+00E9
+3: U+754C
+complete: "é"
+partial: c3
+same text bytes: false

@@ -1,0 +1,2 @@
+reachable=o finalizer-before-boundary=false
+pinned=k

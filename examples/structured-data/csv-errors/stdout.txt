@@ -1,0 +1,4 @@
+row=["é" "x\ny" "z"]
+second=1:4 third=2:4 offset=12
+fields=["a" "b"] count=true quote=false
+fields=["a"] count=false quote=true

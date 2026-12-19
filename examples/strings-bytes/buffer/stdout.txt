@@ -1,0 +1,3 @@
+peek: "Xbc" len=3 eof=true
+next: "X" rest: "bc"
+committed: "bc42\n"

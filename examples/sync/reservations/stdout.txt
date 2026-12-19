@@ -1,0 +1,2 @@
+split: accepted=2 available=-3 reserved=8
+locked: accepted=1 available=1 reserved=4

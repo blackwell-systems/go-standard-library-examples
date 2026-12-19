@@ -1,0 +1,4 @@
+original: 7 [1 2 0 0] XB seen 2
+assigned: 8 [9 2 0 0] XB seen 2
+original: 7 [1 2 0 0] XB seen 2
+cloned: 7 [1 2 0 0] YB done 3

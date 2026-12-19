@@ -1,0 +1,5 @@
+"é\u00a0\n\xff"
+"\u00e9\u00a0\n\xff"
+"é \n\xff"
+same bytes: true
+prefix: "go\n" tail=" tail"

@@ -1,0 +1,6 @@
+Ident "rate"
+"=" "="
+Float "12.5"
+Ident "name"
+"=" "="
+String "\"A\""

@@ -1,0 +1,4 @@
+bytes: ff ef bf bd
+valid: false
+0: U+FFFD, width 1
+1: U+FFFD, width 3

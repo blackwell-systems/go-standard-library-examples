@@ -1,0 +1,3 @@
+last: "a=b" "c" true
+source: a=b=C copy: c
+trim: "" "did"

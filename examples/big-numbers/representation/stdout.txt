@@ -1,0 +1,10 @@
+decimal=256 hex=100
+value=100
+json=18446744073709551617 equal=true
+text=1.2 precision=3/64
+gob=1.25 precision=3 mode=ToNearestAway acc=Below
+configured=1.50/2/ToPositiveInf/Above
+value=-256
+value=2
+value=-3/4
+value=1.2

@@ -1,0 +1,3 @@
+pair: d83d de00 -> U+1F600
+units: [0041 d83d de00] roundtrip: [U+0041 U+1F600]
+malformed: [U+FFFD U+0041 U+FFFD]

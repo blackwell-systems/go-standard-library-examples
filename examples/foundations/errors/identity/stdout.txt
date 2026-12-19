@@ -1,0 +1,4 @@
+same text: true
+same identity: false
+sentinel: true
+new error: false

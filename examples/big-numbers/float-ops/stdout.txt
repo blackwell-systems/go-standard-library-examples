@@ -1,0 +1,4 @@
+decimal < widened=true
+sum=1.00 accuracy=Below
+subnormal bits=0000000000000001 Above
+integer=-2 Above rational=-11/4

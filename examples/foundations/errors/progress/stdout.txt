@@ -1,0 +1,3 @@
+"ABCD": n=4 err=<nil>
+"AB": n=2 err=unexpected EOF
+"": n=0 err=EOF

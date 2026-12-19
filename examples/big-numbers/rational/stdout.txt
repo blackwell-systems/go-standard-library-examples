@@ -1,0 +1,5 @@
+sum=1/2
+decimal=1/10 float-derived=3602879701896397/36028797018963968
+1/8: digits=3 finite=true
+1/6: digits=1 finite=false
+decimal ties: 0.13 -0.13

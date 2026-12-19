@@ -1,0 +1,2 @@
+stable: [{1 C} {2 B} {2 A}] total: [{1 C} {2 A} {2 B}]
+first key 2: 1 true

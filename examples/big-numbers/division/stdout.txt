@@ -1,0 +1,8 @@
+trunc: q=-1 r=-3
+euclidean: q=-2 r=1
+negative divisor: q=2 r=1
+trunc: q=-1 r=-3
+floor: q=-2 r=1
+nearest-even: q=-2 r=1
+ceil: q=-1 r=-3
+nearest-even remainder: -1

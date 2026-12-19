@@ -1,0 +1,3 @@
+record="cat"
+record="dog"
+truncated: record="" error=read body: unexpected EOF

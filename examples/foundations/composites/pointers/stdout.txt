@@ -1,0 +1,4 @@
+shared: 20 20 20
+copied: 21
+rebound: 20 30 false
+nil: true

@@ -1,0 +1,2 @@
+stdout="abcd" dropped=4
+stderr="no" dropped=4

@@ -1,0 +1,2 @@
+descending: [3 2 1]
+Find=1 true BinarySearchFunc=1 true

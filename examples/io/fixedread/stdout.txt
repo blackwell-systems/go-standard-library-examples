@@ -1,0 +1,5 @@
+full "": "", EOF
+full "AB": "AB", unexpected EOF
+full "ABCDEFGH": "ABCD", <nil>
+min 4: "ABCDEFGH", <nil>
+min 9: "", short buffer

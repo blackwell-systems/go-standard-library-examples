@@ -1,0 +1,1 @@
+word="aéz" span=[0 4] empty=[0 0] missing=true

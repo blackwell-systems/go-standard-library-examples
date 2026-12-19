@@ -1,0 +1,3 @@
+forced-collection=true cumulative-alloc=true
+policy=true previous-limit=true query=true
+quantiles=5 paired-history=true

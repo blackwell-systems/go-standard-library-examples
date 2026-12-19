@@ -1,0 +1,3 @@
+received: alpha
+received: beta
+closed: true
