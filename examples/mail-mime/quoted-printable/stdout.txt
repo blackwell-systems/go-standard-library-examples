@@ -1,0 +1,8 @@
+binary=false "a=3Db=20\r\nend"
+binary=true "a=3Db =0Aend"
+close: destination full
+"oak=\r\nleaf" "oakleaf" failed=false
+"oak=\nleaf"   "oakleaf" failed=false
+"oak=XX"       "oak=XX"  failed=false
+"oak="         "oak"     failed=false
+"oak\x00leaf"  "oak"     failed=true

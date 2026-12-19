@@ -9,12 +9,15 @@ import (
 	"strings"
 )
 
-var errLimit = errors.New("document exceeds byte limit")
-
 // tag::bounded-document[]
+var (
+	errLimit = errors.New("document exceeds byte limit")
+	errNull  = errors.New("document is null")
+)
+
 func decodeBounded(r io.Reader, dst *int, limit int64) error {
 	if limit < 0 || limit > 1<<20 {
-		return errLimit
+		return fmt.Errorf("invalid byte limit %d", limit)
 	}
 	data, err := io.ReadAll(io.LimitReader(r, limit+1))
 	if err != nil {
@@ -23,28 +26,28 @@ func decodeBounded(r io.Reader, dst *int, limit int64) error {
 	if int64(len(data)) > limit {
 		return errLimit
 	}
-	var next int
+	var next *int
 	if err := json.Unmarshal(data, &next); err != nil {
 		return err
 	}
-	*dst = next
+	if next == nil {
+		return errNull
+	}
+	*dst = *next
 	return nil
 }
 
 // end::bounded-document[]
 
 func run(w io.Writer) error {
-	v := 9
-	err := decodeBounded(strings.NewReader("123"), &v, 2)
-	if _, writeErr := fmt.Fprintf(w, "oversize=%t value=%d\n",
-		errors.Is(err, errLimit), v); writeErr != nil {
-		return writeErr
+	// tag::bounded-use[]
+	value := 9
+	for _, text := range []string{"12345", "1 2", "null", "42"} {
+		err := decodeBounded(strings.NewReader(text), &value, 4)
+		fmt.Fprintf(w, "%-5s value=%d err=%v\n", text, value, err)
 	}
-	if err := decodeBounded(strings.NewReader("42"), &v, 2); err != nil {
-		return err
-	}
-	_, err = fmt.Fprintf(w, "accepted=%d\n", v)
-	return err
+	// end::bounded-use[]
+	return nil
 }
 
 func main() {

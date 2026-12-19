@@ -1,1 +1,1 @@
-method="json:go" stream="7" count=7
+label="json:go" count="7" decoded=7

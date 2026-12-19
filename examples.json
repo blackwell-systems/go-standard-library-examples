@@ -1880,6 +1880,38 @@
     "stdout": "examples/json/canonical-policy/stdout.txt"
   },
   {
+    "id": "json-existing-values",
+    "action": "run",
+    "args": [
+      "./examples/json/existing-values"
+    ],
+    "stdout": "examples/json/existing-values/stdout.txt"
+  },
+  {
+    "id": "json-failed-decode",
+    "action": "run",
+    "args": [
+      "./examples/json/failed-decode"
+    ],
+    "stdout": "examples/json/failed-decode/stdout.txt"
+  },
+  {
+    "id": "json-extra-members",
+    "action": "run",
+    "args": [
+      "./examples/json/extra-members"
+    ],
+    "stdout": "examples/json/extra-members/stdout.txt"
+  },
+  {
+    "id": "json-error-location",
+    "action": "run",
+    "args": [
+      "./examples/json/error-location"
+    ],
+    "stdout": "examples/json/error-location/stdout.txt"
+  },
+  {
     "id": "structured-data-csv-dialect",
     "action": "run",
     "args": [
@@ -3093,10 +3125,11 @@
   },
   {
     "id": "mail-mime-admission",
-    "action": "test",
+    "action": "run",
     "args": [
       "./examples/mail-mime/admission"
-    ]
+    ],
+    "stdout": "examples/mail-mime/admission/stdout.txt"
   },
   {
     "id": "mail-mime-headerstate",
@@ -3111,6 +3144,110 @@
     "args": [
       "./examples/mail-mime/formstate"
     ]
+  },
+  {
+    "id": "mail-mime-headers",
+    "action": "run",
+    "args": [
+      "./examples/mail-mime/headers"
+    ],
+    "stdout": "examples/mail-mime/headers/stdout.txt"
+  },
+  {
+    "id": "mail-mime-header-maps",
+    "action": "run",
+    "args": [
+      "./examples/mail-mime/header-maps"
+    ],
+    "stdout": "examples/mail-mime/header-maps/stdout.txt"
+  },
+  {
+    "id": "mail-mime-replies",
+    "action": "run",
+    "args": [
+      "./examples/mail-mime/replies"
+    ],
+    "stdout": "examples/mail-mime/replies/stdout.txt"
+  },
+  {
+    "id": "mail-mime-dot-frame",
+    "action": "run",
+    "args": [
+      "./examples/mail-mime/dot-frame"
+    ],
+    "stdout": "examples/mail-mime/dot-frame/stdout.txt"
+  },
+  {
+    "id": "mail-mime-pipeline",
+    "action": "run",
+    "args": [
+      "./examples/mail-mime/pipeline"
+    ],
+    "stdout": "examples/mail-mime/pipeline/stdout.txt"
+  },
+  {
+    "id": "mail-mime-media-types",
+    "action": "run",
+    "args": [
+      "./examples/mail-mime/media-types"
+    ],
+    "stdout": "examples/mail-mime/media-types/stdout.txt"
+  },
+  {
+    "id": "mail-mime-extensions",
+    "action": "run",
+    "args": [
+      "./examples/mail-mime/extensions"
+    ],
+    "stdout": "examples/mail-mime/extensions/stdout.txt"
+  },
+  {
+    "id": "mail-mime-encoded-words",
+    "action": "run",
+    "args": [
+      "./examples/mail-mime/encoded-words"
+    ],
+    "stdout": "examples/mail-mime/encoded-words/stdout.txt"
+  },
+  {
+    "id": "mail-mime-message",
+    "action": "run",
+    "args": [
+      "./examples/mail-mime/message"
+    ],
+    "stdout": "examples/mail-mime/message/stdout.txt"
+  },
+  {
+    "id": "mail-mime-quoted-printable",
+    "action": "run",
+    "args": [
+      "./examples/mail-mime/quoted-printable"
+    ],
+    "stdout": "examples/mail-mime/quoted-printable/stdout.txt"
+  },
+  {
+    "id": "mail-mime-parts",
+    "action": "run",
+    "args": [
+      "./examples/mail-mime/parts"
+    ],
+    "stdout": "examples/mail-mime/parts/stdout.txt"
+  },
+  {
+    "id": "mail-mime-forms",
+    "action": "run",
+    "args": [
+      "./examples/mail-mime/forms"
+    ],
+    "stdout": "examples/mail-mime/forms/stdout.txt"
+  },
+  {
+    "id": "mail-mime-submit",
+    "action": "run",
+    "args": [
+      "./examples/mail-mime/submit"
+    ],
+    "stdout": "examples/mail-mime/submit/stdout.txt"
   },
   {
     "id": "images-grid",

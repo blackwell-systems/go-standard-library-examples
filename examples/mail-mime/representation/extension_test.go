@@ -25,7 +25,6 @@ func TestUnsupportedParameterCharset(t *testing.T) {
 
 func TestExtensionRegistration(t *testing.T) {
 	// Synthetic name, isolated test binary; no OS database assumptions.
-	// tag::extension-lookup[]
 	const ext = ".gobookmailfixtureiv"
 	const typ = "application/x-gobook-mail-fixture-iv"
 	if err := mime.AddExtensionType(ext, typ); err != nil {
@@ -38,7 +37,6 @@ func TestExtensionRegistration(t *testing.T) {
 	if err != nil || !slices.Contains(exts, ext) {
 		t.Fatalf("extensions=%v error=%v", exts, err)
 	}
-	// end::extension-lookup[]
 	if err := mime.AddExtensionType("missing-dot", typ); err == nil {
 		t.Fatal("accepted extension without dot")
 	}

@@ -1,0 +1,16 @@
+Text/Plain; Charset="UTF-8"; name="a;b"
+  "text/plain" map[charset:UTF-8 name:a;b] <nil>
+text/plain; broken
+  "text/plain" map[] mime: invalid media parameter
+attachment; filename*0*=utf-8''caf%C3%A9; filename*1=.txt
+  "attachment" map[filename:café.txt] <nil>
+attachment; filename*0=oak; filename*2=lost
+  "attachment" map[filename:oak] <nil>
+attachment; filename=oak; FILENAME=oak
+  "attachment" map[filename:oak] <nil>
+attachment; filename=oak; filename=elm
+  "" map[] mime: duplicate parameter name
+attachment; filename*=koi8-r''oak
+  "attachment" map[] <nil>
+attachment; filename=elm; filename*=koi8-r''oak
+  "attachment" map[filename:elm] <nil>

@@ -15,7 +15,7 @@ func TestBoundAndCommit(t *testing.T) {
 		limit int64
 	}{
 		{"123", 2}, {"1 2", 3}, {"[", 1}, {"1", -1},
-		{"1", 1<<20 + 1},
+		{"1", 1<<20 + 1}, {"null", 4}, {" null ", 8}, {"", 4},
 	} {
 		v := 9
 		if err := decodeBounded(strings.NewReader(tc.text), &v, tc.limit); err == nil ||
@@ -30,6 +30,18 @@ func TestBoundAndCommit(t *testing.T) {
 		t.Fatal(r.Len(), v, err)
 	}
 	if err := decodeBounded(strings.NewReader("42"), &v, 2); err != nil || v != 42 {
+		t.Fatal(v, err)
+	}
+}
+
+func TestNullIsNotAValue(t *testing.T) {
+	v := 9
+	err := decodeBounded(strings.NewReader("null"), &v, 4)
+	if !errors.Is(err, errNull) || v != 9 {
+		t.Fatal(v, err)
+	}
+	err = decodeBounded(strings.NewReader("0"), &v, 4)
+	if err != nil || v != 0 {
 		t.Fatal(v, err)
 	}
 }

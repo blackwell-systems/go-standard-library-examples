@@ -29,7 +29,6 @@ func TestCharsetPolicy(t *testing.T) {
 	if _, err := d.Decode(word); err == nil {
 		t.Fatal("unconfigured charset accepted")
 	}
-	// tag::charset-policy[]
 	d.CharsetReader = func(s string, r io.Reader) (io.Reader, error) {
 		if s != "x-fixture" {
 			return nil, errors.New("unknown charset")
@@ -40,7 +39,6 @@ func TestCharsetPolicy(t *testing.T) {
 	if err != nil || got != "oak" {
 		t.Fatal(got, err)
 	}
-	// end::charset-policy[]
 	refused := errors.New("conversion refused")
 	d.CharsetReader = func(string, io.Reader) (io.Reader, error) { return nil, refused }
 	if _, err = d.DecodeHeader("label " + word); !errors.Is(err, refused) {

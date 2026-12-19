@@ -41,6 +41,7 @@ func readSequence(r io.Reader) ([]int, error) {
 // end::next-values[]
 
 func run(w io.Writer) error {
+	// tag::write-both[]
 	var single strings.Builder
 	if err := jsonv2.MarshalWrite(&single, 1); err != nil {
 		return err
@@ -52,6 +53,7 @@ func run(w io.Writer) error {
 			return err
 		}
 	}
+	// end::write-both[]
 	values, err := readSequence(strings.NewReader(stream.String()))
 	if err != nil {
 		return err

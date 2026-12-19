@@ -32,7 +32,6 @@ func TestOwnedLineBytes(t *testing.T) {
 }
 
 func TestPartialHeader(t *testing.T) {
-	// tag::partial-header[]
 	r := textproto.NewReader(bufio.NewReader(strings.NewReader(
 		"X-Tag: oak\r\ninvalid line\r\n\r\nbody")))
 	h, err := r.ReadMIMEHeader()
@@ -40,11 +39,9 @@ func TestPartialHeader(t *testing.T) {
 	if !errors.As(err, &protocol) || h.Get("X-Tag") != "oak" {
 		t.Fatalf("header=%v error=%v", h, err)
 	}
-	// end::partial-header[]
 }
 
 func TestDirectMapKeys(t *testing.T) {
-	// tag::direct-map[]
 	h := textproto.MIMEHeader{"x-tag": {"raw"}}
 	h.Add("x-tag", "canonical")
 	if h.Get("x-tag") != "canonical" || h["x-tag"][0] != "raw" {
@@ -54,5 +51,4 @@ func TestDirectMapKeys(t *testing.T) {
 	if h.Get("x-tag") != "" || h["x-tag"][0] != "raw" {
 		t.Fatal(h)
 	}
-	// end::direct-map[]
 }

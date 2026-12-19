@@ -1,0 +1,4 @@
+wire: "..oak\r\nend\r\n.\r\n"
+text: ".oak\nend\n" err: <nil>
+then: "250 next" err: <nil>
+text: "oak\n" err: unexpected EOF

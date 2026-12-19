@@ -1,1 +1,7 @@
-pointer=/a~1b/0 depth=2
+{   depth=1 inside={ length=0 pointer=""
+a/b depth=1 inside={ length=1 pointer="/a~1b"
+[   depth=2 inside=[ length=0 pointer="/a~1b"
+1   depth=2 inside=[ length=1 pointer="/a~1b/0"
+2   depth=2 inside=[ length=2 pointer="/a~1b/1"
+]   depth=1 inside={ length=2 pointer="/a~1b"
+}   depth=0 inside=invalid length=1 pointer=""

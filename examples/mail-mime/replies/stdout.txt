@@ -1,0 +1,2 @@
+code=550 message="denied\nunavailable"
+code=250 message="next" err=<nil>

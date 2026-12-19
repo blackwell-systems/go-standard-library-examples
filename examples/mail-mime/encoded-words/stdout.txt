@@ -1,0 +1,7 @@
+=?utf-8?b?Y2Fmw6kgbWVudQ==?=
+=?utf-8?q?caf=C3=A9_menu?=
+"menu café noir" <nil>
+"=?utf-8?q?=XX?=" <nil>
+"" mime: unhandled charset "utf8"
+"café" <nil>
+"" charset "koi8-r" not supported

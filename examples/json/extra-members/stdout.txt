@@ -1,0 +1,3 @@
+closed rejects: true
+extra: {"note":"x"}
+marshaled: {"id":1,"note":"x"}

@@ -1,0 +1,4 @@
+v1 null=7 {1 1} items=[{1 2}]
+   any=map[string]interface {} map[Y:2]
+v2 null=0 {0 0} items=[{0 2}]
+   any=main.point {1 2}

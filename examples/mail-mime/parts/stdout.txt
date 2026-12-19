@@ -1,0 +1,6 @@
+NextPart
+  map[] "café"
+  map[] "plain"
+NextRawPart
+  map[Content-Transfer-Encoding:[quoted-printable]] "caf=C3=A9"
+  map[] "plain"

@@ -68,7 +68,6 @@ func TestPipelineOrder(t *testing.T) {
 
 func TestBoundedIsolatedHeader(t *testing.T) {
 	const input = "X-Tag: oak\r\n\r\nbody"
-	// tag::isolated-admission[]
 	admit := func(r io.Reader, max int64) ([]byte, error) {
 		b, err := io.ReadAll(io.LimitReader(r, max+1))
 		if err != nil {
@@ -79,7 +78,6 @@ func TestBoundedIsolatedHeader(t *testing.T) {
 		}
 		return b, nil
 	}
-	// end::isolated-admission[]
 	b, err := admit(strings.NewReader(input), int64(len(input)))
 	if err != nil {
 		t.Fatal(err)

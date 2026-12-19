@@ -1,0 +1,4 @@
+partial: map[X-Tag:[oak]]
+error: malformed MIME header: missing colon: "invalid line"
+both: map[X-Tag:[canonical] x-tag:[raw]] Get="canonical"
+after Del: map[x-tag:[raw]] Get=""

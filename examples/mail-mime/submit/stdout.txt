@@ -1,0 +1,3 @@
+"250 queued\r\n": accepted, <nil>
+"550 refused\r\n": rejected, 550 "refused"
+"": unknown, EOF

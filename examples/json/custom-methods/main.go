@@ -49,6 +49,7 @@ func (v *Count) UnmarshalJSONFrom(d *jsontext.Decoder) error {
 // end::streaming-methods[]
 
 func run(w io.Writer) error {
+	// tag::custom-use[]
 	a, err := json.Marshal(Label("go"))
 	if err != nil {
 		return err
@@ -61,7 +62,8 @@ func run(w io.Writer) error {
 	if err := jsonv2.Unmarshal(b, &got); err != nil {
 		return err
 	}
-	_, err = fmt.Fprintf(w, "method=%s stream=%s count=%d\n", a, b, got)
+	_, err = fmt.Fprintf(w, "label=%s count=%s decoded=%d\n", a, b, got)
+	// end::custom-use[]
 	return err
 }
 

@@ -2,6 +2,7 @@ package main
 
 import (
 	"encoding/json/jsontext"
+	"errors"
 	"fmt"
 	"io"
 	"os"
@@ -39,15 +40,24 @@ func firstArrayValue(r io.Reader) (jsontext.Value, error) {
 // end::mixed-walk[]
 
 func run(w io.Writer) error {
+	// tag::stack[]
 	d := jsontext.NewDecoder(strings.NewReader(`{"a/b":[1,2]}`))
-	for i := 0; i < 4; i++ {
-		if _, err := d.ReadToken(); err != nil {
+	for {
+		tok, err := d.ReadToken()
+		if errors.Is(err, io.EOF) {
+			return nil
+		}
+		if err != nil {
 			return err
 		}
+		text := tok.String()
+		depth := d.StackDepth()
+		kind, length := d.StackIndex(depth)
+		fmt.Fprintf(w,
+			"%-3s depth=%d inside=%v length=%d pointer=%q\n",
+			text, depth, kind, length, d.StackPointer())
 	}
-	_, err := fmt.Fprintf(w, "pointer=%s depth=%d\n",
-		d.StackPointer(), d.StackDepth())
-	return err
+	// end::stack[]
 }
 
 func main() {

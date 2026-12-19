@@ -56,7 +56,6 @@ func entries(t *testing.T, dir string) int {
 func TestSpillAndRemove(t *testing.T) {
 	dir := isolatedTemp(t)
 	b, boundary := makeForm(t, "note")
-	// tag::spill-ownership[]
 	form, err := multipart.NewReader(b, boundary).ReadForm(0)
 	if err != nil {
 		t.Fatal(err)
@@ -69,7 +68,6 @@ func TestSpillAndRemove(t *testing.T) {
 	if len(form.File["records"]) != 2 {
 		t.Fatal(form.File)
 	}
-	// end::spill-ownership[]
 	if entries(t, dir) == 0 {
 		t.Fatal("expected temporary storage")
 	}

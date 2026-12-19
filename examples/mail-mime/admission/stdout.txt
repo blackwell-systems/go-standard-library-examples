@@ -1,0 +1,6 @@
+whole: 2 records, err=<nil>
+  text/plain "oak leaf"
+  application/octet-stream "\x00\x01\x02"
+no blank line: 0 records, err=unexpected EOF
+cut in the second part's header: 0 records, err=unexpected EOF
+no final delimiter: 0 records, err=unexpected EOF

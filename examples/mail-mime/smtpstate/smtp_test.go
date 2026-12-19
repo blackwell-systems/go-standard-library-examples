@@ -78,7 +78,6 @@ func TestDataCompletion(t *testing.T) {
 			if err = c.Rcpt("recipient@example.test"); err != nil {
 				t.Fatal(err)
 			}
-			// tag::data-completion[]
 			w, err := c.Data()
 			if err != nil {
 				t.Fatal(err)
@@ -88,7 +87,6 @@ func TestDataCompletion(t *testing.T) {
 				t.Fatal(err)
 			}
 			err = w.Close()
-			// end::data-completion[]
 			switch final {
 			case "250 accepted":
 				if err != nil {

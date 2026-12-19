@@ -28,7 +28,6 @@ func TestHeaderAndBodyBoundary(t *testing.T) {
 }
 
 func TestCodeFamilies(t *testing.T) {
-	// tag::response-code[]
 	r := textproto.NewReader(bufio.NewReader(strings.NewReader(
 		"550-denied\r\n550 unavailable\r\n250 next\r\n")))
 	code, msg, err := r.ReadResponse(25)
@@ -37,7 +36,6 @@ func TestCodeFamilies(t *testing.T) {
 		!errors.As(err, &reply) || reply.Code != 550 {
 		t.Fatal(code, msg, err)
 	}
-	// end::response-code[]
 	code, msg, err = r.ReadCodeLine(250)
 	if err != nil || code != 250 || msg != "next" {
 		t.Fatal(code, msg, err)
@@ -47,7 +45,6 @@ func TestCodeFamilies(t *testing.T) {
 func TestDotFrame(t *testing.T) {
 	var b bytes.Buffer
 	w := textproto.NewWriter(bufio.NewWriter(&b))
-	// tag::dot-frame[]
 	d := w.DotWriter()
 	if _, err := io.WriteString(d, ".oak\nend\n"); err != nil {
 		t.Fatal(err)
@@ -58,7 +55,6 @@ func TestDotFrame(t *testing.T) {
 	if got := b.String(); got != "..oak\r\nend\r\n.\r\n" {
 		t.Fatal(got)
 	}
-	// end::dot-frame[]
 	b.WriteString("250 next\r\n")
 	r := textproto.NewReader(bufio.NewReader(&b))
 	got, err := io.ReadAll(r.DotReader())

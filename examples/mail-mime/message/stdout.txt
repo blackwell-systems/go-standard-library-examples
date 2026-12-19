@@ -1,0 +1,7 @@
+From 1 <nil>
+  "Café" "cafe@example.com" =?utf-8?q?Caf=C3=A9?= <cafe@example.com>
+To 2 <nil>
+  "Ann" "ann@example.com" "Ann" <ann@example.com>
+  "" "bob@example.com" <bob@example.com>
+Cc 0 mail: header not in message
+2024-01-02 03:04:05 +0000 UTC "café\r\n" <nil>

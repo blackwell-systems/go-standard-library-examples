@@ -1,0 +1,5 @@
+.oak "application/x-oak-record"
+.OAK "application/x-oak-record"
+oak ""
+.elm "text/x-elm; charset=utf-8"
+[.oak] <nil>

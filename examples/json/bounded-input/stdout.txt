@@ -1,2 +1,4 @@
-oversize=true value=9
-accepted=42
+12345 value=9 err=document exceeds byte limit
+1 2   value=9 err=invalid character '2' after top-level value
+null  value=9 err=document is null
+42    value=42 err=<nil>

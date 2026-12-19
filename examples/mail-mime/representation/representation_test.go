@@ -13,14 +13,12 @@ import (
 )
 
 func TestMediaType(t *testing.T) {
-	// tag::parse-media[]
 	media, params, err := mime.ParseMediaType(
 		` Text/Plain; Charset="UTF-8"; name="a;b"`)
 	if err != nil || media != "text/plain" ||
 		params["charset"] != "UTF-8" || params["name"] != "a;b" {
 		t.Fatal(media, params, err)
 	}
-	// end::parse-media[]
 	media, params, err = mime.ParseMediaType(`text/plain; broken`)
 	if media != "text/plain" || params != nil || !errors.Is(err, mime.ErrInvalidMediaParameter) {
 		t.Fatal(media, params, err)
@@ -93,7 +91,6 @@ func TestMailRepresentation(t *testing.T) {
 }
 
 func TestQuotedPrintableBinary(t *testing.T) {
-	// tag::qp-binary[]
 	var b bytes.Buffer
 	w := quotedprintable.NewWriter(&b)
 	w.Binary = true
@@ -108,5 +105,4 @@ func TestQuotedPrintableBinary(t *testing.T) {
 	if err != nil || !bytes.Equal(got, want) {
 		t.Fatal(got, err)
 	}
-	// end::qp-binary[]
 }

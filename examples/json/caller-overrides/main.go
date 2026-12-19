@@ -9,9 +9,9 @@ import (
 	"strconv"
 )
 
+// tag::caller-marshal[]
 type Code int
 
-// tag::caller-marshal[]
 func codeMarshal() *jsonv2.Marshalers {
 	return jsonv2.MarshalToFunc(func(e *jsontext.Encoder,
 		v Code) error {
@@ -44,6 +44,7 @@ func codeUnmarshal() *jsonv2.Unmarshalers {
 // end::caller-unmarshal[]
 
 func run(w io.Writer) error {
+	// tag::caller-use[]
 	data, err := jsonv2.Marshal(Code(7),
 		jsonv2.WithMarshalers(codeMarshal()))
 	if err != nil {
@@ -55,6 +56,7 @@ func run(w io.Writer) error {
 		return err
 	}
 	_, err = fmt.Fprintf(w, "custom=%s value=%d\n", data, got)
+	// end::caller-use[]
 	return err
 }
 
