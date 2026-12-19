@@ -24,6 +24,7 @@ func main() {
 	fmt.Println("original:", a.ID, a.Row, a.Header)
 	fmt.Println("copy:", b.ID, b.Row, b.Header)
 	fmt.Println("equal:", a == b)
+	fmt.Println("promoted key:", Record{ID: 8, Row: 2})
 }
 
 // end::example[]

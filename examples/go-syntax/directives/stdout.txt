@@ -1,0 +1,9 @@
+//go:generate tool "two words"
+  tool "go" name "generate"
+  argument "tool" at 14
+  argument "two words" at 19
+//go:generate tool "two
+  tool "go" name "generate"
+  error: invalid quoted string in //go:generate: "two
+// go:generate tool
+  not a directive

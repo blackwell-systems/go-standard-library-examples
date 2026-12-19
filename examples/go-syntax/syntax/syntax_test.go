@@ -9,7 +9,6 @@ import (
 	"testing"
 )
 
-// tag::source-span[]
 func span(set *token.FileSet, file *token.File, src []byte,
 	start, end token.Pos) (string, bool) {
 	if set.File(start) != file || set.File(end) != file ||
@@ -18,8 +17,6 @@ func span(set *token.FileSet, file *token.File, src []byte,
 	}
 	return string(src[file.Offset(start):file.Offset(end)]), true
 }
-
-// end::source-span[]
 
 func TestOriginalAndAdjustedPositions(t *testing.T) {
 	src := []byte("package p\n//line virtual.go:20:5\nvar café = 1\n")
@@ -45,7 +42,6 @@ func TestOriginalAndAdjustedPositions(t *testing.T) {
 	}
 }
 
-// tag::semicolon-observation[]
 func TestSemicolonOrigins(t *testing.T) {
 	src := []byte("x;\ny\n")
 	set := token.NewFileSet()
@@ -66,8 +62,6 @@ func TestSemicolonOrigins(t *testing.T) {
 		t.Fatalf("semicolons %q", semi)
 	}
 }
-
-// end::semicolon-observation[]
 
 func TestPartialSyntax(t *testing.T) {
 	set := token.NewFileSet()

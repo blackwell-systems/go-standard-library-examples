@@ -1,0 +1,8 @@
+"" order=3 output="1000\n10\n" empty=false unordered=true
+"Counter" order=2 output="" empty=true unordered=false
+"Counter_Value_small" order=1 output="2\n" empty=false unordered=false
+"Missing" order=0 output="" empty=false unordered=false
+
+package: "" suffix=""
+Counter: "Counter" suffix=""
+Counter.Value: "Counter_Value_small" suffix="small"

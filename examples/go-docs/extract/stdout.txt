@@ -1,0 +1,9 @@
+name counter, path example.test/counter, files [counter.go]
+doc "Package counter counts items.\n"
+
+const [Small Large] - Sizes of a batch.
+type Counter - Counter stores a count.
+  func New - New returns a counter that starts at start.
+  method (*Counter) Value - Value returns the current count.
+func Sum - Sum adds the counts of a and b.
+bug, reported by ann: "Sum panics if a or b is nil.\n"

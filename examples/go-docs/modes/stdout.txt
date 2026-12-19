@@ -1,0 +1,5 @@
+mode                 listed  fields  funcs  bodies  comments
+default                   1       0      3       0         0
+PreserveAST               1       0      3       3         3
+AllDecls                  2       1      4       0         0
+PreserveAST|AllDecls      2       1      4       4         4

@@ -20,7 +20,6 @@ func (c *Counter) Value() int { return c.n }
 func hidden() {}
 `
 
-// tag::extract-package[]
 func extract(src string, mode doc.Mode) (
 	*doc.Package, *ast.File, error) {
 	set := token.NewFileSet()
@@ -33,8 +32,6 @@ func extract(src string, mode doc.Mode) (
 		"example.test/sample", mode)
 	return pkg, file, err
 }
-
-// end::extract-package[]
 
 func TestDocumentationAssociation(t *testing.T) {
 	pkg, file, err := extract(source, doc.PreserveAST)
@@ -61,7 +58,6 @@ func TestDocumentationAssociation(t *testing.T) {
 	}
 }
 
-// tag::extract-examples[]
 func TestExampleOutput(t *testing.T) {
 	src := `package sample_test
 func ExampleCounter_value() {
@@ -90,8 +86,6 @@ func ExampleCounter_order() {
 		t.Fatal("unexpected example metadata")
 	}
 }
-
-// end::extract-examples[]
 
 func TestSynopsis(t *testing.T) {
 	pkg, _, err := extract(source, doc.PreserveAST)

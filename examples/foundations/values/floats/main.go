@@ -12,7 +12,7 @@ func precision() {
 	fmt.Printf("float64: %.0f\n", float64(n))
 	var a, b float64 = 0.1, 0.2
 	fmt.Println("constant sum:", 0.1+0.2 == 0.3)
-	fmt.Println("runtime sum:", a+b == 0.3)
+	fmt.Println("runtime sum:", a+b, a+b == 0.3)
 	var fraction = -3.75
 	fmt.Println("truncate:", int(fraction))
 }

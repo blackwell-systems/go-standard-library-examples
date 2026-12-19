@@ -1,3 +1,4 @@
 original: 7 0 [1 2 0 0]
 copy: 7 3 [9 2 0 0]
 equal: false
+promoted key: {8 {2 0} [0 0 0 0]}

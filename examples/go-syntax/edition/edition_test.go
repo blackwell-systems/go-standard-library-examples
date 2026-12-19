@@ -11,7 +11,6 @@ import (
 	"testing"
 )
 
-// tag::token-end[]
 func TestTokenEnd(t *testing.T) {
 	for _, tc := range []struct {
 		src, lit string
@@ -39,8 +38,6 @@ func TestTokenEnd(t *testing.T) {
 	}
 }
 
-// end::token-end[]
-
 func TestLiteralEnd(t *testing.T) {
 	const src = "`a\r\nb`"
 	e, err := parser.ParseExpr(src)
@@ -53,7 +50,6 @@ func TestLiteralEnd(t *testing.T) {
 	}
 }
 
-// tag::directive-args[]
 func TestDirectiveArgs(t *testing.T) {
 	const line = `//go:generate tool "two words"`
 	const start token.Pos = 10
@@ -79,8 +75,6 @@ func TestDirectiveArgs(t *testing.T) {
 		t.Fatal("malformed arguments accepted")
 	}
 }
-
-// end::directive-args[]
 
 func TestAncestorContext(t *testing.T) {
 	root, err := parser.ParseExpr("f(x, g(y))")

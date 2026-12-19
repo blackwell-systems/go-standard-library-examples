@@ -20,7 +20,6 @@ func Keep() int { return 3 }
 func Drop() int { return 9 }
 `
 
-// tag::remove-declaration[]
 func remove(src, name string) ([]byte, error) {
 	set := token.NewFileSet()
 	file, err := parser.ParseFile(set, "sample.go", src,
@@ -31,7 +30,7 @@ func remove(src, name string) ([]byte, error) {
 	comments := ast.NewCommentMap(set, file, file.Comments)
 	kept := file.Decls[:0]
 	for _, decl := range file.Decls {
-		if f, ok := decl.(*ast.FuncDecl); ok && f.Name.Name == name {
+		if f, ok := decl.(*ast.FuncDecl); ok && f.Recv == nil && f.Name.Name == name {
 			continue
 		}
 		kept = append(kept, decl)
@@ -44,8 +43,6 @@ func remove(src, name string) ([]byte, error) {
 	}
 	return staged.Bytes(), nil
 }
-
-// end::remove-declaration[]
 
 func TestRemoveDeclaration(t *testing.T) {
 	out, err := remove(input, "Drop")
@@ -63,7 +60,6 @@ func TestRemoveDeclaration(t *testing.T) {
 	}
 }
 
-// tag::format-idempotence[]
 func TestFormatControl(t *testing.T) {
 	raw := []byte("package p\nfunc f( ){ println( 1 ) }\n")
 	first, err := format.Source(raw)
@@ -79,8 +75,6 @@ func TestFormatControl(t *testing.T) {
 		t.Fatal("invalid source accepted")
 	}
 }
-
-// end::format-idempotence[]
 
 func TestInspectPruning(t *testing.T) {
 	f, err := parser.ParseFile(token.NewFileSet(), "sample.go", input, parser.SkipObjectResolution)

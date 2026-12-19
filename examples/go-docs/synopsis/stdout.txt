@@ -1,0 +1,6 @@
+"Open reads a file."
+"Add takes a unit, e.g."
+"Join returns a Counter."
+""
+""
+"Join returns a [Counter]."

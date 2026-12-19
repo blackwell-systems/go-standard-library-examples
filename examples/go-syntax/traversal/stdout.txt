@@ -1,0 +1,7 @@
+outside the literal: f
+outside the literal: x
+outside the literal: h
+outside the literal: z
+y is inside: [f g]
+copied: [f g]
+kept without a copy: [f h g]

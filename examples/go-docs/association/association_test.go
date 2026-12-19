@@ -33,7 +33,6 @@ func ExampleMissing() {
 }
 `
 
-// tag::associate-examples[]
 func load(mode doc.Mode) (*doc.Package, error) {
 	set := token.NewFileSet()
 	f, err := parser.ParseFile(set, "counter.go", src,
@@ -49,8 +48,6 @@ func load(mode doc.Mode) (*doc.Package, error) {
 	return doc.NewFromFiles(set, []*ast.File{f, x},
 		"example.test/counter", mode)
 }
-
-// end::associate-examples[]
 
 func TestAssociation(t *testing.T) {
 	p, err := load(doc.PreserveAST)
@@ -70,7 +67,6 @@ func TestAssociation(t *testing.T) {
 	}
 }
 
-// tag::declaration-policy[]
 func TestDeclarationPolicy(t *testing.T) {
 	public, err := load(doc.PreserveAST)
 	if err != nil {
@@ -85,8 +81,6 @@ func TestDeclarationPolicy(t *testing.T) {
 		t.Fatal("declaration selection mismatch")
 	}
 }
-
-// end::declaration-policy[]
 
 func TestWrongFileSet(t *testing.T) {
 	set := token.NewFileSet()

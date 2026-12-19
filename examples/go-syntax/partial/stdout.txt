@@ -1,0 +1,10 @@
+"package p\nvar y = 1\nvar x =\n"
+p.go:3:9: expected operand, found 'EOF'
+*ast.BadExpr at p.go:3:9
+declarations: 2 ok: false
+"package p\nx := 1\nvar y = 1\n"
+p.go:2:1: expected declaration, found x
+*ast.BadDecl at p.go:2:1
+declarations: 2 ok: false
+"package p\nvar x int = \"text\"\n"
+declarations: 1 ok: true

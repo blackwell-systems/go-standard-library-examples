@@ -1,0 +1,5 @@
+import str "strings"
+type Name alias: true type parameters: 0
+type Set alias: false type parameters: 1
+func Has method: true parameters: 1 entries: 1
+func Join method: false parameters: 3 entries: 2

@@ -1,0 +1,8 @@
+"package p\nimport (\n\"os\"\n\"fmt\"\n)\n"
+  "package p\n\nimport (\n\t\"fmt\"\n\t\"os\"\n)\n" stable: true
+"\nimport (\n\"os\"\n\"fmt\"\n)\n\n\n"
+  "\nimport (\n\t\"os\"\n\t\"fmt\"\n)\n\n\n" stable: true
+"  x:=1\n\n"
+  "\tx := 1\n\n" stable: true
+"package p\nfunc {"
+  error: 2:6: expected 'IDENT', found '{'

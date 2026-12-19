@@ -328,6 +328,14 @@
     "stdout": "examples/foundations/composites/arrays/stdout.txt"
   },
   {
+    "id": "go-composites-arrayconv",
+    "action": "run",
+    "args": [
+      "./examples/foundations/composites/arrayconv"
+    ],
+    "stdout": "examples/foundations/composites/arrayconv/stdout.txt"
+  },
+  {
     "id": "go-composites-structs",
     "action": "run",
     "args": [
@@ -5241,6 +5249,38 @@
     ]
   },
   {
+    "id": "go-docs-extract",
+    "action": "run",
+    "args": [
+      "./examples/go-docs/extract"
+    ],
+    "stdout": "examples/go-docs/extract/stdout.txt"
+  },
+  {
+    "id": "go-docs-modes",
+    "action": "run",
+    "args": [
+      "./examples/go-docs/modes"
+    ],
+    "stdout": "examples/go-docs/modes/stdout.txt"
+  },
+  {
+    "id": "go-docs-examples",
+    "action": "run",
+    "args": [
+      "./examples/go-docs/examples"
+    ],
+    "stdout": "examples/go-docs/examples/stdout.txt"
+  },
+  {
+    "id": "go-docs-synopsis",
+    "action": "run",
+    "args": [
+      "./examples/go-docs/synopsis"
+    ],
+    "stdout": "examples/go-docs/synopsis/stdout.txt"
+  },
+  {
     "id": "streaming-delivery",
     "action": "run",
     "args": [
@@ -5419,6 +5459,78 @@
     "args": [
       "./examples/go-syntax/edition"
     ]
+  },
+  {
+    "id": "go-syntax-positions",
+    "action": "run",
+    "args": [
+      "./examples/go-syntax/positions"
+    ],
+    "stdout": "examples/go-syntax/positions/stdout.txt"
+  },
+  {
+    "id": "go-syntax-tokens",
+    "action": "run",
+    "args": [
+      "./examples/go-syntax/tokens"
+    ],
+    "stdout": "examples/go-syntax/tokens/stdout.txt"
+  },
+  {
+    "id": "go-syntax-partial",
+    "action": "run",
+    "args": [
+      "./examples/go-syntax/partial"
+    ],
+    "stdout": "examples/go-syntax/partial/stdout.txt"
+  },
+  {
+    "id": "go-syntax-declarations",
+    "action": "run",
+    "args": [
+      "./examples/go-syntax/declarations"
+    ],
+    "stdout": "examples/go-syntax/declarations/stdout.txt"
+  },
+  {
+    "id": "go-syntax-traversal",
+    "action": "run",
+    "args": [
+      "./examples/go-syntax/traversal"
+    ],
+    "stdout": "examples/go-syntax/traversal/stdout.txt"
+  },
+  {
+    "id": "go-syntax-remove",
+    "action": "run",
+    "args": [
+      "./examples/go-syntax/remove"
+    ],
+    "stdout": "examples/go-syntax/remove/stdout.txt"
+  },
+  {
+    "id": "go-syntax-directives",
+    "action": "run",
+    "args": [
+      "./examples/go-syntax/directives"
+    ],
+    "stdout": "examples/go-syntax/directives/stdout.txt"
+  },
+  {
+    "id": "go-syntax-source",
+    "action": "run",
+    "args": [
+      "./examples/go-syntax/source"
+    ],
+    "stdout": "examples/go-syntax/source/stdout.txt"
+  },
+  {
+    "id": "go-syntax-printing",
+    "action": "run",
+    "args": [
+      "./examples/go-syntax/printing"
+    ],
+    "stdout": "examples/go-syntax/printing/stdout.txt"
   },
   {
     "id": "go-analysis-edition",

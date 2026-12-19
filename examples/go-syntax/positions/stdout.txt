@@ -1,0 +1,5 @@
+physical: physical.go:3:5
+adjusted: virtual.go:20:9
+source: "café" true
+other file: "" false
+clamped offset: 47 of 47

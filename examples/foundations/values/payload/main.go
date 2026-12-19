@@ -27,7 +27,8 @@ func batches(header []byte, limit, width int) (int, bool) {
 // tag::example[]
 func main() {
 	for _, header := range [][]byte{
-		{0, 0, 0, 9}, {0, 0, 0, 0}, {0, 0, 0, 17}, {0, 0},
+		{0, 0, 0, 9}, {0, 0, 0, 0},
+		{0, 0, 0, 16}, {0, 0, 0, 17}, {0, 0},
 	} {
 		n, ok := batches(header, 16, 4)
 		fmt.Printf("% x: %d %t\n", header, n, ok)

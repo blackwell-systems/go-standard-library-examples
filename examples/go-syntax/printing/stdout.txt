@@ -1,0 +1,16 @@
+== declaration alone
+func greet() {
+
+	println("hi")
+}
+== with its comments
+func greet() {
+	// Say it once.
+	println("hi") // in English
+}
+== with SourcePos
+//line original.go:3
+func greet() {
+	// Say it once.
+	println("hi") // in English
+}

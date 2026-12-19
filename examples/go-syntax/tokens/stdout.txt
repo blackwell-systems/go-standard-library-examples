@@ -1,0 +1,17 @@
+"x;\ny\n"
+  offset 0 width 1 IDENT "x"
+  offset 1 width 1 ; ";"
+  offset 3 width 1 IDENT "y"
+  offset 4 width 1 ; "\n"
+  errors: 0
+"`a\r\nb`"
+  offset 0 width 6 STRING "`a\nb`"
+  offset 6 width 0 ; "\n"
+  errors: 0
+"x = \"abc\n"
+  offset 0 width 1 IDENT "x"
+  offset 2 width 1 = ""
+  input.go:1:5: string literal not terminated
+  offset 4 width 4 STRING "\"abc"
+  offset 8 width 1 ; "\n"
+  errors: 1
