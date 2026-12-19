@@ -2,8 +2,40 @@ package main
 
 import (
 	"fmt"
+	"sync"
 	"sync/atomic"
 )
+
+// tag::lost-update[]
+func increment(split bool) int64 {
+	var n atomic.Int64
+	ready := make(chan struct{}, 2)
+	proceed := make(chan struct{})
+	var wg sync.WaitGroup
+	for range 2 {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			if split {
+				old := n.Load()
+				ready <- struct{}{}
+				<-proceed
+				n.Store(old + 1)
+			} else {
+				n.Add(1)
+			}
+		}()
+	}
+	if split {
+		<-ready
+		<-ready
+		close(proceed)
+	}
+	wg.Wait()
+	return n.Load()
+}
+
+// end::lost-update[]
 
 // tag::counter[]
 func counter() {
@@ -58,6 +90,8 @@ func primitive() {
 // end::primitive[]
 
 func main() {
+	fmt.Println("split increments:", increment(true))
+	fmt.Println("atomic increments:", increment(false))
 	counter()
 	bits()
 	flag()

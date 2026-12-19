@@ -6,37 +6,6 @@ import (
 	"testing"
 )
 
-// tag::lost-update[]
-func increment(split bool) int64 {
-	var n atomic.Int64
-	ready := make(chan struct{}, 2)
-	proceed := make(chan struct{})
-	var wg sync.WaitGroup
-	for range 2 {
-		wg.Add(1)
-		go func() {
-			defer wg.Done()
-			if split {
-				old := n.Load()
-				ready <- struct{}{}
-				<-proceed
-				n.Store(old + 1)
-			} else {
-				n.Add(1)
-			}
-		}()
-	}
-	if split {
-		<-ready
-		<-ready
-		close(proceed)
-	}
-	wg.Wait()
-	return n.Load()
-}
-
-// end::lost-update[]
-
 func TestLostUpdate(t *testing.T) {
 	for range 100 {
 		if got := increment(true); got != 1 {

@@ -1,3 +1,5 @@
+split increments: 1
+atomic increments: 2
 load: 10
 add (new): 13
 swap (old): 13

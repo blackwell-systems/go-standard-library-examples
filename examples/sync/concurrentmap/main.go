@@ -38,6 +38,7 @@ func keys(m *sync.Map) []string {
 
 // end::range[]
 
+// tag::clear[]
 func main() {
 	var m sync.Map
 	operations(&m)
@@ -49,3 +50,5 @@ func main() {
 	m.Clear()
 	fmt.Println("empty:", len(keys(&m)) == 0)
 }
+
+// end::clear[]
