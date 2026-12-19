@@ -25,6 +25,9 @@ func readFrame(r io.Reader, max uint16) ([]byte, error) {
 	}
 	p := make([]byte, n)
 	if _, err := io.ReadFull(r, p); err != nil {
+		if err == io.EOF {
+			err = io.ErrUnexpectedEOF
+		}
 		return nil, err
 	}
 	return p, nil
@@ -82,6 +85,7 @@ func TestFrameFailures(t *testing.T) {
 		remaining int
 	}{
 		{[]byte{0}, io.ErrUnexpectedEOF, 0},
+		{[]byte{0, 3}, io.ErrUnexpectedEOF, 0},
 		{[]byte{0, 3, 'x'}, io.ErrUnexpectedEOF, 0},
 		{[]byte{0, 4, 'a', 'b', 'c', 'd'}, errSize, 4},
 	} {
