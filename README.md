@@ -1,32 +1,31 @@
 # The Go Standard Library: Examples
 
 <p align="center">
-  <img src="assets/book-cover.jpg" alt="The Go Standard Library: A Practical Reference for Idiomatic Go Programming, by Dayna Blackwell" width="260">
+  <a href="https://golang-agents.com/books/#standard-library"><img src="https://raw.githubusercontent.com/blackwell-systems/go-standard-library-examples/main/assets/book-cover.jpg" alt="The Go Standard Library: A Practical Reference for Idiomatic Go Programming, by Dayna Blackwell" width="260"></a>
 </p>
 
-Official companion code for *The Go Standard Library: A Practical Reference for Idiomatic Go Programming*, by Dayna Blackwell.
+725 runnable Go example groups on the standard library: I/O, concurrency, JSON, HTTP, cryptography, files, testing and more. Each one shows a single behavior, including the ones that go wrong.
 
-The Go gopher was designed by Renée French and is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cover artwork is adapted from that character.
+They come from [***The Go Standard Library: A Practical Reference for Idiomatic Go Programming***](https://golang-agents.com/books/#standard-library) by Dayna Blackwell. The book explains why each example behaves the way it does, what Go guarantees, and what it leaves to you.
 
-The examples retain the book's topic directories, complete runnable programs, focused tests, expected output and supporting synthetic fixtures. The book manuscript, private editorial records and production infrastructure are not included.
+**[Read the free sample](https://golang-agents.com/sample/the-go-standard-library-sample.pdf)** (two complete chapters, 143 pages) · **[Gumroad](https://blackwellsystems.gumroad.com/l/go-standard-library)** · **[Leanpub](https://leanpub.com/the-go-standard-library)**
 
 ## Getting started
 
-Install Go 1.27.4, the reference toolchain for this edition.
+The book uses Go 1.27.4.
 
 ```bash
 git clone https://github.com/blackwell-systems/go-standard-library-examples.git
 cd go-standard-library-examples
-go version
 go run ./examples/io/readall
 go test ./examples/...
 ```
 
-Some examples exercise version-specific or platform-specific APIs. The test suite demonstrates its actual executed cases.
+Some examples need a particular Go version or operating system.
 
 ## Browse examples
 
-This snapshot contains 725 example groups across 44 topic directories. [examples.json](examples.json) provides exact run/test arguments and expected output paths. [EXAMPLES.sha256](EXAMPLES.sha256) records the exported file checksums.
+The examples are in 44 topic directories, with their tests and expected output. [examples.json](examples.json) lists the command and the expected output of each one, and [EXAMPLES.sha256](EXAMPLES.sha256) the checksum of each file.
 
 - [archives](examples/archives/)
 - [big-numbers](examples/big-numbers/)
@@ -75,8 +74,10 @@ This snapshot contains 725 example groups across 44 topic directories. [examples
 
 ## Author
 
-Dayna Blackwell · Blackwell Systems
+[Dayna Blackwell](https://github.com/blackwell-systems) · Blackwell Systems
 
 ## License
 
-Copyright © 2026 Dayna Blackwell. The example code is licensed under the [Apache License 2.0](LICENSE). The book's text and figures are not covered by this license. The cover image is not covered by it either.
+Copyright © 2026 Dayna Blackwell. The example code is licensed under the [Apache License 2.0](LICENSE). The book's text, figures and cover are not covered by this license.
+
+The Go gopher was designed by Renée French and is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The cover is adapted from that character.
